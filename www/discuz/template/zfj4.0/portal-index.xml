@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<root>
+	<item id="spacecss"><![CDATA[]]></item>
+	<item id="layoutdata">
+		<item id="diy1">
+			<item id="frame`frameL6yyz3">
+				<item id="attr">
+					<item id="name"><![CDATA[frameL6yyz3]]></item>
+					<item id="moveable"><![CDATA[true]]></item>
+					<item id="className"><![CDATA[ frame move-span cl frame-1]]></item>
+					<item id="titles"><![CDATA[]]></item>
+				</item>
+				<item id="column`frameL6yyz3_left">
+					<item id="attr">
+						<item id="name"><![CDATA[frameL6yyz3_left]]></item>
+						<item id="className"><![CDATA[column frame-1-c]]></item>
+					</item>
+					<item id="block`portal_block_101">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_101]]></item>
+							<item id="className"><![CDATA[block move-span]]></item>
+							<item id="titles"><![CDATA[]]></item>
+						</item>
+					</item>
+					<item id="block`portal_block_102">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_102]]></item>
+							<item id="className"><![CDATA[block move-span]]></item>
+							<item id="titles">
+								<item id="className">
+									<item id="0"><![CDATA[blocktitle title]]></item>
+								</item>
+								<item id="style">
+									<item id="background-repeat"><![CDATA[repeat]]></item>
+								</item>
+								<item id="first">
+									<item id="text"><![CDATA[校内实用链接]]></item>
+									<item id="href"><![CDATA[]]></item>
+									<item id="color"><![CDATA[rgb(255, 255, 255)]]></item>
+									<item id="float"><![CDATA[]]></item>
+									<item id="margin"><![CDATA[]]></item>
+									<item id="font-size"><![CDATA[14]]></item>
+									<item id="className"><![CDATA[titletext]]></item>
+									<item id="src"><![CDATA[]]></item>
+								</item>
+							</item>
+						</item>
+					</item>
+					<item id="block`portal_block_116">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_116]]></item>
+							<item id="className"><![CDATA[block move-span]]></item>
+							<item id="titles"><![CDATA[]]></item>
+						</item>
+					</item>
+				</item>
+			</item>
+		</item>
+	</item>
+	<item id="blockdata">
+		<item id="block">
+			<item id="101">
+				<item id="bid"><![CDATA[101]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[首页幻灯]]></item>
+				<item id="title"><![CDATA[]]></item>
+				<item id="classname"><![CDATA[]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[0]]></item>
+				<item id="blockstyle">
+					<item id="name"><![CDATA[]]></item>
+					<item id="blockclass"><![CDATA[forum_thread]]></item>
+					<item id="makethumb"><![CDATA[1]]></item>
+					<item id="getpic"><![CDATA[1]]></item>
+					<item id="getsummary"><![CDATA[0]]></item>
+					<item id="settarget"><![CDATA[1]]></item>
+					<item id="moreurl"><![CDATA[0]]></item>
+					<item id="fields">
+						<item id="0"><![CDATA[url]]></item>
+						<item id="1"><![CDATA[pic]]></item>
+						<item id="2"><![CDATA[title]]></item>
+					</item>
+					<item id="template">
+						<item id="raw"><![CDATA[<div class="module cl slidebox">
+<ul class="slideshow">
+[loop]
+<li style="width: {picwidth}px; height: {picheight}px;"><a href="{url}"{target}><img src="{pic}" width="{picwidth}" height="{picheight}" /></a><span class="title">{title}</span></li>
+[/loop]
+</ul>
+</div>
+<script type="text/javascript">
+runslideshow();
+</script>]]></item>
+						<item id="footer"><![CDATA[]]></item>
+						<item id="header"><![CDATA[]]></item>
+						<item id="indexplus"><![CDATA[
+						]]></item>
+						<item id="index"><![CDATA[
+						]]></item>
+						<item id="orderplus"><![CDATA[
+						]]></item>
+						<item id="order"><![CDATA[
+						]]></item>
+						<item id="loopplus"><![CDATA[
+						]]></item>
+						<item id="loop"><![CDATA[<li style="width: {picwidth}px; height: {picheight}px;"><a href="{url}"{target}><img src="{pic}" width="{picwidth}" height="{picheight}" /></a><span class="title">{title}</span></li>]]></item>
+					</item>
+					<item id="hash"><![CDATA[cba1f109]]></item>
+				</item>
+				<item id="picwidth"><![CDATA[960]]></item>
+				<item id="picheight"><![CDATA[270]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[thread]]></item>
+				<item id="param">
+					<item id="tids"><![CDATA[]]></item>
+					<item id="uids"><![CDATA[]]></item>
+					<item id="keyword"><![CDATA[]]></item>
+					<item id="tagkeyword"><![CDATA[]]></item>
+					<item id="typeids"><![CDATA[]]></item>
+					<item id="recommend"><![CDATA[0]]></item>
+					<item id="special">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="viewmod"><![CDATA[0]]></item>
+					<item id="rewardstatus"><![CDATA[0]]></item>
+					<item id="picrequired"><![CDATA[0]]></item>
+					<item id="orderby"><![CDATA[lastpost]]></item>
+					<item id="postdateline"><![CDATA[0]]></item>
+					<item id="lastpost"><![CDATA[0]]></item>
+					<item id="highlight"><![CDATA[0]]></item>
+					<item id="titlelength"><![CDATA[40]]></item>
+					<item id="summarylength"><![CDATA[80]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="items"><![CDATA[8]]></item>
+					<item id="bannedids"><![CDATA[42739,227223,226607,225018,230370,203306,223108,219043,213392,221794,201501]]></item>
+				</item>
+				<item id="shownum"><![CDATA[8]]></item>
+				<item id="cachetime"><![CDATA[3600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[0]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477470628]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[1]]></item>
+			</item>
+			<item id="102">
+				<item id="bid"><![CDATA[102]]></item>
+				<item id="blockclass"><![CDATA[other_otherfriendlink]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[校内链接]]></item>
+				<item id="title"><![CDATA[<div style="background-repeat: repeat;" class="blocktitle title"><span style="float:;margin-left:px;font-size:14px;color:#FFFFFF !important;" class="titletext">校内实用链接</span></div>]]></item>
+				<item id="classname"><![CDATA[]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[0]]></item>
+				<item id="blockstyle">
+					<item id="name"><![CDATA[]]></item>
+					<item id="blockclass"><![CDATA[other_otherfriendlink]]></item>
+					<item id="makethumb"><![CDATA[0]]></item>
+					<item id="getpic"><![CDATA[0]]></item>
+					<item id="getsummary"><![CDATA[0]]></item>
+					<item id="settarget"><![CDATA[0]]></item>
+					<item id="moreurl"><![CDATA[0]]></item>
+					<item id="fields">
+					</item>
+					<item id="template">
+						<item id="raw"><![CDATA[<table class="tbl_left">
+	<tr>
+		<td>常用网站</td>
+	</tr>
+	<tr>
+		<td>实用网址</td>
+	</tr>
+	<tr>
+		<td>校内查询</td>
+	</tr>
+</table>
+<table class="tbl_right">
+	<tr>
+		<td><a href="http://ded.nuaa.edu.cn" target="_blank">教务处</a></td>
+		<td><a href="http://lib.nuaa.edu.cn" target="_blank">图书馆</a></td>
+		<td><a href="http://net.nuaa.edu.cn" target="_blank">信息中心</a></td>
+		<td><a href="http://student.nuaa.edu.cn/login.aspx" target="_blank">奥兰系统（学生版）</a></td>
+		<td><a href="http://www.graduate.nuaa.edu.cn/" target="_blank">研究生院</a></td>
+	</tr>
+	<tr>
+		<td><a href="http://211.65.99.100:81/login.php" target="_blank">英语约课（仅内网）</a></td>
+		<td><a href="http://lab.nuaa.edu.cn/main/" target="_blank">物理实验预约</a></td>
+		<td><a href="http://ded.nuaa.edu.cn/xk" target="_blank">新选课系统</a></td>
+		<td><a href="http://mail.nuaa.edu.cn" target="_blank">南航邮箱</a></td>
+		<td><a href="http://nwp.nuaa.edu.cn/" target="_blank">教学评估系统</a></td>
+	</tr>
+	<tr>
+		<td><a href="http://ded.nuaa.edu.cn/NetEa/CourseSchedule/Service/SearchRoomTime.aspx" target="_blank">空闲自习教室查询</a></td>
+		<td><a href="http://ded.nuaa.edu.cn/JwSys/Manager/Module/DedSys/Schedule/Show/PersonalSchedule.aspx" target="_blank">个人课表查询</a></td>
+		<td><a href="http://ded.nuaa.edu.cn/Kb/Other/index.htm" target="_blank">选修课课表查询</a></td>
+		<td><a href="http://sport.nuaa.edu.cn/exam/xuesheng.asp" target="_blank">大学体育成绩查询</a></td>
+		<td><a href="http://hqjt.nuaa.edu.cn/Navigation/index.asp?id=19" target="_blank">校车时刻表</a></td>
+	</tr>
+</table>]]></item>
+						<item id="footer"><![CDATA[]]></item>
+						<item id="header"><![CDATA[]]></item>
+						<item id="indexplus">
+						</item>
+						<item id="index">
+						</item>
+						<item id="orderplus">
+						</item>
+						<item id="order">
+						</item>
+						<item id="loopplus">
+						</item>
+						<item id="loop">
+						</item>
+					</item>
+					<item id="hash"><![CDATA[09b55c07]]></item>
+				</item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[otherfriendlink]]></item>
+				<item id="param">
+					<item id="type">
+						<item id="0"><![CDATA[2]]></item>
+						<item id="1"><![CDATA[3]]></item>
+						<item id="2"><![CDATA[4]]></item>
+					</item>
+					<item id="titlelength"><![CDATA[40]]></item>
+					<item id="summarylength"><![CDATA[80]]></item>
+					<item id="items"><![CDATA[10]]></item>
+				</item>
+				<item id="shownum"><![CDATA[10]]></item>
+				<item id="cachetime"><![CDATA[3600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[0]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477471873]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+			<item id="116">
+				<item id="bid"><![CDATA[116]]></item>
+				<item id="blockclass"><![CDATA[html_html]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[瓷砖展示]]></item>
+				<item id="title"><![CDATA[]]></item>
+				<item id="classname"><![CDATA[]]></item>
+				<item id="summary"><![CDATA[<a href="" target="_blank" class="portal_tile forum">
+	<div class="portal_tile_shadow">
+		<div class="portal_tile_title">纸飞机论坛</div>
+		<div class="portal_tile_content">作为一个网络社区，论坛是其中必不可少的元素。日常、时事、技术、交友、周边兑换……只要你敢想，我们就敢做！</div>
+	</div>
+</a>
+<a href="/mall" target="_blank" class="portal_tile mall">
+	<div class="portal_tile_shadow">
+		<div class="portal_tile_title">南航 Mall</div>
+		<div class="portal_tile_content">这里是南航人自己的二手交易平台，在这里你可以出售二手物品，甚至拥有自己的店铺。Come on baby, buy me!</div>
+	</div>
+</a>
+<a href="" target="_blank" class="portal_tile app">
+	<div class="portal_tile_shadow">
+		<div class="portal_tile_title">纸飞机 APP</div>
+		<div class="portal_tile_content">实现了网站的大部分社交功能：获取信息、发布、回复、私信等。觉得用手机刷论坛特别费流量？不如试一试 APP。</div>
+	</div>
+</a>
+<a href="" target="_blank" class="portal_tile wechat">
+	<div class="portal_tile_shadow">
+		<div class="portal_tile_title">微信公众号</div>
+		<div class="portal_tile_content">关注“南航纸飞机”（nuaazfj）微信公众号，可以预约电脑维修和物资借用，上面还会经常推一些好玩的内容！</div>
+	</div>
+</a>
+<a href="" target="_blank" class="portal_tile video">
+	<div class="portal_tile_shadow">
+		<div class="portal_tile_title">视频区</div>
+		<div class="portal_tile_content">纸飞机有着丰富多彩的线下活动。不管你是亲历现场还是初来乍到，都可以看一看这里，这里有无数人的回忆。可以发弹幕吐槽哦！</div>
+	</div>
+</a>
+<a href="" target="_blank" class="portal_tile volunteer">
+	<div class="portal_tile_shadow">
+		<div class="portal_tile_title">小红帽</div>
+		<div class="portal_tile_content">纸飞机与校青协合作出品，这里是南航官方的志愿服务认证平台！想通过支援活动实现自己的价值？戳这里是最正确的选择！</div>
+	</div>
+</a>]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[0]]></item>
+				<item id="blockstyle"><![CDATA[]]></item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[blank]]></item>
+				<item id="param">
+					<item id="content"><![CDATA[<a href=\"\" target=\"_blank\" class=\"portal_tile forum\">
+	<div class=\"portal_tile_shadow\">
+		<div class=\"portal_tile_title\">纸飞机论坛</div>
+		<div class=\"portal_tile_content\">作为一个网络社区，论坛是其中必不可少的元素。日常、时事、技术、交友、周边兑换……只要你敢想，我们就敢做！</div>
+	</div>
+</a>
+<a href=\"/mall\" target=\"_blank\" class=\"portal_tile mall\">
+	<div class=\"portal_tile_shadow\">
+		<div class=\"portal_tile_title\">南航 Mall</div>
+		<div class=\"portal_tile_content\">这里是南航人自己的二手交易平台，在这里你可以出售二手物品，甚至拥有自己的店铺。Come on baby, buy me!</div>
+	</div>
+</a>
+<a href=\"\" target=\"_blank\" class=\"portal_tile app\">
+	<div class=\"portal_tile_shadow\">
+		<div class=\"portal_tile_title\">纸飞机 APP</div>
+		<div class=\"portal_tile_content\">实现了网站的大部分社交功能：获取信息、发布、回复、私信等。觉得用手机刷论坛特别费流量？不如试一试 APP。</div>
+	</div>
+</a>
+<a href=\"\" target=\"_blank\" class=\"portal_tile wechat\">
+	<div class=\"portal_tile_shadow\">
+		<div class=\"portal_tile_title\">微信公众号</div>
+		<div class=\"portal_tile_content\">关注“南航纸飞机”（nuaazfj）微信公众号，可以预约电脑维修和物资借用，上面还会经常推一些好玩的内容！</div>
+	</div>
+</a>
+<a href=\"\" target=\"_blank\" class=\"portal_tile video\">
+	<div class=\"portal_tile_shadow\">
+		<div class=\"portal_tile_title\">视频区</div>
+		<div class=\"portal_tile_content\">纸飞机有着丰富多彩的线下活动。不管你是亲历现场还是初来乍到，都可以看一看这里，这里有无数人的回忆。可以发弹幕吐槽哦！</div>
+	</div>
+</a>
+<a href=\"\" target=\"_blank\" class=\"portal_tile volunteer\">
+	<div class=\"portal_tile_shadow\">
+		<div class=\"portal_tile_title\">小红帽</div>
+		<div class=\"portal_tile_content\">纸飞机与校青协合作出品，这里是南航官方的志愿服务认证平台！想通过支援活动实现自己的价值？戳这里是最正确的选择！</div>
+	</div>
+</a>]]></item>
+					<item id="items"><![CDATA[10]]></item>
+				</item>
+				<item id="shownum"><![CDATA[10]]></item>
+				<item id="cachetime"><![CDATA[0]]></item>
+				<item id="cachetimerange"><![CDATA[0,0]]></item>
+				<item id="punctualupdate"><![CDATA[0]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477472803]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+		</item>
+		<item id="style">
+		</item>
+	</item>
+</root>

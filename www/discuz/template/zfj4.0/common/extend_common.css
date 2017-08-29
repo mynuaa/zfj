@@ -1,0 +1,645 @@
+/* 全局样式 */
+::-webkit-input-placeholder {
+	color: #666;
+}
+:-moz-placeholder {
+	color: #666;
+}
+::-moz-placeholder {
+	color: #666;
+}
+:-ms-input-placeholder {
+	color: #666;
+}
+body, input {
+	font-family: "Microsoft Yahei", "Helvetica", "WenQuanYi Micro Hei", sans-serif;
+}
+body {
+	width: 100%;
+	min-width: 960px;
+}
+#wp select, #wp input {
+	display: inline-block;
+	padding: 5px 8px;
+	line-height: 12px;
+	border: 1px solid rgba(0, 0, 0, 0.3);
+	box-shadow: none;
+	outline: none;
+	background: #FFF;
+	box-sizing: border-box;
+	min-width: 60px;
+	min-height: 32px;
+	vertical-align: middle;
+}
+#body_background {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: url({STYLEIMGDIR}/bg.png) #FFF no-repeat;
+	background-size: cover;
+	z-index: -1;
+}
+@media screen and (min-width: 1440px) {
+	body {
+		background-size: 100%;
+	}
+}
+#hd {
+	margin: 20px 0;
+}
+#hd .wp {
+	padding: 0;
+}
+#hd, .wp, #wp, #ft {
+	width: 960px;
+	margin-left: auto;
+	margin-right: auto;
+}
+#wp .cl {
+	width: 100%;
+	box-sizing: border-box;
+}
+.plugin .bm_h {
+	border-top: none;
+}
+.zfj_hd {
+	position: relative;
+	height: 140px;
+}
+.zfj_wp {
+	position: relative;
+}
+/* 主导航 */
+#nv {
+	box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+	overflow: visible;
+}
+#nv li {
+	background: none;
+}
+#nv li a {
+	transition: background 0.2s;
+}
+#nv li a:hover {
+	background: #C06C84;
+	text-decoration: none;
+}
+#nv, #mu {
+	border-left: none !important;
+	border-right: none !important;
+}
+#toptb {
+	display: none;
+}
+.mn {
+	overflow: visible;
+}
+#qmenu, #qmenu.a {
+	background: #FFF url({STYLEIMGDIR}/quickbg.png) no-repeat 9px 2px;
+	color: #6C5B7B;
+	width: auto;
+	padding: 0 20px 0 30px;
+}
+/* 快捷导航 */
+#qmenu_menu {
+	border: 8px solid #6C5B7B;
+	border-top: none;
+	margin-left: 8px;
+	width: auto;
+	min-width: 360px;
+}
+#qmenu_menu:before, #scbar_type_menu:before {
+	content: '';
+	display: block;
+	position: absolute;
+	top: -8px;
+	left: 0;
+	height: 8px;
+	background: #6C5B7B;
+}
+#qmenu_menu:before {
+	right: 120px;
+}
+#scbar_type_menu:before {
+	right: 52px;
+}
+/* 用户栏 */
+#lsform {
+	display: none;
+}
+#um {
+	background: url({STYLEIMGDIR}/userstatus.png) no-repeat;
+	background-size: cover;
+	padding: 12px 10px 0 0;
+	box-sizing: border-box;
+	width: 280px;
+	height: 120px;
+	position: absolute;
+	right: 0;
+    bottom: 0;
+	z-index: 2;
+}
+#um .avt {
+	position: relative;
+	top: -30px;
+	left: 20px;
+	margin: 0 25px 0 0;
+}
+#um .avt img {
+	background: none;
+	border-radius: 50%;
+	padding: 0;
+	width: 90px;
+	height: 90px;
+	box-sizing: border-box;
+	border: 5px solid rgba(255, 255, 255, 0.5);
+	transition: border 0.2s;
+}
+#um .avt:hover img {
+	border: 5px solid rgba(255, 255, 255, 0.8);
+}
+#um .zfj_userItem, #um .zfj_userInfo {
+	display: inline-block;
+	float: right;
+}
+#um .zfj_userInfo {
+	text-align: right;
+	margin-right: 10px;
+	position: absolute;
+	right: 93px;
+	top: 10px;
+	width: 160px;
+}
+#um .zfj_userInfo li {
+	height: 35px;
+	line-height: 35px;
+}
+#um .zfj_userInfo a {
+	color: #FFF !important;
+}
+#um .zfj_userItem a {
+	display: block;
+	width: 25px;
+	height: 25px;
+	overflow: hidden;
+	margin: 5px 10px 10px;
+}
+#extcreditmenu, #g_upmine, .zfj_vwmy {
+	background: transparent;
+	padding: 0;
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.zfj_vwmy {
+	position: absolute;
+	right: 0;
+}
+#um .showmenu {
+	padding: 0;
+}
+#um .showmenu.a {
+	background: none;
+	border-color: transparent;
+}
+#fjump_menu {
+	display: none !important;
+}
+/* 首页轮播 */
+#diy1 .frame {
+	border: none;
+	background: transparent;
+}
+#nv_portal .block.move-span, .fl.bm, #diy1 .frame {
+	box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+	margin: 0 0 20px;
+}
+#nv_portal #diy1 .frame {
+	box-shadow: none;
+}
+.blocktitle {
+	display: none;
+}
+.dxb_bc {
+	overflow: hidden;
+}
+/*设置*/
+#um #setup {
+	background: url({STYLEIMGDIR}/admin.png) no-repeat;
+	background-size: cover;
+}
+/*提醒*/
+#um #myprompt {
+	background: url({STYLEIMGDIR}/message.png) no-repeat;
+	background-size: cover;
+}
+/*登出*/
+#um #logout {
+	background: url({STYLEIMGDIR}/power.png) no-repeat;
+	background-size: cover;
+}
+/*其他*/
+#um #zfj_extra {
+	background: url({STYLEIMGDIR}/list.png) no-repeat;
+	background-size: cover;
+}
+/*马甲*/
+#um #myrepeats {
+	background: url({STYLEIMGDIR}/user.png) no-repeat;
+	background-size: cover;
+}
+/*在线状态*/
+#um #loginstatusid {
+	background: url({STYLEIMGDIR}/logout.png) no-repeat;
+	background-size: cover;
+	color: transparent;
+}
+/* 搜索框 */
+.zfj_scbarType_div, .zfj_scbarTxt_div, .zfj_scbarBtn_div {
+	display: inline-block;
+	position: relative;
+	vertical-align: bottom;
+}
+#scbar {
+    position: relative;
+	border: none;
+	background: none;
+    height: 24px;
+    line-height: 24px;
+    margin: 5px 20px 4px 0;
+    float: right;
+    overflow: visible;
+}
+#scbar_txt::-webkit-input-placeholder {
+	color: rgba(255, 255, 255, 0.3);;
+}
+#scbar_txt:-moz-placeholder {
+	color: rgba(255, 255, 255, 0.3);;
+}
+#scbar_txt::-moz-placeholder {
+	color: rgba(255, 255, 255, 0.3);;
+}
+#scbar_txt:-ms-input-placeholder {
+	color: rgba(255, 255, 255, 0.3);;
+}
+#scbar_txt {
+	outline: none;
+	background: transparent;
+	border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+	color: rgba(255, 255, 255, 0.3) !important;
+	font-size: 12px;
+	width: 110px;
+	-webkit-transition: all 0.2s ease-out;
+	-moz-transition: all 0.2s ease-out;
+	-ms-transition: all 0.2s ease-out;
+	-o-transition: all 0.2s ease-out;
+	transition: all 0.2s ease-out;
+}
+#scbar_txt:focus {
+	border-bottom: 1px solid #FFF;
+	color: #FFF !important;
+	width: 220px;
+}
+#scbar_type {
+	padding: 0 10px;
+	margin: 0 8px;
+	background: #FFF;
+	color: #6C5B7B !important;
+	font-weight: bold;
+	display: inline-block;
+	box-sizing: border-box;
+	text-align: center;
+}
+#scbar_type_menu {
+	position: absolute;
+	border: none;
+	top: 30px !important;
+	left: auto !important;
+	right: 0 !important;
+	z-index: 1;
+	padding: 0 8px 8px;
+	background: #6C5B7B;
+	width: 70px;
+}
+#scbar_type_menu li {
+	width: 70px;
+	height: 30px;
+	line-height: 30px;
+	font-weight: normal;
+	padding-right: 0;
+	float: none;
+}
+#scbar_type_menu li a {
+	width: 70px;
+	height: 30px;
+	padding: 0;
+	font-size: 12px;
+	text-align: center;
+	border-bottom: none;
+	color: #000 !important;
+	background: #FFF;
+}
+#scbar_type_menu li a:hover {
+	background: #E5EDF2;
+}
+#scbar_btn {
+	background: url({STYLEIMGDIR}/search.png) no-repeat;
+	background-size: cover;
+	width: 24px;
+	height: 24px;
+	outline: none;
+}
+#sg {
+	background: #FFF;
+	width:316px;
+	border: 1px solid #B2C7DA;
+}
+#sg li {
+	padding:0 8px;
+	line-height:30px;
+	font-size:14px;
+}
+#sg li span {
+	color:#999;
+}
+/* 插件同步登录 */
+.z.wi {
+	position: relative;
+}
+#sso_link {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	background: #6C5B7B;
+	width: 130px;
+}
+#sso_link a {
+	display: block;
+	width: 100%;
+	text-align: center;
+	height: 36px;
+	line-height: 36px;
+	color: white;
+}
+#sso_link a:hover {
+	background: #C06C84;
+	text-decoration: none;
+}
+/* 插件天气 */
+#toptbmsg {
+	position: absolute;
+	bottom: 0;
+	background: rgba(255, 255, 255, 0.3);
+	width: 100%;
+	height: 30px;
+	line-height: 30px;
+}
+#toptbmsg > div > span {
+	display: inline-block;
+	margin-left: 10px;
+	margin-right: 60px;
+	color: #000;
+}
+.zfj_frame {
+	background: rgba(255, 255, 255, 0);
+	border: 0px;
+}
+.zfj_frame .block {
+	margin: 0;
+}
+#zfj_ul {
+	width: 960px;
+	background: rgba(255, 255, 255, 0);
+}
+#zfj_ul .white, #zfj_ul .pink {
+	width: 100%;
+}
+#zfj_ul .white {
+	background: rgba(255, 255, 255, 0.3);
+}
+#zfj_ul .pink {
+	background: rgba(217, 167, 142, 0.9);
+}
+#zfj_ul .white li, #zfj_ul .pink li {
+	display: inline-block;
+	width: 19%;
+	height: 35px;
+	line-height: 35px;
+	text-align: center;
+}
+.white .zfj_ul_header {
+	background: rgba(246, 114, 128, 0.5);
+}
+.pink .zfj_ul_header {
+	background: rgba(192, 108, 132, 0.5);
+}
+/* 插件提醒 */
+#my_calendar {
+	position: absolute;
+	line-height: 1.2em;
+	text-align: center;
+	font-size: 16px;
+	box-sizing: border-box;
+	background: #FFF;
+	box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+}
+#tb_header {
+	background: #FFF;
+	font-size: 0.8em;
+	color: rgb(188, 188, 185);
+	height: 30px;
+	line-height: 30px;
+}
+.my_datename {
+	font-family: "微软雅黑", "SimKai", "仿宋";
+	margin: 0 5px;
+	color: black;
+}
+#my_calendar table {
+	width: 100%;
+	height: 100%;
+}
+#my_time span {
+	font-weight: bold;
+	font-family: "Consolas", "Courier New", "Lucida Console";
+	display: inline-block;
+	width: 2em;
+}
+#mytime {
+	margin: 5px 0 5px;
+}
+#mc_day, #mc_hour, #mc_min, #mc_sec {
+	display: inline-block;
+	margin-bottom: 5px;
+}
+#td_day, #td_hour, #td_min, #td_sec {
+	background: rgb(53, 92, 125);
+	height: 60px;
+	width: 62px;
+	color: white;
+}
+#td_day, #td_hour, #td_min {
+	border-right: 1px solid gray;
+}
+/* 各种底色 */
+.dxb_bc > * {
+	float: left;
+}
+.tbl_left, .tbl_right {
+	font-size: 15px;
+	line-height: 36px;
+	text-align: center;
+}
+.tbl_left tr:nth-child(even), .tbl_right tr:nth-child(even) {
+	background: rgba(0, 0, 0, 0.05);
+}
+.tbl_left {
+	width: 16%;
+	background: url({STYLEIMGDIR}/tbl_left.png) no-repeat;
+	color: #FFF;
+}
+.tbl_right {
+	width: 84%;
+	background: rgba(255, 255, 255, 0.8);
+}
+/* 瓷砖简介 */
+.portal_tile {
+	float: left;
+	width: 320px;
+	height: 150px;
+	background-color: #666;
+	background-repeat: no-repeat;
+	color: #FFF;
+	overflow: hidden;
+	text-decoration: none !important;
+	background-size: 100%;
+	background-position: center;
+	-webkit-transition: all 0.3s;
+	-moz-transition: all 0.3s;
+	-ms-transition: all 0.3s;
+	-o-transition: all 0.3s;
+	transition: all 0.3s;
+}
+.portal_tile_shadow {
+	width: 100%;
+	height: 150px;
+	box-sizing: border-box;
+	padding: 20px;
+	background: rgba(0, 0, 0, 0.8);
+	-webkit-transform: translateY(100%);
+	-moz-transform: translateY(100%);
+	-ms-transform: translateY(100%);
+	-o-transform: translateY(100%);
+	transform: translateY(100%);
+	-webkit-transition: all 0.3s;
+	-moz-transition: all 0.3s;
+	-ms-transition: all 0.3s;
+	-o-transition: all 0.3s;
+	transition: all 0.3s;
+}
+.portal_tile:hover {
+	background-size: 150%;
+}
+.portal_tile:hover .portal_tile_shadow {
+	-webkit-transform: translateY(0);
+	-moz-transform: translateY(0);
+	-ms-transform: translateY(0);
+	-o-transform: translateY(0);
+	transform: translateY(0);
+}
+.portal_tile_title {
+	font-size: 1.5em;
+	font-weight: normal;
+	text-align: center;
+	margin: 10px 5px;
+}
+.portal_tile.forum {
+	background-image: url({STYLEIMGDIR}/tiles/forum.png);
+}
+.portal_tile.mall {
+	background-image: url({STYLEIMGDIR}/tiles/mall.png);
+}
+.portal_tile.app {
+	background-image: url({STYLEIMGDIR}/tiles/app.png);
+}
+.portal_tile.wechat {
+	background-image: url({STYLEIMGDIR}/tiles/wechat.png);
+}
+.portal_tile.video {
+	background-image: url({STYLEIMGDIR}/tiles/video.png);
+}
+.portal_tile.volunteer {
+	background-image: url({STYLEIMGDIR}/tiles/volunteer.png);
+}
+[id^=qbtj] {
+    padding: 10px;
+}
+.block_title {
+	margin-bottom: 0 !important;
+
+}
+/* 弹出菜单 */
+#extcreditmenu_menu, #g_upmine_menu, .black_pop {
+	position: relative;
+	margin-top: 12px;
+	margin-left: -10px;
+	border: 1px solid #DDD;
+	background: #333;
+	color: #DDD;
+	border-radius: 4px;
+	padding: 10px;
+}
+#extcreditmenu_menu:before, #g_upmine_menu:before, .black_pop:before {
+	content: '';
+	display: block;
+	position: absolute;
+	background: #333;
+	border: 1px solid #DDD;
+	top: -5px;
+	left: 17px;
+	width: 10px;
+	height: 10px;
+	transform: rotate(45deg);
+	overflow: hidden;
+	z-index: 1;
+}
+#extcreditmenu_menu:after, #g_upmine_menu:after, .black_pop:after {
+	content: '';
+	display: block;
+	background: #333;
+	position: absolute;
+	top: 0;
+	left: 3px;
+	right: 3px;
+	height: 10px;
+	z-index: 2;
+}
+#extcreditmenu_menu a, #g_upmine_menu a, .black_pop a {
+	color: #DDD;
+	border-bottom: none;
+	line-height: 28px;
+	padding: 0 10px;
+}
+#extcreditmenu_menu a:hover, #g_upmine_menu a:hover, .black_pop a:hover {
+	background: rgba(255, 255, 255, 0.2);
+	color: #FFF;
+}
+#myprompt_menu em {
+	margin: 7px 7px 7px 0;
+}
+#extcreditmenu_menu .ignore_notice, #g_upmine_menu .ignore_notice, .black_pop .ignore_notice {
+	z-index: 3;
+}
+#extcreditmenu_menu .ignore_notice, #g_upmine_menu .ignore_notice, .black_pop .ignore_notice {
+	margin: 4px !important;
+}
+#extcreditmenu_menu .ignore_notice:hover, #g_upmine_menu .ignore_notice:hover, .black_pop .ignore_notice:hover {
+	background-position-y: -12px;
+}
+#g_upmine_menu li {
+	padding-left: 0 !important;
+}

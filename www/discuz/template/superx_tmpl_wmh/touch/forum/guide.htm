@@ -1,0 +1,84 @@
+<!--{template common/header}-->
+
+<div class="superx_marno">
+<div data-am-widget="slider" class="am-slider am-slider-a1 wmh_slider" data-am-slider='{"directionNav":false}'>
+	<!--{$_G['cache']['plugin']['superx_wmh']['wmh_homecarousel']}-->
+</div>
+<div data-am-widget="list_news" class="am-list-news am-list-news-default">
+	<div class="am-list-news-hd am-cf">
+		<a href="#">
+			<h2><!--{$SC_LANG[newsrec]}--></h2>
+			<span class="am-list-news-more am-fr"><!--{$SC_LANG[more]}-->&raquo;</span>
+		</a>
+	</div>
+	<div class="am-list-news-bd">
+		<!--{$_G['cache']['plugin']['superx_wmh']['wmh_newsrecom']}-->
+	</div>
+</div>
+<div data-am-widget="tabs" class="am-tabs am-tabs-d2">
+	<ul class="am-tabs-nav am-cf">
+		<li class="am-active">
+			<a href="[data-tab-panel-0]"><!--{$SC_LANG[entertainment]}--></a>
+		</li>
+		<li class="">
+			<a href="[data-tab-panel-1]"><!--{$SC_LANG[domestic]}--></a>
+		</li>
+		<li class="">
+			<a href="[data-tab-panel-2]"><!--{$SC_LANG[hotimg]}--></a>
+		</li>
+	</ul>
+	<div class="am-tabs-bd">
+		<div data-tab-panel-0 class="am-tab-panel am-active">
+			<div data-am-widget="list_news" class="am-list-news am-list-news-default">
+				<div class="am-list-news-bd">
+					<!--{$_G['cache']['plugin']['superx_wmh']['wmh_entertainment']}-->
+				</div>
+			</div>
+		</div>
+		<div data-tab-panel-1 class="am-tab-panel ">
+			<div data-am-widget="list_news" class="am-list-news am-list-news-default">
+				<div class="am-list-news-bd">
+					<ul class="am-list">
+						<!--{$_G['cache']['plugin']['superx_wmh']['wmh_domestic']}-->
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div data-tab-panel-2 class="am-tab-panel">
+			<!--{$_G['cache']['plugin']['superx_wmh']['wmh_hotimg']}-->
+		</div>
+	</div>
+</div>
+<ul data-am-widget="gallery" class="am-gallery am-avg-sm-2 am-avg-md-3 am-avg-lg-4 am-gallery-default">
+	<div class="am-list-news-hd am-cf">
+		<a href="###">
+			<h2><!--{$SC_LANG[hotconcern]}--></h2>
+			<span class="am-list-news-more am-fr"><!--{$SC_LANG[more]}-->&raquo;</span>
+		</a>
+	</div>
+	<!--{$_G['cache']['plugin']['superx_wmh']['wmh_hotattention']}-->
+</ul>
+<div data-am-widget="list_news" class="am-list-news am-list-news-default">
+	<div class="am-list-news-hd am-cf">
+		<a href="##" class="">
+			<h2><!--{$SC_LANG[rectheme]}--></h2>
+			<span class="am-list-news-more am-fr"><!--{$SC_LANG[more]}-->&raquo;</span>
+		</a>
+	</div>
+	<div class="am-list-news-bd">
+		<!--{$_G['cache']['plugin']['superx_wmh']['wmh_recomtheme']}-->
+	</div>
+</div>
+<div data-am-widget="list_news" class="am-list-news am-list-news-default">
+	<div class="am-list-news-hd am-cf">
+		<a href="forum.php?forumlist=1&mobile=1" class="">
+			<h2><!--{$SC_LANG[navigation]}--></h2>
+			<span class="am-list-news-more am-fr"><!--{$SC_LANG[getinto]}-->&raquo;</span>
+		</a>
+	</div>
+	<div class="am-list-news-bd" style="margin-bottom: 60px;">
+		<!--{$_G['cache']['plugin']['superx_wmh']['wmh_nav']}-->
+	</div>
+</div>
+</div>
+<!--{template common/footer}-->

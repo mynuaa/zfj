@@ -1,0 +1,1871 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<root>
+	<item id="spacecss"><![CDATA[]]></item>
+	<item id="layoutdata">
+		<item id="diy1">
+			<item id="frame`framelIdjIU">
+				<item id="attr">
+					<item id="name"><![CDATA[framelIdjIU]]></item>
+					<item id="moveable"><![CDATA[true]]></item>
+					<item id="className"><![CDATA[frame move-span cl frame-2-1]]></item>
+					<item id="titles"><![CDATA[]]></item>
+				</item>
+				<item id="column`framelIdjIU_left">
+					<item id="attr">
+						<item id="name"><![CDATA[framelIdjIU_left]]></item>
+						<item id="className"><![CDATA[column frame-2-1-l]]></item>
+					</item>
+					<item id="tab`tabYJfJF6">
+						<item id="attr">
+							<item id="name"><![CDATA[tabYJfJF6]]></item>
+							<item id="moveable"><![CDATA[true]]></item>
+							<item id="className"><![CDATA[new_sl frame-tab move-span cl]]></item>
+							<item id="titles">
+								<item id="className">
+									<item id="0"><![CDATA[tab-title title column cl]]></item>
+								</item>
+								<item id="style"><![CDATA[]]></item>
+								<item id="switchType">
+									<item id="0"><![CDATA[mouseover]]></item>
+								</item>
+							</item>
+						</item>
+						<item id="column`tabYJfJF6_title">
+							<item id="attr">
+								<item id="name"><![CDATA[tabYJfJF6_title]]></item>
+								<item id="className"><![CDATA[tab-title title column cl]]></item>
+							</item>
+							<item id="block`portal_block_588">
+								<item id="attr">
+									<item id="name"><![CDATA[portal_block_588]]></item>
+									<item id="className"><![CDATA[block move-span]]></item>
+									<item id="titles">
+										<item id="className">
+											<item id="0"><![CDATA[blocktitle title]]></item>
+										</item>
+										<item id="style"><![CDATA[]]></item>
+										<item id="first">
+											<item id="text"><![CDATA[最新主题]]></item>
+											<item id="href"><![CDATA[]]></item>
+											<item id="color"><![CDATA[]]></item>
+											<item id="float"><![CDATA[]]></item>
+											<item id="margin"><![CDATA[]]></item>
+											<item id="font-size"><![CDATA[]]></item>
+											<item id="className"><![CDATA[titletext]]></item>
+											<item id="src"><![CDATA[]]></item>
+										</item>
+									</item>
+								</item>
+							</item>
+							<item id="block`portal_block_589">
+								<item id="attr">
+									<item id="name"><![CDATA[portal_block_589]]></item>
+									<item id="className"><![CDATA[block move-span]]></item>
+									<item id="titles">
+										<item id="className">
+											<item id="0"><![CDATA[blocktitle title]]></item>
+										</item>
+										<item id="style"><![CDATA[]]></item>
+										<item id="first">
+											<item id="text"><![CDATA[热门主题]]></item>
+											<item id="href"><![CDATA[]]></item>
+											<item id="color"><![CDATA[]]></item>
+											<item id="float"><![CDATA[]]></item>
+											<item id="margin"><![CDATA[]]></item>
+											<item id="font-size"><![CDATA[]]></item>
+											<item id="className"><![CDATA[titletext]]></item>
+											<item id="src"><![CDATA[]]></item>
+										</item>
+									</item>
+								</item>
+							</item>
+							<item id="block`portal_block_592">
+								<item id="attr">
+									<item id="name"><![CDATA[portal_block_592]]></item>
+									<item id="className"><![CDATA[block move-span]]></item>
+									<item id="titles">
+										<item id="className">
+											<item id="0"><![CDATA[blocktitle title]]></item>
+										</item>
+										<item id="style"><![CDATA[]]></item>
+										<item id="first">
+											<item id="text"><![CDATA[全站推荐]]></item>
+											<item id="href"><![CDATA[]]></item>
+											<item id="color"><![CDATA[]]></item>
+											<item id="float"><![CDATA[]]></item>
+											<item id="margin"><![CDATA[]]></item>
+											<item id="font-size"><![CDATA[]]></item>
+											<item id="className"><![CDATA[titletext]]></item>
+											<item id="src"><![CDATA[]]></item>
+										</item>
+									</item>
+								</item>
+							</item>
+							<item id="block`portal_block_593">
+								<item id="attr">
+									<item id="name"><![CDATA[portal_block_593]]></item>
+									<item id="className"><![CDATA[block move-span]]></item>
+									<item id="titles">
+										<item id="className">
+											<item id="0"><![CDATA[blocktitle title]]></item>
+										</item>
+										<item id="style"><![CDATA[]]></item>
+										<item id="first">
+											<item id="text"><![CDATA[全站精华]]></item>
+											<item id="href"><![CDATA[]]></item>
+											<item id="color"><![CDATA[]]></item>
+											<item id="float"><![CDATA[]]></item>
+											<item id="margin"><![CDATA[]]></item>
+											<item id="font-size"><![CDATA[]]></item>
+											<item id="className"><![CDATA[titletext]]></item>
+											<item id="src"><![CDATA[]]></item>
+										</item>
+									</item>
+								</item>
+							</item>
+							<item id="block`portal_block_594">
+								<item id="attr">
+									<item id="name"><![CDATA[portal_block_594]]></item>
+									<item id="className"><![CDATA[block move-span]]></item>
+									<item id="titles">
+										<item id="className">
+											<item id="0"><![CDATA[blocktitle title]]></item>
+										</item>
+										<item id="style"><![CDATA[]]></item>
+										<item id="first">
+											<item id="text"><![CDATA[最新公告]]></item>
+											<item id="href"><![CDATA[]]></item>
+											<item id="color"><![CDATA[]]></item>
+											<item id="float"><![CDATA[]]></item>
+											<item id="margin"><![CDATA[]]></item>
+											<item id="font-size"><![CDATA[]]></item>
+											<item id="className"><![CDATA[titletext]]></item>
+											<item id="src"><![CDATA[]]></item>
+										</item>
+									</item>
+								</item>
+							</item>
+						</item>
+					</item>
+				</item>
+				<item id="column`framelIdjIU_center">
+					<item id="attr">
+						<item id="name"><![CDATA[framelIdjIU_center]]></item>
+						<item id="className"><![CDATA[column frame-2-1-r]]></item>
+					</item>
+					<item id="block`portal_block_591">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_591]]></item>
+							<item id="className"><![CDATA[block_title block move-span]]></item>
+							<item id="titles"><![CDATA[]]></item>
+						</item>
+					</item>
+					<item id="block`portal_block_590">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_590]]></item>
+							<item id="className"><![CDATA[sl_w block move-span]]></item>
+							<item id="titles"><![CDATA[]]></item>
+						</item>
+					</item>
+					<item id="block`portal_block_596">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_596]]></item>
+							<item id="className"><![CDATA[block_title block move-span]]></item>
+							<item id="titles">
+								<item id="className">
+									<item id="0"><![CDATA[blocktitle title]]></item>
+								</item>
+								<item id="style"><![CDATA[]]></item>
+								<item id="first">
+									<item id="text"><![CDATA[广告]]></item>
+									<item id="href"><![CDATA[]]></item>
+									<item id="color"><![CDATA[]]></item>
+									<item id="float"><![CDATA[]]></item>
+									<item id="margin"><![CDATA[]]></item>
+									<item id="font-size"><![CDATA[]]></item>
+									<item id="className"><![CDATA[titletext]]></item>
+									<item id="src"><![CDATA[]]></item>
+								</item>
+							</item>
+						</item>
+					</item>
+					<item id="block`portal_block_595">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_595]]></item>
+							<item id="className"><![CDATA[block move-span]]></item>
+							<item id="titles">
+								<item id="className">
+									<item id="0"><![CDATA[blocktitle title]]></item>
+								</item>
+								<item id="style"><![CDATA[]]></item>
+								<item id="first">
+									<item id="text"><![CDATA[广告]]></item>
+									<item id="href"><![CDATA[]]></item>
+									<item id="color"><![CDATA[]]></item>
+									<item id="float"><![CDATA[]]></item>
+									<item id="margin"><![CDATA[]]></item>
+									<item id="font-size"><![CDATA[]]></item>
+									<item id="className"><![CDATA[titletext]]></item>
+									<item id="src"><![CDATA[]]></item>
+								</item>
+							</item>
+						</item>
+					</item>
+				</item>
+			</item>
+		</item>
+		<item id="diy_chart"><![CDATA[]]></item>
+		<item id="qbtj_wdnh">
+			<item id="frame`frameBESW0f">
+				<item id="attr">
+					<item id="name"><![CDATA[frameBESW0f]]></item>
+					<item id="moveable"><![CDATA[true]]></item>
+					<item id="className"><![CDATA[gid_205 frame move-span cl frame-1-1]]></item>
+					<item id="titles">
+						<item id="className">
+							<item id="0"><![CDATA[frame-title title]]></item>
+						</item>
+						<item id="style"><![CDATA[]]></item>
+						<item id="first">
+							<item id="text"><![CDATA[区版推荐]]></item>
+							<item id="href"><![CDATA[]]></item>
+							<item id="color"><![CDATA[]]></item>
+							<item id="float"><![CDATA[]]></item>
+							<item id="margin"><![CDATA[]]></item>
+							<item id="font-size"><![CDATA[]]></item>
+							<item id="className"><![CDATA[titletext]]></item>
+							<item id="src"><![CDATA[]]></item>
+						</item>
+					</item>
+				</item>
+				<item id="column`frameBESW0f_left">
+					<item id="attr">
+						<item id="name"><![CDATA[frameBESW0f_left]]></item>
+						<item id="className"><![CDATA[column frame-1-1-l]]></item>
+					</item>
+					<item id="block`portal_block_582">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_582]]></item>
+							<item id="className"><![CDATA[sl_x block move-span]]></item>
+							<item id="titles">
+								<item id="className">
+									<item id="0"><![CDATA[blocktitle title]]></item>
+								</item>
+								<item id="style"><![CDATA[]]></item>
+								<item id="first">
+									<item id="text"><![CDATA[区版推荐]]></item>
+									<item id="href"><![CDATA[]]></item>
+									<item id="color"><![CDATA[]]></item>
+									<item id="float"><![CDATA[]]></item>
+									<item id="margin"><![CDATA[]]></item>
+									<item id="font-size"><![CDATA[]]></item>
+									<item id="className"><![CDATA[titletext]]></item>
+									<item id="src"><![CDATA[]]></item>
+								</item>
+							</item>
+						</item>
+					</item>
+				</item>
+				<item id="column`frameBESW0f_center">
+					<item id="attr">
+						<item id="name"><![CDATA[frameBESW0f_center]]></item>
+						<item id="className"><![CDATA[column frame-1-1-r]]></item>
+					</item>
+					<item id="block`portal_block_587">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_587]]></item>
+							<item id="className"><![CDATA[block move-span]]></item>
+							<item id="titles"><![CDATA[]]></item>
+						</item>
+					</item>
+				</item>
+			</item>
+		</item>
+		<item id="qbtj_xskj">
+			<item id="frame`framezZVOR9">
+				<item id="attr">
+					<item id="name"><![CDATA[framezZVOR9]]></item>
+					<item id="moveable"><![CDATA[true]]></item>
+					<item id="className"><![CDATA[gid_3 frame move-span cl frame-1-1]]></item>
+					<item id="titles">
+						<item id="className">
+							<item id="0"><![CDATA[frame-title title]]></item>
+						</item>
+						<item id="style"><![CDATA[]]></item>
+						<item id="first">
+							<item id="text"><![CDATA[区版推荐]]></item>
+							<item id="href"><![CDATA[]]></item>
+							<item id="color"><![CDATA[]]></item>
+							<item id="float"><![CDATA[]]></item>
+							<item id="margin"><![CDATA[]]></item>
+							<item id="font-size"><![CDATA[]]></item>
+							<item id="className"><![CDATA[titletext]]></item>
+							<item id="src"><![CDATA[]]></item>
+						</item>
+					</item>
+				</item>
+				<item id="column`framezZVOR9_left">
+					<item id="attr">
+						<item id="name"><![CDATA[framezZVOR9_left]]></item>
+						<item id="className"><![CDATA[column frame-1-1-l]]></item>
+					</item>
+					<item id="block`portal_block_583">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_583]]></item>
+							<item id="className"><![CDATA[sl_x block move-span]]></item>
+							<item id="titles">
+								<item id="className">
+									<item id="0"><![CDATA[blocktitle title]]></item>
+								</item>
+								<item id="style"><![CDATA[]]></item>
+								<item id="first">
+									<item id="text"><![CDATA[区版推荐]]></item>
+									<item id="href"><![CDATA[]]></item>
+									<item id="color"><![CDATA[]]></item>
+									<item id="float"><![CDATA[]]></item>
+									<item id="margin"><![CDATA[]]></item>
+									<item id="font-size"><![CDATA[]]></item>
+									<item id="className"><![CDATA[titletext]]></item>
+									<item id="src"><![CDATA[]]></item>
+								</item>
+							</item>
+						</item>
+					</item>
+				</item>
+				<item id="column`framezZVOR9_center">
+					<item id="attr">
+						<item id="name"><![CDATA[framezZVOR9_center]]></item>
+						<item id="className"><![CDATA[column frame-1-1-r]]></item>
+					</item>
+					<item id="block`portal_block_585">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_585]]></item>
+							<item id="className"><![CDATA[block move-span]]></item>
+							<item id="titles"><![CDATA[]]></item>
+						</item>
+					</item>
+				</item>
+			</item>
+		</item>
+		<item id="qbtj_wtys">
+			<item id="frame`framec1dI80">
+				<item id="attr">
+					<item id="name"><![CDATA[framec1dI80]]></item>
+					<item id="moveable"><![CDATA[true]]></item>
+					<item id="className"><![CDATA[gid_4 frame move-span cl frame-1-1]]></item>
+					<item id="titles">
+						<item id="className">
+							<item id="0"><![CDATA[frame-title title]]></item>
+						</item>
+						<item id="style"><![CDATA[]]></item>
+						<item id="first">
+							<item id="text"><![CDATA[区版推荐]]></item>
+							<item id="href"><![CDATA[]]></item>
+							<item id="color"><![CDATA[]]></item>
+							<item id="float"><![CDATA[]]></item>
+							<item id="margin"><![CDATA[]]></item>
+							<item id="font-size"><![CDATA[]]></item>
+							<item id="className"><![CDATA[titletext]]></item>
+							<item id="src"><![CDATA[]]></item>
+						</item>
+					</item>
+				</item>
+				<item id="column`framec1dI80_left">
+					<item id="attr">
+						<item id="name"><![CDATA[framec1dI80_left]]></item>
+						<item id="className"><![CDATA[column frame-1-1-l]]></item>
+					</item>
+					<item id="block`portal_block_584">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_584]]></item>
+							<item id="className"><![CDATA[sl_x block move-span]]></item>
+							<item id="titles">
+								<item id="className">
+									<item id="0"><![CDATA[blocktitle title]]></item>
+								</item>
+								<item id="style"><![CDATA[]]></item>
+								<item id="first">
+									<item id="text"><![CDATA[区版推荐]]></item>
+									<item id="href"><![CDATA[]]></item>
+									<item id="color"><![CDATA[]]></item>
+									<item id="float"><![CDATA[]]></item>
+									<item id="margin"><![CDATA[]]></item>
+									<item id="font-size"><![CDATA[]]></item>
+									<item id="className"><![CDATA[titletext]]></item>
+									<item id="src"><![CDATA[]]></item>
+								</item>
+							</item>
+						</item>
+					</item>
+				</item>
+				<item id="column`framec1dI80_center">
+					<item id="attr">
+						<item id="name"><![CDATA[framec1dI80_center]]></item>
+						<item id="className"><![CDATA[column frame-1-1-r]]></item>
+					</item>
+					<item id="block`portal_block_586">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_586]]></item>
+							<item id="className"><![CDATA[block move-span]]></item>
+							<item id="titles"><![CDATA[]]></item>
+						</item>
+					</item>
+				</item>
+			</item>
+		</item>
+		<item id="qbtj_ylxx">
+			<item id="frame`framec1dI80">
+				<item id="attr">
+					<item id="name"><![CDATA[framec1dI80]]></item>
+					<item id="moveable"><![CDATA[true]]></item>
+					<item id="className"><![CDATA[gid_4 frame move-span cl frame-1-1]]></item>
+					<item id="titles"><![CDATA[]]></item>
+				</item>
+				<item id="column`framec1dI80_left">
+					<item id="attr">
+						<item id="name"><![CDATA[framec1dI80_left]]></item>
+						<item id="className"><![CDATA[column frame-1-1-l]]></item>
+					</item>
+					<item id="block`portal_block_584">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_584]]></item>
+							<item id="className"><![CDATA[sl_x block move-span]]></item>
+							<item id="titles">
+								<item id="className">
+									<item id="0"><![CDATA[blocktitle title]]></item>
+								</item>
+								<item id="style"><![CDATA[]]></item>
+								<item id="first">
+									<item id="text"><![CDATA[区版推荐]]></item>
+									<item id="href"><![CDATA[]]></item>
+									<item id="color"><![CDATA[]]></item>
+									<item id="float"><![CDATA[]]></item>
+									<item id="margin"><![CDATA[]]></item>
+									<item id="font-size"><![CDATA[]]></item>
+									<item id="className"><![CDATA[titletext]]></item>
+									<item id="src"><![CDATA[]]></item>
+								</item>
+							</item>
+						</item>
+					</item>
+				</item>
+				<item id="column`framec1dI80_center">
+					<item id="attr">
+						<item id="name"><![CDATA[framec1dI80_center]]></item>
+						<item id="className"><![CDATA[column frame-1-1-r]]></item>
+					</item>
+					<item id="block`portal_block_586">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_586]]></item>
+							<item id="className"><![CDATA[block move-span]]></item>
+							<item id="titles"><![CDATA[]]></item>
+						</item>
+					</item>
+				</item>
+			</item>
+		</item>
+		<item id="qbtj_qgjl">
+			<item id="frame`framec1dI80">
+				<item id="attr">
+					<item id="name"><![CDATA[framec1dI80]]></item>
+					<item id="moveable"><![CDATA[true]]></item>
+					<item id="className"><![CDATA[gid_4 frame move-span cl frame-1-1]]></item>
+					<item id="titles"><![CDATA[]]></item>
+				</item>
+				<item id="column`framec1dI80_left">
+					<item id="attr">
+						<item id="name"><![CDATA[framec1dI80_left]]></item>
+						<item id="className"><![CDATA[column frame-1-1-l]]></item>
+					</item>
+					<item id="block`portal_block_584">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_584]]></item>
+							<item id="className"><![CDATA[sl_x block move-span]]></item>
+							<item id="titles">
+								<item id="className">
+									<item id="0"><![CDATA[blocktitle title]]></item>
+								</item>
+								<item id="style"><![CDATA[]]></item>
+								<item id="first">
+									<item id="text"><![CDATA[区版推荐]]></item>
+									<item id="href"><![CDATA[]]></item>
+									<item id="color"><![CDATA[]]></item>
+									<item id="float"><![CDATA[]]></item>
+									<item id="margin"><![CDATA[]]></item>
+									<item id="font-size"><![CDATA[]]></item>
+									<item id="className"><![CDATA[titletext]]></item>
+									<item id="src"><![CDATA[]]></item>
+								</item>
+							</item>
+						</item>
+					</item>
+				</item>
+				<item id="column`framec1dI80_center">
+					<item id="attr">
+						<item id="name"><![CDATA[framec1dI80_center]]></item>
+						<item id="className"><![CDATA[column frame-1-1-r]]></item>
+					</item>
+					<item id="block`portal_block_586">
+						<item id="attr">
+							<item id="name"><![CDATA[portal_block_586]]></item>
+							<item id="className"><![CDATA[block move-span]]></item>
+							<item id="titles"><![CDATA[]]></item>
+						</item>
+					</item>
+				</item>
+			</item>
+		</item>
+		<item id="diy3"><![CDATA[]]></item>
+	</item>
+	<item id="blockdata">
+		<item id="block">
+			<item id="582">
+				<item id="bid"><![CDATA[582]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[我的南航区版推荐]]></item>
+				<item id="title"><![CDATA[<div class="blocktitle title" style=""><span class="titletext" style="float:;margin-left:px;font-size:;color: !important;">区版推荐</span></div>]]></item>
+				<item id="classname"><![CDATA[sl_x]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[15]]></item>
+				<item id="blockstyle"><![CDATA[]]></item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[threadspecified]]></item>
+				<item id="param">
+					<item id="tids"><![CDATA[1,2]]></item>
+					<item id="uids"><![CDATA[]]></item>
+					<item id="keyword"><![CDATA[]]></item>
+					<item id="typeids"><![CDATA[]]></item>
+					<item id="special">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="viewmod"><![CDATA[0]]></item>
+					<item id="rewardstatus"><![CDATA[0]]></item>
+					<item id="picrequired"><![CDATA[0]]></item>
+					<item id="titlelength"><![CDATA[60]]></item>
+					<item id="summarylength"><![CDATA[80]]></item>
+					<item id="items"><![CDATA[10]]></item>
+					<item id="tagkeyword"><![CDATA[]]></item>
+					<item id="sortids">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="recommend"><![CDATA[1]]></item>
+					<item id="orderby"><![CDATA[dateline]]></item>
+					<item id="postdateline"><![CDATA[0]]></item>
+					<item id="lastpost"><![CDATA[0]]></item>
+					<item id="highlight"><![CDATA[0]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="fids">
+						<item id="0"><![CDATA[205]]></item>
+					</item>
+					<item id="bannedids"><![CDATA[271186,290194,289691]]></item>
+				</item>
+				<item id="shownum"><![CDATA[10]]></item>
+				<item id="cachetime"><![CDATA[3600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[1]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477636911]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[1]]></item>
+			</item>
+			<item id="583">
+				<item id="bid"><![CDATA[583]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[学术科技区版推荐]]></item>
+				<item id="title"><![CDATA[<div class="blocktitle title" style=""><span class="titletext" style="float:;margin-left:px;font-size:;color: !important;">区版推荐</span></div>]]></item>
+				<item id="classname"><![CDATA[sl_x]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[15]]></item>
+				<item id="blockstyle"><![CDATA[]]></item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[thread]]></item>
+				<item id="param">
+					<item id="tids"><![CDATA[]]></item>
+					<item id="uids"><![CDATA[]]></item>
+					<item id="keyword"><![CDATA[]]></item>
+					<item id="tagkeyword"><![CDATA[]]></item>
+					<item id="fids">
+						<item id="0"><![CDATA[3]]></item>
+					</item>
+					<item id="typeids"><![CDATA[]]></item>
+					<item id="sortids">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="recommend"><![CDATA[1]]></item>
+					<item id="viewmod"><![CDATA[0]]></item>
+					<item id="rewardstatus"><![CDATA[0]]></item>
+					<item id="picrequired"><![CDATA[0]]></item>
+					<item id="orderby"><![CDATA[dateline]]></item>
+					<item id="postdateline"><![CDATA[0]]></item>
+					<item id="lastpost"><![CDATA[0]]></item>
+					<item id="highlight"><![CDATA[0]]></item>
+					<item id="titlelength"><![CDATA[60]]></item>
+					<item id="summarylength"><![CDATA[80]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="items"><![CDATA[10]]></item>
+					<item id="bannedids"><![CDATA[275909,276017]]></item>
+				</item>
+				<item id="shownum"><![CDATA[10]]></item>
+				<item id="cachetime"><![CDATA[3600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[0]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477637159]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+			<item id="584">
+				<item id="bid"><![CDATA[584]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[文体艺术区版推荐]]></item>
+				<item id="title"><![CDATA[<div class="blocktitle title" style=""><span class="titletext" style="float:;margin-left:px;font-size:;color: !important;">区版推荐</span></div>]]></item>
+				<item id="classname"><![CDATA[sl_x]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[15]]></item>
+				<item id="blockstyle"><![CDATA[]]></item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[thread]]></item>
+				<item id="param">
+					<item id="tids"><![CDATA[]]></item>
+					<item id="uids"><![CDATA[]]></item>
+					<item id="keyword"><![CDATA[]]></item>
+					<item id="tagkeyword"><![CDATA[]]></item>
+					<item id="fids">
+						<item id="0"><![CDATA[4]]></item>
+					</item>
+					<item id="typeids"><![CDATA[]]></item>
+					<item id="sortids">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="digest">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="stick">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="recommend"><![CDATA[1]]></item>
+					<item id="viewmod"><![CDATA[0]]></item>
+					<item id="rewardstatus"><![CDATA[0]]></item>
+					<item id="picrequired"><![CDATA[0]]></item>
+					<item id="orderby"><![CDATA[dateline]]></item>
+					<item id="postdateline"><![CDATA[0]]></item>
+					<item id="lastpost"><![CDATA[0]]></item>
+					<item id="highlight"><![CDATA[0]]></item>
+					<item id="titlelength"><![CDATA[60]]></item>
+					<item id="summarylength"><![CDATA[80]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="items"><![CDATA[10]]></item>
+					<item id="bannedids"><![CDATA[270907,271432,274549,278333,277479,278718,277160,280706,276795,278402,281275,280532,287202,288058,288173]]></item>
+				</item>
+				<item id="shownum"><![CDATA[10]]></item>
+				<item id="cachetime"><![CDATA[3600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[0]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477636554]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+			<item id="585">
+				<item id="bid"><![CDATA[585]]></item>
+				<item id="blockclass"><![CDATA[space_pic]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[学术科技图片]]></item>
+				<item id="title"><![CDATA[]]></item>
+				<item id="classname"><![CDATA[]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[76]]></item>
+				<item id="blockstyle"><![CDATA[]]></item>
+				<item id="picwidth"><![CDATA[445]]></item>
+				<item id="picheight"><![CDATA[200]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[pichot]]></item>
+				<item id="param">
+					<item id="hours"><![CDATA[720]]></item>
+					<item id="titlelength"><![CDATA[40]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="items"><![CDATA[2]]></item>
+					<item id="bannedids"><![CDATA[239123,239094]]></item>
+				</item>
+				<item id="shownum"><![CDATA[2]]></item>
+				<item id="cachetime"><![CDATA[3600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[1]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477637169]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+			<item id="586">
+				<item id="bid"><![CDATA[586]]></item>
+				<item id="blockclass"><![CDATA[space_pic]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[文体艺术图片]]></item>
+				<item id="title"><![CDATA[]]></item>
+				<item id="classname"><![CDATA[]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[76]]></item>
+				<item id="blockstyle"><![CDATA[]]></item>
+				<item id="picwidth"><![CDATA[445]]></item>
+				<item id="picheight"><![CDATA[200]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[pichot]]></item>
+				<item id="param">
+					<item id="hours"><![CDATA[720]]></item>
+					<item id="titlelength"><![CDATA[40]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="items"><![CDATA[4]]></item>
+				</item>
+				<item id="shownum"><![CDATA[4]]></item>
+				<item id="cachetime"><![CDATA[3600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[0]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477636553]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[1]]></item>
+			</item>
+			<item id="587">
+				<item id="bid"><![CDATA[587]]></item>
+				<item id="blockclass"><![CDATA[space_pic]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[我的南航图片]]></item>
+				<item id="title"><![CDATA[]]></item>
+				<item id="classname"><![CDATA[]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[0]]></item>
+				<item id="blockstyle">
+					<item id="name"><![CDATA[]]></item>
+					<item id="blockclass"><![CDATA[space_pic]]></item>
+					<item id="makethumb"><![CDATA[1]]></item>
+					<item id="getpic"><![CDATA[1]]></item>
+					<item id="getsummary"><![CDATA[0]]></item>
+					<item id="settarget"><![CDATA[1]]></item>
+					<item id="moreurl"><![CDATA[0]]></item>
+					<item id="fields">
+						<item id="0"><![CDATA[url]]></item>
+						<item id="1"><![CDATA[pic]]></item>
+						<item id="2"><![CDATA[title]]></item>
+					</item>
+					<item id="template">
+						<item id="raw"><![CDATA[<div class="module cl slidebox">
+<ul class="slideshow">
+[loop]
+<li style="width: {picwidth}px; height: {picheight}px;"><a href="{url}"{target}><img src="{pic}" width="{picwidth}" height="{picheight}" /></a><span class="title">{title}</span></li>
+[/loop]
+</ul>
+</div>
+<script type="text/javascript">
+runslideshow();
+</script>]]></item>
+						<item id="footer"><![CDATA[]]></item>
+						<item id="header"><![CDATA[]]></item>
+						<item id="indexplus"><![CDATA[
+						]]></item>
+						<item id="index"><![CDATA[
+						]]></item>
+						<item id="orderplus"><![CDATA[
+						]]></item>
+						<item id="order"><![CDATA[
+						]]></item>
+						<item id="loopplus"><![CDATA[
+						]]></item>
+						<item id="loop"><![CDATA[<li style="width: {picwidth}px; height: {picheight}px;"><a href="{url}"{target}><img src="{pic}" width="{picwidth}" height="{picheight}" /></a><span class="title">{title}</span></li>]]></item>
+					</item>
+					<item id="hash"><![CDATA[c5d88e6d]]></item>
+				</item>
+				<item id="picwidth"><![CDATA[445]]></item>
+				<item id="picheight"><![CDATA[200]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[pichot]]></item>
+				<item id="param">
+					<item id="hours"><![CDATA[720]]></item>
+					<item id="titlelength"><![CDATA[40]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="items"><![CDATA[4]]></item>
+					<item id="picids"><![CDATA[]]></item>
+					<item id="uids"><![CDATA[]]></item>
+					<item id="aids"><![CDATA[]]></item>
+				</item>
+				<item id="shownum"><![CDATA[4]]></item>
+				<item id="cachetime"><![CDATA[3600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[0]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477636922]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[1]]></item>
+			</item>
+			<item id="588">
+				<item id="bid"><![CDATA[588]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[最新主题]]></item>
+				<item id="title"><![CDATA[<div class="blocktitle title"><span class="titletext" style="float:;margin-left:px;font-size:;color:;">最新主题</span></div>]]></item>
+				<item id="classname"><![CDATA[]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[15]]></item>
+				<item id="blockstyle">
+					<item id="name"><![CDATA[]]></item>
+					<item id="blockclass"><![CDATA[forum_thread]]></item>
+					<item id="makethumb"><![CDATA[0]]></item>
+					<item id="getpic"><![CDATA[0]]></item>
+					<item id="getsummary"><![CDATA[0]]></item>
+					<item id="settarget"><![CDATA[1]]></item>
+					<item id="moreurl"><![CDATA[0]]></item>
+					<item id="fields">
+						<item id="0"><![CDATA[url]]></item>
+						<item id="1"><![CDATA[title]]></item>
+					</item>
+					<item id="template">
+						<item id="raw"><![CDATA[<div class="module cl xl xl1">
+<ul>
+[loop]
+<li><a href="{url}" title="{title}"{target}>{title}</a></li>
+[/loop]
+</ul>
+</div>]]></item>
+						<item id="footer"><![CDATA[]]></item>
+						<item id="header"><![CDATA[]]></item>
+						<item id="indexplus"><![CDATA[
+						]]></item>
+						<item id="index"><![CDATA[
+						]]></item>
+						<item id="orderplus"><![CDATA[
+						]]></item>
+						<item id="order"><![CDATA[
+						]]></item>
+						<item id="loopplus"><![CDATA[
+						]]></item>
+						<item id="loop"><![CDATA[<li><a href="{url}" title="{title}"{target}>{title}</a></li>]]></item>
+					</item>
+					<item id="hash"><![CDATA[079cd140]]></item>
+				</item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[threadnew]]></item>
+				<item id="param">
+					<item id="fids">
+						<item id="0"><![CDATA[205]]></item>
+						<item id="1"><![CDATA[767]]></item>
+						<item id="2"><![CDATA[740]]></item>
+						<item id="3"><![CDATA[778]]></item>
+						<item id="4"><![CDATA[2]]></item>
+						<item id="5"><![CDATA[773]]></item>
+						<item id="6"><![CDATA[239]]></item>
+						<item id="7"><![CDATA[170]]></item>
+						<item id="8"><![CDATA[713]]></item>
+						<item id="9"><![CDATA[139]]></item>
+						<item id="10"><![CDATA[199]]></item>
+						<item id="11"><![CDATA[126]]></item>
+						<item id="12"><![CDATA[169]]></item>
+						<item id="13"><![CDATA[722]]></item>
+						<item id="14"><![CDATA[201]]></item>
+						<item id="15"><![CDATA[19]]></item>
+						<item id="16"><![CDATA[145]]></item>
+						<item id="17"><![CDATA[18]]></item>
+						<item id="18"><![CDATA[261]]></item>
+						<item id="19"><![CDATA[21]]></item>
+						<item id="20"><![CDATA[206]]></item>
+						<item id="21"><![CDATA[168]]></item>
+						<item id="22"><![CDATA[167]]></item>
+						<item id="23"><![CDATA[209]]></item>
+						<item id="24"><![CDATA[772]]></item>
+						<item id="25"><![CDATA[3]]></item>
+						<item id="26"><![CDATA[750]]></item>
+						<item id="27"><![CDATA[751]]></item>
+						<item id="28"><![CDATA[9]]></item>
+						<item id="29"><![CDATA[10]]></item>
+						<item id="30"><![CDATA[769]]></item>
+						<item id="31"><![CDATA[774]]></item>
+						<item id="32"><![CDATA[712]]></item>
+						<item id="33"><![CDATA[709]]></item>
+						<item id="34"><![CDATA[752]]></item>
+						<item id="35"><![CDATA[711]]></item>
+						<item id="36"><![CDATA[708]]></item>
+						<item id="37"><![CDATA[8]]></item>
+						<item id="38"><![CDATA[147]]></item>
+						<item id="39"><![CDATA[11]]></item>
+						<item id="40"><![CDATA[25]]></item>
+						<item id="41"><![CDATA[4]]></item>
+						<item id="42"><![CDATA[15]]></item>
+						<item id="43"><![CDATA[716]]></item>
+						<item id="44"><![CDATA[16]]></item>
+						<item id="45"><![CDATA[253]]></item>
+						<item id="46"><![CDATA[249]]></item>
+						<item id="47"><![CDATA[109]]></item>
+						<item id="48"><![CDATA[236]]></item>
+						<item id="49"><![CDATA[13]]></item>
+						<item id="50"><![CDATA[138]]></item>
+						<item id="51"><![CDATA[23]]></item>
+						<item id="52"><![CDATA[31]]></item>
+						<item id="53"><![CDATA[26]]></item>
+						<item id="54"><![CDATA[184]]></item>
+						<item id="55"><![CDATA[17]]></item>
+						<item id="56"><![CDATA[718]]></item>
+						<item id="57"><![CDATA[6]]></item>
+						<item id="58"><![CDATA[765]]></item>
+						<item id="59"><![CDATA[148]]></item>
+						<item id="60"><![CDATA[237]]></item>
+						<item id="61"><![CDATA[24]]></item>
+						<item id="62"><![CDATA[166]]></item>
+						<item id="63"><![CDATA[27]]></item>
+						<item id="64"><![CDATA[757]]></item>
+						<item id="65"><![CDATA[736]]></item>
+						<item id="66"><![CDATA[196]]></item>
+						<item id="67"><![CDATA[28]]></item>
+						<item id="68"><![CDATA[1]]></item>
+						<item id="69"><![CDATA[689]]></item>
+						<item id="70"><![CDATA[260]]></item>
+						<item id="71"><![CDATA[729]]></item>
+						<item id="72"><![CDATA[771]]></item>
+						<item id="73"><![CDATA[759]]></item>
+						<item id="74"><![CDATA[234]]></item>
+						<item id="75"><![CDATA[182]]></item>
+						<item id="76"><![CDATA[46]]></item>
+						<item id="77"><![CDATA[112]]></item>
+						<item id="78"><![CDATA[193]]></item>
+						<item id="79"><![CDATA[754]]></item>
+						<item id="80"><![CDATA[731]]></item>
+						<item id="81"><![CDATA[723]]></item>
+						<item id="82"><![CDATA[691]]></item>
+						<item id="83"><![CDATA[189]]></item>
+						<item id="84"><![CDATA[214]]></item>
+						<item id="85"><![CDATA[215]]></item>
+						<item id="86"><![CDATA[133]]></item>
+						<item id="87"><![CDATA[220]]></item>
+						<item id="88"><![CDATA[185]]></item>
+						<item id="89"><![CDATA[43]]></item>
+						<item id="90"><![CDATA[233]]></item>
+						<item id="91"><![CDATA[690]]></item>
+						<item id="92"><![CDATA[174]]></item>
+						<item id="93"><![CDATA[123]]></item>
+						<item id="94"><![CDATA[746]]></item>
+						<item id="95"><![CDATA[703]]></item>
+						<item id="96"><![CDATA[7]]></item>
+						<item id="97"><![CDATA[29]]></item>
+						<item id="98"><![CDATA[130]]></item>
+						<item id="99"><![CDATA[175]]></item>
+						<item id="100"><![CDATA[180]]></item>
+						<item id="101"><![CDATA[95]]></item>
+						<item id="102"><![CDATA[108]]></item>
+						<item id="103"><![CDATA[61]]></item>
+						<item id="104"><![CDATA[154]]></item>
+						<item id="105"><![CDATA[110]]></item>
+					</item>
+					<item id="special">
+						<item id="0"><![CDATA[1]]></item>
+						<item id="1"><![CDATA[2]]></item>
+						<item id="2"><![CDATA[3]]></item>
+						<item id="3"><![CDATA[4]]></item>
+						<item id="4"><![CDATA[5]]></item>
+						<item id="5"><![CDATA[0]]></item>
+					</item>
+					<item id="viewmod"><![CDATA[0]]></item>
+					<item id="rewardstatus"><![CDATA[0]]></item>
+					<item id="picrequired"><![CDATA[0]]></item>
+					<item id="orderby"><![CDATA[dateline]]></item>
+					<item id="postdateline"><![CDATA[0]]></item>
+					<item id="lastpost"><![CDATA[0]]></item>
+					<item id="titlelength"><![CDATA[50]]></item>
+					<item id="summarylength"><![CDATA[80]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="items"><![CDATA[13]]></item>
+					<item id="bannedids"><![CDATA[261745,259594,259678,242327,242184,236166,261925,265188,265531,265587,265581,266588,265441,269916,268473,270427,268880,274381,274382,274380,274379,274378,274377,274376,274375,274374,274383,274373,274372,274371,274370,274369,274368,274367,274366,274365,274384,274402,274400,274399,274398,274397,274396,274395,274394,274393,274392,274391,274390,274389,274388,274387,274386,274385,274363,274680,274735,274728,274736,274733,274732,274730,274729,274727,274726,276371,276370,276369,276368,276367,276366,276365,276364,276363,276362,276361,279616,279982,280749,282600,283364,289805,289804,289797,289798,289801,289800,289994,289995]]></item>
+				</item>
+				<item id="shownum"><![CDATA[13]]></item>
+				<item id="cachetime"><![CDATA[120]]></item>
+				<item id="cachetimerange"><![CDATA[0,0]]></item>
+				<item id="punctualupdate"><![CDATA[1]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477637231]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+			<item id="589">
+				<item id="bid"><![CDATA[589]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[热门主题]]></item>
+				<item id="title"><![CDATA[
+<DIV style="" class="blocktitle title"><SPAN class=titletext>热门主题</SPAN></DIV>]]></item>
+				<item id="classname"><![CDATA[]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[15]]></item>
+				<item id="blockstyle">
+					<item id="name"><![CDATA[]]></item>
+					<item id="blockclass"><![CDATA[forum_thread]]></item>
+					<item id="makethumb"><![CDATA[0]]></item>
+					<item id="getpic"><![CDATA[0]]></item>
+					<item id="getsummary"><![CDATA[0]]></item>
+					<item id="settarget"><![CDATA[1]]></item>
+					<item id="moreurl"><![CDATA[0]]></item>
+					<item id="fields">
+						<item id="0"><![CDATA[url]]></item>
+						<item id="1"><![CDATA[title]]></item>
+					</item>
+					<item id="template">
+						<item id="raw"><![CDATA[<div class="module cl xl xl1">
+<ul>
+[loop]
+<li><a href="{url}" title="{title}"{target}>{title}</a></li>
+[/loop]
+</ul>
+</div>]]></item>
+						<item id="footer"><![CDATA[]]></item>
+						<item id="header"><![CDATA[]]></item>
+						<item id="indexplus"><![CDATA[
+						]]></item>
+						<item id="index"><![CDATA[
+						]]></item>
+						<item id="orderplus"><![CDATA[
+						]]></item>
+						<item id="order"><![CDATA[
+						]]></item>
+						<item id="loopplus"><![CDATA[
+						]]></item>
+						<item id="loop"><![CDATA[<li><a href="{url}" title="{title}"{target}>{title}</a></li>]]></item>
+					</item>
+					<item id="hash"><![CDATA[079cd140]]></item>
+				</item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[threadhot]]></item>
+				<item id="param">
+					<item id="fids">
+						<item id="0"><![CDATA[205]]></item>
+						<item id="1"><![CDATA[767]]></item>
+						<item id="2"><![CDATA[773]]></item>
+						<item id="3"><![CDATA[740]]></item>
+						<item id="4"><![CDATA[749]]></item>
+						<item id="5"><![CDATA[2]]></item>
+						<item id="6"><![CDATA[239]]></item>
+						<item id="7"><![CDATA[170]]></item>
+						<item id="8"><![CDATA[713]]></item>
+						<item id="9"><![CDATA[139]]></item>
+						<item id="10"><![CDATA[199]]></item>
+						<item id="11"><![CDATA[722]]></item>
+						<item id="12"><![CDATA[201]]></item>
+						<item id="13"><![CDATA[169]]></item>
+						<item id="14"><![CDATA[126]]></item>
+						<item id="15"><![CDATA[19]]></item>
+						<item id="16"><![CDATA[145]]></item>
+						<item id="17"><![CDATA[18]]></item>
+						<item id="18"><![CDATA[261]]></item>
+						<item id="19"><![CDATA[264]]></item>
+						<item id="20"><![CDATA[770]]></item>
+						<item id="21"><![CDATA[702]]></item>
+						<item id="22"><![CDATA[238]]></item>
+						<item id="23"><![CDATA[21]]></item>
+						<item id="24"><![CDATA[127]]></item>
+						<item id="25"><![CDATA[206]]></item>
+						<item id="26"><![CDATA[167]]></item>
+						<item id="27"><![CDATA[168]]></item>
+						<item id="28"><![CDATA[209]]></item>
+						<item id="29"><![CDATA[48]]></item>
+						<item id="30"><![CDATA[772]]></item>
+						<item id="31"><![CDATA[3]]></item>
+						<item id="32"><![CDATA[750]]></item>
+						<item id="33"><![CDATA[208]]></item>
+						<item id="34"><![CDATA[751]]></item>
+						<item id="35"><![CDATA[9]]></item>
+						<item id="36"><![CDATA[10]]></item>
+						<item id="37"><![CDATA[769]]></item>
+						<item id="38"><![CDATA[712]]></item>
+						<item id="39"><![CDATA[774]]></item>
+						<item id="40"><![CDATA[709]]></item>
+						<item id="41"><![CDATA[753]]></item>
+						<item id="42"><![CDATA[752]]></item>
+						<item id="43"><![CDATA[708]]></item>
+						<item id="44"><![CDATA[711]]></item>
+						<item id="45"><![CDATA[8]]></item>
+						<item id="46"><![CDATA[147]]></item>
+						<item id="47"><![CDATA[11]]></item>
+						<item id="48"><![CDATA[25]]></item>
+						<item id="49"><![CDATA[4]]></item>
+						<item id="50"><![CDATA[15]]></item>
+						<item id="51"><![CDATA[716]]></item>
+						<item id="52"><![CDATA[16]]></item>
+						<item id="53"><![CDATA[736]]></item>
+						<item id="54"><![CDATA[253]]></item>
+						<item id="55"><![CDATA[249]]></item>
+						<item id="56"><![CDATA[109]]></item>
+						<item id="57"><![CDATA[236]]></item>
+						<item id="58"><![CDATA[13]]></item>
+						<item id="59"><![CDATA[138]]></item>
+						<item id="60"><![CDATA[23]]></item>
+						<item id="61"><![CDATA[31]]></item>
+						<item id="62"><![CDATA[26]]></item>
+						<item id="63"><![CDATA[184]]></item>
+						<item id="64"><![CDATA[17]]></item>
+						<item id="65"><![CDATA[718]]></item>
+						<item id="66"><![CDATA[6]]></item>
+						<item id="67"><![CDATA[765]]></item>
+						<item id="68"><![CDATA[148]]></item>
+						<item id="69"><![CDATA[237]]></item>
+						<item id="70"><![CDATA[24]]></item>
+						<item id="71"><![CDATA[166]]></item>
+						<item id="72"><![CDATA[27]]></item>
+						<item id="73"><![CDATA[757]]></item>
+						<item id="74"><![CDATA[245]]></item>
+						<item id="75"><![CDATA[196]]></item>
+						<item id="76"><![CDATA[747]]></item>
+						<item id="77"><![CDATA[250]]></item>
+						<item id="78"><![CDATA[28]]></item>
+						<item id="79"><![CDATA[1]]></item>
+						<item id="80"><![CDATA[703]]></item>
+						<item id="81"><![CDATA[758]]></item>
+						<item id="82"><![CDATA[762]]></item>
+						<item id="83"><![CDATA[754]]></item>
+						<item id="84"><![CDATA[725]]></item>
+						<item id="85"><![CDATA[726]]></item>
+						<item id="86"><![CDATA[727]]></item>
+						<item id="87"><![CDATA[730]]></item>
+						<item id="88"><![CDATA[731]]></item>
+						<item id="89"><![CDATA[721]]></item>
+						<item id="90"><![CDATA[720]]></item>
+						<item id="91"><![CDATA[696]]></item>
+						<item id="92"><![CDATA[715]]></item>
+						<item id="93"><![CDATA[723]]></item>
+						<item id="94"><![CDATA[746]]></item>
+						<item id="95"><![CDATA[174]]></item>
+						<item id="96"><![CDATA[700]]></item>
+						<item id="97"><![CDATA[701]]></item>
+						<item id="98"><![CDATA[251]]></item>
+						<item id="99"><![CDATA[216]]></item>
+						<item id="100"><![CDATA[141]]></item>
+						<item id="101"><![CDATA[190]]></item>
+						<item id="102"><![CDATA[202]]></item>
+						<item id="103"><![CDATA[191]]></item>
+						<item id="104"><![CDATA[186]]></item>
+						<item id="105"><![CDATA[203]]></item>
+						<item id="106"><![CDATA[195]]></item>
+						<item id="107"><![CDATA[230]]></item>
+						<item id="108"><![CDATA[192]]></item>
+						<item id="109"><![CDATA[210]]></item>
+						<item id="110"><![CDATA[212]]></item>
+						<item id="111"><![CDATA[247]]></item>
+						<item id="112"><![CDATA[257]]></item>
+						<item id="113"><![CDATA[262]]></item>
+						<item id="114"><![CDATA[123]]></item>
+						<item id="115"><![CDATA[768]]></item>
+						<item id="116"><![CDATA[759]]></item>
+						<item id="117"><![CDATA[689]]></item>
+						<item id="118"><![CDATA[771]]></item>
+						<item id="119"><![CDATA[260]]></item>
+						<item id="120"><![CDATA[729]]></item>
+						<item id="121"><![CDATA[234]]></item>
+						<item id="122"><![CDATA[47]]></item>
+						<item id="123"><![CDATA[46]]></item>
+						<item id="124"><![CDATA[112]]></item>
+						<item id="125"><![CDATA[182]]></item>
+						<item id="126"><![CDATA[193]]></item>
+						<item id="127"><![CDATA[690]]></item>
+						<item id="128"><![CDATA[745]]></item>
+						<item id="129"><![CDATA[764]]></item>
+						<item id="130"><![CDATA[101]]></item>
+						<item id="131"><![CDATA[737]]></item>
+						<item id="132"><![CDATA[244]]></item>
+						<item id="133"><![CDATA[106]]></item>
+						<item id="134"><![CDATA[117]]></item>
+						<item id="135"><![CDATA[76]]></item>
+						<item id="136"><![CDATA[77]]></item>
+						<item id="137"><![CDATA[60]]></item>
+						<item id="138"><![CDATA[79]]></item>
+						<item id="139"><![CDATA[62]]></item>
+						<item id="140"><![CDATA[140]]></item>
+						<item id="141"><![CDATA[142]]></item>
+						<item id="142"><![CDATA[45]]></item>
+						<item id="143"><![CDATA[691]]></item>
+						<item id="144"><![CDATA[189]]></item>
+						<item id="145"><![CDATA[214]]></item>
+						<item id="146"><![CDATA[215]]></item>
+						<item id="147"><![CDATA[133]]></item>
+						<item id="148"><![CDATA[220]]></item>
+						<item id="149"><![CDATA[185]]></item>
+						<item id="150"><![CDATA[43]]></item>
+						<item id="151"><![CDATA[233]]></item>
+						<item id="152"><![CDATA[7]]></item>
+						<item id="153"><![CDATA[33]]></item>
+						<item id="154"><![CDATA[171]]></item>
+						<item id="155"><![CDATA[743]]></item>
+						<item id="156"><![CDATA[111]]></item>
+						<item id="157"><![CDATA[34]]></item>
+						<item id="158"><![CDATA[122]]></item>
+						<item id="159"><![CDATA[728]]></item>
+						<item id="160"><![CDATA[35]]></item>
+						<item id="161"><![CDATA[113]]></item>
+						<item id="162"><![CDATA[114]]></item>
+						<item id="163"><![CDATA[118]]></item>
+						<item id="164"><![CDATA[232]]></item>
+						<item id="165"><![CDATA[115]]></item>
+						<item id="166"><![CDATA[143]]></item>
+						<item id="167"><![CDATA[146]]></item>
+						<item id="168"><![CDATA[84]]></item>
+						<item id="169"><![CDATA[183]]></item>
+						<item id="170"><![CDATA[36]]></item>
+						<item id="171"><![CDATA[228]]></item>
+						<item id="172"><![CDATA[132]]></item>
+						<item id="173"><![CDATA[134]]></item>
+						<item id="174"><![CDATA[136]]></item>
+						<item id="175"><![CDATA[243]]></item>
+						<item id="176"><![CDATA[37]]></item>
+						<item id="177"><![CDATA[242]]></item>
+						<item id="178"><![CDATA[121]]></item>
+						<item id="179"><![CDATA[224]]></item>
+						<item id="180"><![CDATA[263]]></item>
+						<item id="181"><![CDATA[131]]></item>
+						<item id="182"><![CDATA[755]]></item>
+					</item>
+					<item id="special">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="viewmod"><![CDATA[0]]></item>
+					<item id="rewardstatus"><![CDATA[0]]></item>
+					<item id="picrequired"><![CDATA[0]]></item>
+					<item id="orderby"><![CDATA[heats]]></item>
+					<item id="postdateline"><![CDATA[604800]]></item>
+					<item id="lastpost"><![CDATA[0]]></item>
+					<item id="titlelength"><![CDATA[50]]></item>
+					<item id="summarylength"><![CDATA[80]]></item>
+					<item id="items"><![CDATA[13]]></item>
+					<item id="bannedids"><![CDATA[246817,242137,242132,242327,241743,242978,241897,241476,241410,240074,238987,239445,238093,236815,236595,236392,160838,235085,234399,233220,229981,230370,225184,235933,42739,221794,218718,219043,266523,259179,279105,279004,279187,279275,278931,278874,279347,279415,279511,279589,279685,279783,280008,279921,279856,280067,280170,280263,280434,280340,280510,280580,280673,280759,280950,280867,281047,281147,281231,281587,281601,281502,281683,281815,281887,282130,281980,282063,282354,282198,282285,282412,282474,282594,282753,282813,282493,282805,282865,282923,283003,283076,283151]]></item>
+				</item>
+				<item id="shownum"><![CDATA[13]]></item>
+				<item id="cachetime"><![CDATA[300]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[1]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477637231]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+			<item id="590">
+				<item id="bid"><![CDATA[590]]></item>
+				<item id="blockclass"><![CDATA[member_member]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[活跃会员]]></item>
+				<item id="title"><![CDATA[]]></item>
+				<item id="classname"><![CDATA[sl_w]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[77]]></item>
+				<item id="blockstyle">
+					<item id="name"><![CDATA[]]></item>
+					<item id="blockclass"><![CDATA[member_member]]></item>
+					<item id="makethumb"><![CDATA[0]]></item>
+					<item id="getpic"><![CDATA[0]]></item>
+					<item id="getsummary"><![CDATA[0]]></item>
+					<item id="settarget"><![CDATA[1]]></item>
+					<item id="moreurl"><![CDATA[0]]></item>
+					<item id="fields">
+						<item id="0"><![CDATA[url]]></item>
+						<item id="1"><![CDATA[title]]></item>
+					</item>
+					<item id="template">
+						<item id="raw"><![CDATA[<div class="module cl xl xl1">
+<ul>
+[loop]
+<li><a href="{url}" title="{title}" c="1"{target}>{title}</a></li>
+[/loop]
+</ul>
+</div>]]></item>
+						<item id="footer"><![CDATA[]]></item>
+						<item id="header"><![CDATA[]]></item>
+						<item id="indexplus"><![CDATA[
+						]]></item>
+						<item id="index"><![CDATA[
+						]]></item>
+						<item id="orderplus"><![CDATA[
+						]]></item>
+						<item id="order"><![CDATA[
+						]]></item>
+						<item id="loopplus"><![CDATA[
+						]]></item>
+						<item id="loop"><![CDATA[<li><a href="{url}" title="{title}" c="1"{target}>{title}</a></li>]]></item>
+					</item>
+					<item id="hash"><![CDATA[ed36c3b0]]></item>
+				</item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[member]]></item>
+				<item id="param">
+					<item id="uids"><![CDATA[]]></item>
+					<item id="groupid">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="special"><![CDATA[]]></item>
+					<item id="gender"><![CDATA[]]></item>
+					<item id="xbirthprovince"><![CDATA[]]></item>
+					<item id="xresideprovince"><![CDATA[]]></item>
+					<item id="avatarstatus"><![CDATA[0]]></item>
+					<item id="orderby"><![CDATA[todayposts]]></item>
+					<item id="extcredit"><![CDATA[2]]></item>
+					<item id="lastpost"><![CDATA[86400]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="items"><![CDATA[12]]></item>
+					<item id="bannedids"><![CDATA[]]></item>
+				</item>
+				<item id="shownum"><![CDATA[12]]></item>
+				<item id="cachetime"><![CDATA[600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[1]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477637174]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+			<item id="591">
+				<item id="bid"><![CDATA[591]]></item>
+				<item id="blockclass"><![CDATA[html_html]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[活跃会员标题]]></item>
+				<item id="title"><![CDATA[]]></item>
+				<item id="classname"><![CDATA[block_title]]></item>
+				<item id="summary"><![CDATA[<div class="scan_leader">
+	<p class="z">活跃会员</p>
+	<p class="y">那些疯狂的人们</p>
+</div>]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[0]]></item>
+				<item id="blockstyle"><![CDATA[]]></item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[blank]]></item>
+				<item id="param">
+					<item id="content"><![CDATA[<div class=\"scan_leader\">
+	<p class=\"z\">活跃会员</p>
+	<p class=\"y\">那些疯狂的人们</p>
+</div>]]></item>
+					<item id="items"><![CDATA[10]]></item>
+				</item>
+				<item id="shownum"><![CDATA[10]]></item>
+				<item id="cachetime"><![CDATA[0]]></item>
+				<item id="cachetimerange"><![CDATA[0,0]]></item>
+				<item id="punctualupdate"><![CDATA[0]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477636550]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+			<item id="592">
+				<item id="bid"><![CDATA[592]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[全站推荐]]></item>
+				<item id="title"><![CDATA[<div class="blocktitle title" style=""><span class="titletext" style="float:;margin-left:px;font-size:;color: !important;">全站推荐</span></div>]]></item>
+				<item id="classname"><![CDATA[]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[15]]></item>
+				<item id="blockstyle"><![CDATA[]]></item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[thread]]></item>
+				<item id="param">
+					<item id="tids"><![CDATA[]]></item>
+					<item id="uids"><![CDATA[]]></item>
+					<item id="keyword"><![CDATA[]]></item>
+					<item id="tagkeyword"><![CDATA[]]></item>
+					<item id="fids">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="typeids"><![CDATA[]]></item>
+					<item id="sortids">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="digest">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="stick">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="recommend"><![CDATA[1]]></item>
+					<item id="viewmod"><![CDATA[0]]></item>
+					<item id="rewardstatus"><![CDATA[0]]></item>
+					<item id="picrequired"><![CDATA[0]]></item>
+					<item id="orderby"><![CDATA[dateline]]></item>
+					<item id="postdateline"><![CDATA[0]]></item>
+					<item id="lastpost"><![CDATA[0]]></item>
+					<item id="highlight"><![CDATA[0]]></item>
+					<item id="titlelength"><![CDATA[60]]></item>
+					<item id="summarylength"><![CDATA[80]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="items"><![CDATA[13]]></item>
+					<item id="bannedids"><![CDATA[270719,270226,270201,271000,270427,270920,271432,270907,268880,271433,271590,271626,271296,270077,272347,273146,273708,274135,274549,274572,274564,274543,276734,277915,277749,278164,278419,266922,279807,280386,281352,281141,281230,280952,280885,280690,280627,281139,281681,280649,280423,280502,282147,284661,283783,283779,285563,285187,284977,285859,286375,288692,291386,288504,289088,288612,294474,289643,288919,288236,288371,289303,288117,287723,289824,288013,287322,287579,287236,286039,285824,284614,284315,283955,283570,283885,283771,282972,282962,282725,282869,282614,282613,282476,282537,282358,282453,282052,290124,288445,296644,297828,284715,282041]]></item>
+				</item>
+				<item id="shownum"><![CDATA[13]]></item>
+				<item id="cachetime"><![CDATA[3600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[1]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477636549]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+			<item id="593">
+				<item id="bid"><![CDATA[593]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[全站精华]]></item>
+				<item id="title"><![CDATA[<div class="blocktitle title" style=""><span class="titletext" style="float:;margin-left:px;font-size:;color: !important;">全站精华</span></div>]]></item>
+				<item id="classname"><![CDATA[]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[15]]></item>
+				<item id="blockstyle"><![CDATA[]]></item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[threaddigest]]></item>
+				<item id="param">
+					<item id="fids">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="digest">
+						<item id="0"><![CDATA[1]]></item>
+						<item id="1"><![CDATA[2]]></item>
+						<item id="2"><![CDATA[3]]></item>
+					</item>
+					<item id="special">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="viewmod"><![CDATA[0]]></item>
+					<item id="rewardstatus"><![CDATA[0]]></item>
+					<item id="picrequired"><![CDATA[0]]></item>
+					<item id="titlelength"><![CDATA[50]]></item>
+					<item id="summarylength"><![CDATA[80]]></item>
+					<item id="items"><![CDATA[13]]></item>
+					<item id="tids"><![CDATA[]]></item>
+					<item id="uids"><![CDATA[]]></item>
+					<item id="keyword"><![CDATA[]]></item>
+					<item id="tagkeyword"><![CDATA[]]></item>
+					<item id="typeids"><![CDATA[]]></item>
+					<item id="sortids">
+						<item id="0"><![CDATA[0]]></item>
+					</item>
+					<item id="recommend"><![CDATA[0]]></item>
+					<item id="orderby"><![CDATA[dateline]]></item>
+					<item id="postdateline"><![CDATA[0]]></item>
+					<item id="lastpost"><![CDATA[0]]></item>
+					<item id="highlight"><![CDATA[0]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="bannedids"><![CDATA[268966,282878]]></item>
+				</item>
+				<item id="shownum"><![CDATA[13]]></item>
+				<item id="cachetime"><![CDATA[3600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[1]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477636549]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+			<item id="594">
+				<item id="bid"><![CDATA[594]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[最新公告]]></item>
+				<item id="title"><![CDATA[<div class="blocktitle title"><span class="titletext" style="float:;margin-left:px;font-size:;color: !important;">最新公告</span></div>]]></item>
+				<item id="classname"><![CDATA[]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[13]]></item>
+				<item id="blockstyle"><![CDATA[]]></item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[thread]]></item>
+				<item id="param">
+					<item id="tids"><![CDATA[]]></item>
+					<item id="uids"><![CDATA[]]></item>
+					<item id="keyword"><![CDATA[]]></item>
+					<item id="tagkeyword"><![CDATA[]]></item>
+					<item id="fids">
+						<item id="0"><![CDATA[29]]></item>
+						<item id="1"><![CDATA[226]]></item>
+					</item>
+					<item id="typeids"><![CDATA[143,0]]></item>
+					<item id="sortids">
+						<item id="0"><![CDATA[0]]></item>
+						<item id="1"><![CDATA[178]]></item>
+						<item id="2"><![CDATA[158]]></item>
+						<item id="3"><![CDATA[157]]></item>
+						<item id="4"><![CDATA[106]]></item>
+					</item>
+					<item id="recommend"><![CDATA[0]]></item>
+					<item id="viewmod"><![CDATA[0]]></item>
+					<item id="rewardstatus"><![CDATA[0]]></item>
+					<item id="picrequired"><![CDATA[0]]></item>
+					<item id="orderby"><![CDATA[dateline]]></item>
+					<item id="postdateline"><![CDATA[0]]></item>
+					<item id="lastpost"><![CDATA[0]]></item>
+					<item id="highlight"><![CDATA[0]]></item>
+					<item id="titlelength"><![CDATA[40]]></item>
+					<item id="summarylength"><![CDATA[80]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="items"><![CDATA[13]]></item>
+					<item id="bannedids"><![CDATA[283364]]></item>
+				</item>
+				<item id="shownum"><![CDATA[13]]></item>
+				<item id="cachetime"><![CDATA[600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[1]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477637174]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+			<item id="595">
+				<item id="bid"><![CDATA[595]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[外联广告专版]]></item>
+				<item id="title"><![CDATA[<div class="blocktitle title"><span class="titletext" style="float:;margin-left:px;font-size:;color: !important;">广告</span></div>]]></item>
+				<item id="classname"><![CDATA[]]></item>
+				<item id="summary"><![CDATA[]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[11]]></item>
+				<item id="blockstyle"><![CDATA[]]></item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[thread]]></item>
+				<item id="param">
+					<item id="tids"><![CDATA[]]></item>
+					<item id="uids"><![CDATA[]]></item>
+					<item id="keyword"><![CDATA[]]></item>
+					<item id="tagkeyword"><![CDATA[]]></item>
+					<item id="fids">
+						<item id="0"><![CDATA[55]]></item>
+					</item>
+					<item id="typeids"><![CDATA[]]></item>
+					<item id="recommend"><![CDATA[0]]></item>
+					<item id="viewmod"><![CDATA[0]]></item>
+					<item id="rewardstatus"><![CDATA[0]]></item>
+					<item id="picrequired"><![CDATA[0]]></item>
+					<item id="orderby"><![CDATA[dateline]]></item>
+					<item id="postdateline"><![CDATA[0]]></item>
+					<item id="lastpost"><![CDATA[0]]></item>
+					<item id="highlight"><![CDATA[0]]></item>
+					<item id="titlelength"><![CDATA[40]]></item>
+					<item id="summarylength"><![CDATA[80]]></item>
+					<item id="startrow"><![CDATA[0]]></item>
+					<item id="items"><![CDATA[10]]></item>
+				</item>
+				<item id="shownum"><![CDATA[10]]></item>
+				<item id="cachetime"><![CDATA[3600]]></item>
+				<item id="cachetimerange"><![CDATA[]]></item>
+				<item id="punctualupdate"><![CDATA[0]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477636548]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+			<item id="596">
+				<item id="bid"><![CDATA[596]]></item>
+				<item id="blockclass"><![CDATA[html_html]]></item>
+				<item id="blocktype"><![CDATA[0]]></item>
+				<item id="name"><![CDATA[广告专版标题]]></item>
+				<item id="title"><![CDATA[<div class="blocktitle title"><span class="titletext" style="float:;margin-left:px;font-size:;color: !important;">广告</span></div>]]></item>
+				<item id="classname"><![CDATA[block_title]]></item>
+				<item id="summary"><![CDATA[<div class="scan_leader">
+	<p class="z">广告</p>
+	<p class="y"></p>
+</div>]]></item>
+				<item id="uid"><![CDATA[1]]></item>
+				<item id="username"><![CDATA[Click_04]]></item>
+				<item id="styleid"><![CDATA[0]]></item>
+				<item id="blockstyle"><![CDATA[]]></item>
+				<item id="picwidth"><![CDATA[0]]></item>
+				<item id="picheight"><![CDATA[0]]></item>
+				<item id="target"><![CDATA[blank]]></item>
+				<item id="dateformat"><![CDATA[Y-m-d]]></item>
+				<item id="dateuformat"><![CDATA[0]]></item>
+				<item id="script"><![CDATA[blank]]></item>
+				<item id="param">
+					<item id="content"><![CDATA[<div class=\"scan_leader\">
+	<p class=\"z\">广告</p>
+	<p class=\"y\"></p>
+</div>]]></item>
+					<item id="items"><![CDATA[10]]></item>
+					<item id="title"><![CDATA[]]></item>
+				</item>
+				<item id="shownum"><![CDATA[10]]></item>
+				<item id="cachetime"><![CDATA[0]]></item>
+				<item id="cachetimerange"><![CDATA[0,0]]></item>
+				<item id="punctualupdate"><![CDATA[0]]></item>
+				<item id="hidedisplay"><![CDATA[0]]></item>
+				<item id="dateline"><![CDATA[1477636547]]></item>
+				<item id="notinherited"><![CDATA[0]]></item>
+				<item id="isblank"><![CDATA[0]]></item>
+			</item>
+		</item>
+		<item id="style">
+			<item id="11">
+				<item id="styleid"><![CDATA[11]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="name"><![CDATA[[内置]帖子标题+查看数]]></item>
+				<item id="template">
+					<item id="raw"><![CDATA[<div class="module cl xl xl1">
+<ul>
+[loop]
+<li><em>{views}</em><a href="{url}" title="{title}"{target}>{title}</a></li>
+[/loop]
+</ul>
+</div>]]></item>
+					<item id="footer"><![CDATA[]]></item>
+					<item id="header"><![CDATA[]]></item>
+					<item id="indexplus">
+					</item>
+					<item id="index">
+					</item>
+					<item id="orderplus">
+					</item>
+					<item id="order">
+					</item>
+					<item id="loopplus">
+					</item>
+					<item id="loop"><![CDATA[<li><em>{views}</em><a href="{url}" title="{title}"{target}>{title}</a></li>]]></item>
+				</item>
+				<item id="hash"><![CDATA[c5361e32]]></item>
+				<item id="getpic"><![CDATA[0]]></item>
+				<item id="getsummary"><![CDATA[0]]></item>
+				<item id="makethumb"><![CDATA[0]]></item>
+				<item id="settarget"><![CDATA[1]]></item>
+				<item id="fields">
+					<item id="0"><![CDATA[views]]></item>
+					<item id="1"><![CDATA[url]]></item>
+					<item id="2"><![CDATA[title]]></item>
+				</item>
+				<item id="moreurl"><![CDATA[0]]></item>
+			</item>
+			<item id="13">
+				<item id="styleid"><![CDATA[13]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="name"><![CDATA[[内置]帖子标题+发帖时间]]></item>
+				<item id="template">
+					<item id="raw"><![CDATA[<div class="module cl xl xl1">
+<ul>
+[loop]
+<li><em>{dateline}</em><a href="{url}" title="{title}"{target}>{title}</a></li>
+[/loop]
+</ul>
+</div>]]></item>
+					<item id="footer"><![CDATA[]]></item>
+					<item id="header"><![CDATA[]]></item>
+					<item id="indexplus">
+					</item>
+					<item id="index">
+					</item>
+					<item id="orderplus">
+					</item>
+					<item id="order">
+					</item>
+					<item id="loopplus">
+					</item>
+					<item id="loop"><![CDATA[<li><em>{dateline}</em><a href="{url}" title="{title}"{target}>{title}</a></li>]]></item>
+				</item>
+				<item id="hash"><![CDATA[37a3603a]]></item>
+				<item id="getpic"><![CDATA[0]]></item>
+				<item id="getsummary"><![CDATA[0]]></item>
+				<item id="makethumb"><![CDATA[0]]></item>
+				<item id="settarget"><![CDATA[1]]></item>
+				<item id="fields">
+					<item id="0"><![CDATA[dateline]]></item>
+					<item id="1"><![CDATA[url]]></item>
+					<item id="2"><![CDATA[title]]></item>
+				</item>
+				<item id="moreurl"><![CDATA[0]]></item>
+			</item>
+			<item id="15">
+				<item id="styleid"><![CDATA[15]]></item>
+				<item id="blockclass"><![CDATA[forum_thread]]></item>
+				<item id="name"><![CDATA[[内置]帖子标题+作者]]></item>
+				<item id="template">
+					<item id="raw"><![CDATA[<div class="module cl xl xl1">
+<ul>
+[loop]
+<li><em><a href="home.php?mod=space&uid={authorid}"{target}>{author}</a></em><a href="{url}" title="{title}"{target}>{title}</a></li>
+[/loop]
+</ul>
+</div>]]></item>
+					<item id="footer"><![CDATA[]]></item>
+					<item id="header"><![CDATA[]]></item>
+					<item id="indexplus">
+					</item>
+					<item id="index">
+					</item>
+					<item id="orderplus">
+					</item>
+					<item id="order">
+					</item>
+					<item id="loopplus">
+					</item>
+					<item id="loop"><![CDATA[<li><em><a href="home.php?mod=space&uid={authorid}"{target}>{author}</a></em><a href="{url}" title="{title}"{target}>{title}</a></li>]]></item>
+				</item>
+				<item id="hash"><![CDATA[30def87f]]></item>
+				<item id="getpic"><![CDATA[0]]></item>
+				<item id="getsummary"><![CDATA[0]]></item>
+				<item id="makethumb"><![CDATA[0]]></item>
+				<item id="settarget"><![CDATA[1]]></item>
+				<item id="fields">
+					<item id="0"><![CDATA[authorid]]></item>
+					<item id="1"><![CDATA[author]]></item>
+					<item id="2"><![CDATA[url]]></item>
+					<item id="3"><![CDATA[title]]></item>
+				</item>
+				<item id="moreurl"><![CDATA[0]]></item>
+			</item>
+			<item id="76">
+				<item id="styleid"><![CDATA[76]]></item>
+				<item id="blockclass"><![CDATA[space_pic]]></item>
+				<item id="name"><![CDATA[[内置]图片幻灯]]></item>
+				<item id="template">
+					<item id="raw"><![CDATA[<div class="module cl slidebox">
+<ul class="slideshow">
+[loop]
+<li style="width: {picwidth}px; height: {picheight}px;"><a href="{url}"{target}><img src="{pic}" width="{picwidth}" height="{picheight}" /></a><span class="title">{title}</span></li>
+[/loop]
+</ul>
+</div>
+<script type="text/javascript">
+runslideshow();
+</script>]]></item>
+					<item id="footer"><![CDATA[]]></item>
+					<item id="header"><![CDATA[]]></item>
+					<item id="indexplus">
+					</item>
+					<item id="index">
+					</item>
+					<item id="orderplus">
+					</item>
+					<item id="order">
+					</item>
+					<item id="loopplus">
+					</item>
+					<item id="loop"><![CDATA[<li style="width: {picwidth}px; height: {picheight}px;"><a href="{url}"{target}><img src="{pic}" width="{picwidth}" height="{picheight}" /></a><span class="title">{title}</span></li>]]></item>
+				</item>
+				<item id="hash"><![CDATA[c5d88e6d]]></item>
+				<item id="getpic"><![CDATA[1]]></item>
+				<item id="getsummary"><![CDATA[0]]></item>
+				<item id="makethumb"><![CDATA[1]]></item>
+				<item id="settarget"><![CDATA[1]]></item>
+				<item id="fields">
+					<item id="0"><![CDATA[url]]></item>
+					<item id="1"><![CDATA[pic]]></item>
+					<item id="2"><![CDATA[title]]></item>
+				</item>
+				<item id="moreurl"><![CDATA[0]]></item>
+			</item>
+			<item id="77">
+				<item id="styleid"><![CDATA[77]]></item>
+				<item id="blockclass"><![CDATA[member_member]]></item>
+				<item id="name"><![CDATA[[内置]会员头像列表]]></item>
+				<item id="template">
+					<item id="raw"><![CDATA[<div class="module cl ml mls">
+<ul>
+[loop]
+<li>
+	<a href="{url}" c="1"{target}><img src="{avatar}" width="48" height="48" alt="{title}" /></a>
+	<p><a href="{url}" title="{title}"{target}>{title}</a></p>
+</li>
+[/loop]
+</ul>
+</div>]]></item>
+					<item id="footer"><![CDATA[]]></item>
+					<item id="header"><![CDATA[]]></item>
+					<item id="indexplus">
+					</item>
+					<item id="index">
+					</item>
+					<item id="orderplus">
+					</item>
+					<item id="order">
+					</item>
+					<item id="loopplus">
+					</item>
+					<item id="loop"><![CDATA[<li>
+	<a href="{url}" c="1"{target}><img src="{avatar}" width="48" height="48" alt="{title}" /></a>
+	<p><a href="{url}" title="{title}"{target}>{title}</a></p>
+</li>]]></item>
+				</item>
+				<item id="hash"><![CDATA[2ef16e64]]></item>
+				<item id="getpic"><![CDATA[0]]></item>
+				<item id="getsummary"><![CDATA[0]]></item>
+				<item id="makethumb"><![CDATA[0]]></item>
+				<item id="settarget"><![CDATA[1]]></item>
+				<item id="fields">
+					<item id="0"><![CDATA[url]]></item>
+					<item id="1"><![CDATA[avatar]]></item>
+					<item id="2"><![CDATA[title]]></item>
+				</item>
+				<item id="moreurl"><![CDATA[0]]></item>
+			</item>
+		</item>
+	</item>
+</root>

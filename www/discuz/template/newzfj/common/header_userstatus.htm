@@ -1,0 +1,58 @@
+
+<!--{if $_G['uid']}-->
+
+<div id="um" class="shadow">
+	<div class="avt z shadow">
+		<div id='avatar'>
+			<a href="home.php?mod=space&uid=$_G[uid]"><!--{avatar($_G[uid],small)}--></a>
+		</div>
+		<div style="text-align:center">
+			<strong class="vwmy{if $_G['setting']['connect']['allow'] && $_G[member][conisbind]} qq{/if}">
+				<a href="home.php?mod=space&uid=$_G[uid]" target="_blank" title="{lang visit_my_space}">
+					{$_G[member][username]}
+				</a>
+			</strong>
+		</div>
+	</div>
+	<div id='usergroup'>
+		<a href="home.php?mod=spacecp&ac=usergroup" id="g_upmine" class="showmenu z" onmouseover="delayShow(this, showUpgradeinfo)">$_G[group][grouptitle]</a>
+		<a href="home.php?mod=spacecp&ac=credit&showcredit=1" id="extcreditmenu"{if !$_G[setting][bbclosed]} onmouseover="delayShow(this, showCreditmenu);" class="showmenu y"{else}class="y"{/if}>{lang credits}: $_G[member][credits]</a>
+	</div>
+	<div id='userstatus'>
+		<!--{if $_G['group']['allowinvisible']}-->
+		<span id="loginstatus">
+			<a id="loginstatusid" href="member.php?mod=switchstatus" title="{lang login_switch_invisible_mode}" onclick="ajaxget(this.href, 'loginstatus');return false;" class="xi2 <!--{if $_G['session']['invisible']}-->invisible<!--{else}-->normal<!--{/if}-->"></a>
+		</span>
+		<!--{/if}-->
+		<a href="home.php?mod=spacecp" title="{lang setup}" class="setup">{lang setup}</a>
+		<a href="home.php?mod=space&do=notice" class="notice_pm {if $_G[member][newprompt]}newmsg{/if}" id="myprompt" onmouseover="showMenu({'ctrlid':'myprompt'});" title="{lang pm_center}|{lang remind}">{lang remind}<!--{if $_G[member][newprompt]}-->($_G[member][newprompt])<!--{/if}--></a>
+		<span id="myprompt_check"></span>
+		<!--{hook/global_usernav_extra1}-->
+		<!-- <a href="home.php?mod=space&do=pm" id="pm_ntc"{if $_G[member][newpm]} class="new"{/if}>{lang pm_center}</a> -->
+		<a href="javascript:;" title="其它" class="extra" id="extra" onmouseover="delayShow(this, function () {showMenu({'ctrlid':'extra','duration':2});})">其它</a> 
+		<a href="member.php?mod=logging&action=logout&formhash={FORMHASH}" class="logout" title="{lang logout}">{lang logout}</a>
+	</div>
+
+</div>
+<!--{elseif !empty($_G['cookie']['loginuser'])}-->
+<p>
+	<strong><a id="loginuser" class="noborder"><!--{echo dhtmlspecialchars($_G['cookie']['loginuser'])}--></a></strong>
+	<span class="pipe">|</span><a href="member.php?mod=logging&action=login" onclick="showWindow('login', this.href)">{lang activation}</a>
+	<span class="pipe">|</span><a href="member.php?mod=logging&action=logout&formhash={FORMHASH}">{lang logout}</a>
+</p>
+<!--{elseif !$_G[connectguest]}-->
+	<!--{template member/login_simple}-->
+<!--{else}-->
+<div id="um">
+	<div class="avt y"><!--{avatar(0,small)}--></div>
+	<p>
+		<strong class="vwmy qq">{$_G[member][username]}</strong>
+		<!--{hook/global_usernav_extra1}-->
+		<span class="pipe">|</span><a href="member.php?mod=logging&action=logout&formhash={FORMHASH}">{lang logout}</a>
+	</p>
+	<p>
+		<a href="home.php?mod=spacecp&ac=credit&showcredit=1">{lang credits}: 0</a>
+		<span class="pipe">|</span>{lang usergroup}: $_G[group][grouptitle]
+	</p>
+</div>
+<!--{/if}-->
