@@ -1,0 +1,101 @@
+.rs-checkbox-group{
+	list-style-type:none;
+	padding:0;
+	margin:0 0 1em;
+	overflow:auto;
+	width:50%;
+	float:left;
+}
+.rs-checkbox-group li{
+	width:100%;
+	height:auto;
+	line-height:auto;
+	padding:0.5em;
+	float:left;
+	display:table;
+	box-sizing:border-box;
+	background:#F0F0F0;
+	border:2px solid #F0F0F0;
+	-webkit-transition:all 200ms;
+	-moz-transition:all 200ms;
+	-ms-transition:all 200ms;
+	-o-transition:all 200ms;
+	transition:all 200ms;
+}
+.pic{
+	width:100%;
+	height:0;
+	padding-bottom:75%;
+	overflow:hidden;
+	border:1px solid #DDD;
+	background-position:center;
+	background-size:contain;
+	background-repeat:no-repeat;
+}
+.rs-checkbox-group li:active{
+	background:#EEE;
+}
+.rs-checkbox-checked{
+	background:#3498DB !important;
+	color:#FFF;
+	position:relative;
+	padding-left:0.5em !important;
+}
+.rs-checkbox-checked:before{
+	position:absolute;
+	content:"√";
+	top:0;
+	left:0;
+	width:2em;
+	height:2em;
+	line-height:2.5em;
+	background:#3498DB;
+	text-align:center;
+}
+footer{
+	padding:2em 0;
+	color:#FFF;
+	background:#666;
+	position:relative;
+	text-align:center;
+}
+a{
+	color:#BBB;
+}
+b{
+	font-weight:bold !important;
+}
+.pic_info{
+	display:table-row;
+	height:2em;
+	line-height:2em;
+	font-size:0.9em;
+}
+.pic_info+div{
+	line-height:1.5em;
+	width:100%;
+	overflow:hidden;
+	text-overflow:ellipsis;
+}
+.tip{
+	color:#999;
+}
+.wall{
+	position:fixed;
+	top:0;
+	left:0;
+	width:100%;
+	height:100%;
+	background:rgba(0,0,0,0.5);
+	overflow:auto;
+}
+.wall td{
+	padding:1em;
+}
+.wall img{
+	max-width:100%;
+	box-sizing:border-box;
+	border:2px solid #DDD;
+	box-shadow:0 0 10px #000;
+	background:#DDD;
+}

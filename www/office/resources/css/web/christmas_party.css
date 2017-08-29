@@ -1,0 +1,155 @@
+body {
+	padding: 0;
+	margin: 0;
+	font-family: "微软雅黑";
+}
+.loading {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: #12303B;
+	z-index: 1000;
+	transition: opacity 2s ease-out;
+	-o-transition: opacity 2s ease-out;
+	-webkit-transition: opacity 2s ease-out;
+}
+.loading.finished {
+	opacity: 0;
+}
+.bg-top, .bg-bottom {
+	background: url("../../img/party.png");
+	width: 100%;
+	padding-bottom: 65%;
+	position: fixed;
+	z-index: -2;
+}
+.bg-top {
+	top: 0;
+}
+.bg-bottom {
+	transform: rotate(180deg);
+	-o-transform: rotate(180deg);
+	-webkit-transform: rotate(180deg);
+	bottom: 0;
+}
+.bg-gradient {
+	width: 100%;
+	height: 100%;
+	background: -webkit-linear-gradient(top, transparent, #12303B 25%, #12303B 65%, transparent);
+	background: -o-linear-gradient(top, transparent, #12303B 25%, #12303B 65%, transparent);
+	background: linear-gradient(top, transparent, #12303B 25%, #12303B 65%, transparent);
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	z-index: -1;
+}
+#part_one, #part_two {
+	transition: opacity 1.5s;
+	-o-transition: opacity 1.5s;
+	-webkit-transition: opacity 1.5s;
+	opacity: 1;
+	z-index: 500;
+	position: absolute;
+	width: 100%;
+	text-align: center;
+}
+#part_two {
+	opacity: 0;
+	visibility: hidden;
+}
+#title, #tips, .text {
+	text-align: center;
+}
+#title {
+	color: rgb(45, 162, 146);
+	text-align: center;
+	font-size: 180%;
+	margin-top: 1.5em;
+	margin-bottom: 1.5em;
+}
+.button {
+	margin-top: 2em;
+	padding: 0.5em 1.5em;
+	transition: all 1.5s ease-out;
+	-o-transition: all 1.5s ease-out;
+	-webkit-transition: all 1.5s ease-out;
+	transform: scale(1);
+	-o-transform: scale(1);
+	-webkit-transform: scale(1);
+	z-index: 500;
+	border: 2px solid rgba(45, 162, 146, 0.5);
+	color: rgb(45, 162, 146);
+	background: transparent;
+	font-size: 1.2em;
+	outline: none;
+}
+.button.start {
+	opacity: 0;
+}
+.button.enter {
+	opacity: 1;
+}
+.button.big {
+	transform: scale(1.5);
+	-o-transform: scale(1.5);
+	-webkit-transform: scale(1.5);
+	opacity: 0;
+}
+#tips {
+	text-align: left;
+	padding: 0.5em;
+	font-size: 120%;
+	color: rgb(45, 162, 146);
+	border: 2px solid rgba(45, 162, 146, 0.5);
+	overflow: hidden;
+	display: inline-block;
+	margin: auto;
+}
+#tips p {
+	margin: 0.2em 0;
+}
+#player1 {
+	margin-left: 2em;
+	margin-right: 2em;
+	background-color: rgba(255, 255, 255, 0.8);
+	transition-property: opacity;
+	transition-duration: 1.5s;
+	transition-timing-function: ease-out;
+	z-index: 0;
+}
+#ad {
+    position: fixed;
+    bottom: 8%;
+    width: 100%;
+}
+.ad {
+    color: rgb(20, 191, 168);
+    margin: 8px;
+}
+#part_three {
+    visibility: hidden;
+    width: 100%;
+    height: 100%;
+}
+#cover {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0.7;
+    z-index: 18888;
+    background-color: #000;
+    width: 100%;
+    height: 100%;
+}
+#guide {
+    position: absolute;
+    right: 8px;
+    top: 5px;
+    z-index: 19999;
+}
+#guide img {
+    width: 260px;
+    height: 180px;
+}

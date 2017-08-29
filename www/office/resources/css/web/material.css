@@ -1,0 +1,34 @@
+.order-btns {
+	float: right;
+	font-size: 12px;
+}
+.order-btns span {
+	display: inline-block;
+	border-radius: 50%;
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	text-align: center;
+	border: 1px solid #BBB;
+	float: left;
+	margin-left: 5px;
+}
+.time_borrow {
+	width: 120px;
+	text-align: center;
+	display: inline-block !important;
+}
+#update-tip {
+	display: none;
+	margin-left: 5px;
+}
+.status_1 {
+	color: green;
+}
+.status_3, .status_-2 {
+	color: #999;
+	text-decoration: line-through;
+}
+.status_-1, .status_-3, .status_-4 {
+	color: red;
+}

@@ -1,0 +1,85 @@
+input, button {
+    outline: none;
+}
+label {
+    position: relative;
+    display: block;
+    width: -webkit-calc(50% - 30px);
+    width: calc(50% - 30px);
+    margin: 10px 15px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+label input[type=radio] {
+    -webkit-appearance: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+label input[type=radio]:checked:before {
+    content: '';
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid #2DA292;
+}
+.img {
+    margin: 20px 0;
+    max-width: 100%;
+    text-align: center;
+}
+.img-hidden-wrapper {
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    overflow: auto;
+    opacity: 0;
+    -webkit-transition: all 0.5s;
+    transition: all 0.5s;
+}
+.img-hidden-wrapper img {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: auto;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+}
+.fullscr .img-hidden-wrapper {
+    visibility: visible;
+    position: fixed;
+    width: auto;
+    opacity: 1;
+}
+.ticket {
+    display: block;
+}
+.label-wrapper {
+    overflow: hidden;
+}
+.label-wrapper > * {
+    float: left;
+}
+.grab-ticket {
+    clear: both;
+    border: 2px solid #2DA292;
+    padding: 8px 16px;
+    text-align: center;
+    color: #2DA292;
+    background: transparent;
+    font-size: 1.2em;
+}
+.pluginsay {
+    padding: 0 20px;
+    text-align: left;
+}

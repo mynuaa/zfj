@@ -12,6 +12,7 @@ $appsecret = $myauth->result_first("SELECT `appsecret` FROM `oauth_info` WHERE `
 $getappsecret = my_decrypt($_GET['appsecret']);
 if ($getappsecret !== $appsecret) die('APPSECRET错误！');
 $origin = (isset($_GET['origin']) ? $_GET['origin'] : $_SERVER['HTTP_HOST']);
+$port = (isset($_GET['port']) ? $_GET['port'] : $_SERVER['SERVER_PORT']);
 
 $appname = $myauth->result_first("SELECT `appname` FROM `oauth_info` WHERE `appid` = '{$appid}'");
 
@@ -28,14 +29,14 @@ if (isset($_POST['token'])) {
 	$result = json_decode($result, true);
 	if ($result['uid'] > 0) {
 		$access_token = sha1(rand(10000) . time());
-		$myauth->query("INSERT INTO `oauth_tokens` (`token_text`, `token_appid`, `token_uid`) VALUES('{$access_token}', '{$appid}', '{$result['uid']}')");
+		$myauth->query("INSERT INTO `oauth_tokens` (`token_text`, `token_appid`, `token_uid`, `token_expire`) VALUES('{$access_token}', '{$appid}', '{$result['uid']}', 0)");
 
 		?>
 		<script>
 		window.opener.postMessage(JSON.stringify({
 				access_token:"<?=$access_token?>"
 			}),
-			"http://<?=$origin?>"
+			"http://<?=$origin?>:<?=$port?>"
 		);
 		window.close();
 		</script>
@@ -113,7 +114,7 @@ $code = sha1(rand(10000) . "\t" . time());
 	<script>
 		var code="<?=$code?>";
 		var oauth=true;
-		var origin="<?=$origin?>";
+		var origin="<?=$origin?>:<?=$port?>";
 		function encrypt(form){
 			form.password.value=my_encrypt(form.password.value,key);
 		}

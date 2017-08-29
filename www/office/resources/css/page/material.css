@@ -1,0 +1,10 @@
+.status_1 td {
+	color: green;
+}
+.status_3 td, .status_-2 td {
+	color: #999;
+	text-decoration: line-through;
+}
+.status_-1 td, .status_-3 td, .status_-4 td {
+	color: red;
+}

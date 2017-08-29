@@ -1,0 +1,55 @@
+html, input, button {
+	font-family: "微软雅黑", "WenQuanYi Micro Hei", Helvetica, Verdana, "SimHei";
+}
+html, body {
+	margin: 0;
+	padding: 0;
+	background: #F3F3F3;
+}
+.header {
+	height: 64px;
+	background: #FFF;
+	box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+	margin-bottom: 1em;
+}
+.wrapper {
+	max-width: 1024px;
+	margin: auto;
+}
+.category {
+	font-size: 1.5em;
+	text-transform: uppercase;
+	padding-bottom: 0.3em;
+	border-bottom: 2px solid;
+	margin: 1em 0 0;
+	clear: both;
+}
+.card {
+	background: #FFF;
+	display: inline-block;
+	float: left;
+	box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+	width: 30%;
+	margin: 1em 1em 1em 0;
+	padding: 0.8em;
+}
+.title {
+	padding-bottom: 0.5em;
+	border-bottom: 1px solid;
+	margin-bottom: 0.5em;
+	white-space: nowrap;
+	width: 100%;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+.title:before, .content:before {
+	display: inline-block;
+	margin-right: 0.5em;
+	font-weight: bold;
+}
+.title:before {
+	content: "Q: ";
+}
+.content:before {
+	content: "A: ";
+}

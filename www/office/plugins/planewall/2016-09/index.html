@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="../common/Common.css">
+	<link rel="stylesheet" href="main.css">
+	<title>纸飞机 2016 新生聚会 - 飞机墙互动</title>
+</head>
+<body>
+	<table id="pw_initial"><tr><td><div>飞机墙数据加载中，请稍后……</div></td></tr></table>
+	<div class="pw-main">
+		<audio src="" id="audio" controls autoplay style="display:none"></audio>
+		<canvas id="canvas" width="960" height="600"></canvas>
+		<div id="lucky-draw"></div>
+		<div id="pw-stage">
+			<div id="pw1" class="pw-tile normal zfj">
+				<div class="pw-content red">
+					<div class="pw-msg"><br>纸飞机<br>MYNUAA</div>
+					<div class="pw-avatar">
+						<img>
+						<div class="pw-author"></div>
+					</div>
+				</div>
+			</div>
+			<div id="pw2" class="pw-tile normal zfj">
+				<div class="pw-content yellow">
+					<div class="pw-msg"></div>
+					<div class="pw-avatar">
+						<img>
+						<div class="pw-author"></div>
+					</div>
+				</div>
+			</div>
+			<div id="pw3" class="pw-tile normal zfj">
+				<div class="pw-content purple">
+					<div class="pw-msg"><br>2016 级<br>新生聚会</div>
+					<div class="pw-avatar">
+						<img>
+						<div class="pw-author"></div>
+					</div>
+				</div>
+			</div>
+			<div id="pw4" class="pw-tile normal zfj">
+				<div class="pw-content blue">
+					<div class="pw-msg"></div>
+					<div class="pw-avatar">
+						<img>
+						<div class="pw-author"></div>
+					</div>
+				</div>
+			</div>
+			<div id="pw5" class="pw-tile normal zfj">
+				<div class="pw-content green">
+					<div class="pw-msg"><br>「为了遇见你」<br>飞机墙互动</div>
+					<div class="pw-avatar">
+						<img>
+						<div class="pw-author"></div>
+					</div>
+				</div>
+			</div>
+			<div id="pw6" class="pw-tile normal zfj">
+				<div class="pw-content green">
+					<div class="pw-msg"></div>
+					<div class="pw-avatar">
+						<img>
+						<div class="pw-author"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="pw-control">
+			<span id="pw-up">↑</span>
+			<span id="pw-pause">||</span>
+			<span id="pw-down">↓</span>
+			<span id="pw-lucky-draw">切换抽奖</span>
+			<span id="pw-lucky-draw-start">▶</span>
+			<span></span>
+			<span id="pw-lucky-draw-reset">▧</span>
+		</div>
+	</div>
+	<script src="//cdn.bootcss.com/jquery/3.1.0/jquery.min.js"></script>
+	<script src="../common/MessageList.js"></script>
+	<script src="three.js"></script>
+	<script src="starlight.js"></script>
+	<script src="main.js"></script>
+</body>
+</html>

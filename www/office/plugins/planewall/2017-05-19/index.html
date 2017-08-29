@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="../common/Common.css">
+	<link rel="stylesheet" href="main.css">
+	<title>纸飞机 2017 毕业季露天ktv - 飞机墙互动</title>
+</head>
+<body>
+	<table id="pw_initial"><tr><td><div>飞机墙数据加载中，请稍后……</div></td></tr></table>
+	<div class="pw-main">
+		<canvas id="canvas" width="960" height="600"></canvas>
+		<div id="lucky-draw"></div>
+		<div id="pw-stage">
+			<div id="pw1" class="pw-tile normal zfj">
+				<div class="pw-content red">
+					<div class="pw-msg"><br>纸飞机<br>MYNUAA</div>
+					<div class="pw-avatar">
+						<img>
+						<div class="pw-author"></div>
+					</div>
+				</div>
+			</div>
+			<div id="pw2" class="pw-tile normal zfj">
+				<div class="pw-content yellow">
+					<div class="pw-msg"></div>
+					<div class="pw-avatar">
+						<img>
+						<div class="pw-author"></div>
+					</div>
+				</div>
+			</div>
+			<div id="pw3" class="pw-tile normal zfj">
+				<div class="pw-content purple">
+					<div class="pw-msg"><br>毕业季<br>露天ktv</div>
+					<div class="pw-avatar">
+						<img>
+						<div class="pw-author"></div>
+					</div>
+				</div>
+			</div>
+			<div id="pw4" class="pw-tile normal zfj">
+				<div class="pw-content blue">
+					<div class="pw-msg"></div>
+					<div class="pw-avatar">
+						<img>
+						<div class="pw-author"></div>
+					</div>
+				</div>
+			</div>
+			<div id="pw5" class="pw-tile normal zfj">
+				<div class="pw-content green">
+					<div class="pw-msg"><br>「桥豆麻袋」<br>飞机墙互动</div>
+					<div class="pw-avatar">
+						<img>
+						<div class="pw-author"></div>
+					</div>
+				</div>
+			</div>
+			<div id="pw6" class="pw-tile normal zfj">
+				<div class="pw-content green">
+					<div class="pw-msg"></div>
+					<div class="pw-avatar">
+						<img>
+						<div class="pw-author"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="pw-control">
+			<span id="pw-up">上一屏</span>
+			<span id="pw-pause">暂停</span>
+			<span id="pw-down">下一屏</span>
+			<span id="pw-lucky-draw">切换抽奖</span>
+			<span id="pw-lucky-draw-start">开始</span>
+			<span id="pw-lucky-draw-reset">复位</span>
+		</div>
+	</div>
+	<script src="/lib/jquery/js/jquery.min.js"></script>
+	<script src="../common/MessageList.js"></script>
+	<script src="three.js"></script>
+	<script src="network.js"></script>
+	<script src="main.js"></script>
+</body>
+</html>

@@ -85,7 +85,7 @@ show_input "请输入数据库的端口, 留空则默认为 3306."
 read db_port
 echo ""
 
-show_input "请输入数据库 root 用户的密码."
+show_input "请输入数据库 root 用户的密码, 留空则默认为 \"root\"."
 read db_pass
 echo ""
 
@@ -96,7 +96,7 @@ docker run -d --restart always \
     --ip 172.30.121.2 \
     -p ${db_port:-3306}:3306 \
     -v $DIR/hosts:/etc/hosts \
-    -e MYSQL_ROOT_PASSWORD=$db_pass \
+    -e MYSQL_ROOT_PASSWORD=${db_pass:-root} \
     $MARIADB_IMAGE:$MARIADB_TAG
 echo -e "已启动 mariadb 运行环境.\n"
 

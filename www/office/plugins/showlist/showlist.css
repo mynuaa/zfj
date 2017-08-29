@@ -1,0 +1,165 @@
+@-webkit-keyframes bgcolor {
+	0% { color:#FFF; }
+	50% { color:#000; }
+	100% { color:#FFF; }
+}
+@-ms-keyframes bgcolor {
+	0% { color:#FFF; }
+	50% { color:#000; }
+	100% { color:#FFF; }
+}
+@-o-keyframes bgcolor {
+	0% { color:#FFF; }
+	50% { color:#000; }
+	100% { color:#FFF; }
+}
+@keyframes bgcolor {
+	0% { color:#FFF; }
+	50% { color:#000; }
+	100% { color:#FFF; }
+}
+body {
+	margin: 0;
+	font-family: "PingFang SC", "Helvetica Neue", "Hiragino Sans GB", "Segoe UI", "WenQuanYi Micro Hei", "Microsoft YaHei UI", 微软雅黑, sans-serif;;
+	color: #2DA292;
+}
+hr {
+	border: 0;
+	border-top: 1px solid #2DA292;
+	width: 90%;
+}
+h3 {
+	text-align: center;
+	margin: 1em 0;
+}
+.bg-top, .bg-bottom {
+	background: url(party.png);
+	width: 100%;
+	padding-bottom: 65%;
+	position: fixed;
+	z-index: -2;
+}
+.bg-top {
+	top: 0;
+}
+.bg-bottom {
+	transform: rotate(180deg);
+	-o-transform: rotate(180deg);
+	-webkit-transform: rotate(180deg);
+	bottom: 0;
+}
+.bg-gradient {
+	width: 100%;
+	height: 100%;
+	background: -webkit-linear-gradient(top, transparent, #12303B 25%, #12303B 65%, transparent);
+	background: -o-linear-gradient(top, transparent, #12303B 25%, #12303B 65%, transparent);
+	background: linear-gradient(top, transparent, #12303B 25%, #12303B 65%, transparent);
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	z-index: -1;
+}
+.content {
+	overflow: auto;
+	position: absolute;
+	width: 100%;
+	height: 100%;
+}
+.ppt {
+	position: relative;
+	height: 0;
+	padding-bottom: 60%;
+	overflow: hidden;
+	width: 85%;
+	margin: auto;
+	border: 2px solid #2DA292;
+}
+#current {
+	width: 100%;
+	position: relative;
+	background-size: cover;
+}
+.current {
+	-webkit-animation: bgcolor 1s infinite;
+	-ms-animation: bgcolor 1s infinite;
+	-o-animation: bgcolor 1s infinite;
+	animation: bgcolor 1s infinite;
+}
+#name {
+	display: inline-block;
+}
+#actors {
+	float: right;
+}
+.program {
+	position: relative;
+	overflow: hidden;
+	color: #000;
+	margin: 10px;
+	height: 32px;
+	line-height: 32px;
+	font-size: 0.8em;
+	opacity: 0.6;
+    -webkit-transition: all 0.5s;
+    -ms-transition: all 0.5s;
+    -o-transition: all 0.5s;
+    transition: all 0.5s;
+}
+.program.current {
+    opacity: 0.95;
+}
+.program:before, .program:after {
+	content: '';
+	display: inline-block;
+	position: absolute;
+	top: 0;
+	background: #FFF;
+	width: 10px;
+	height: 40px;
+}
+.program:before {
+	left: 0;
+	transform: translate(5px, -2px) rotate(15deg);
+}
+.program:after {
+	right: 0;
+	transform: translate(-5px, -2px) rotate(15deg);
+}
+.name, .actors {
+    display: inline-block;
+    box-sizing: border-box;
+    background: #FFF;
+    height: 32px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.name {
+    padding-left: 6px;
+    width: calc(50% - 10px);
+    margin-left: 10px;
+    text-align: left;
+}
+a {
+    color: #FFF;
+    text-decoration: none;
+}
+.actors {
+    padding-right: 6px;
+	width: calc(50% - 10px);
+	margin-right: 10px;
+	text-align: right;
+}
+footer {
+	text-align: center;
+	font-size: 13px;
+}
+footer div {
+    margin: 0.5em;
+}
+#showList {
+	margin: 1em 0;
+	max-height: 200px;
+	overflow: auto;
+	-webkit-overflow-scrolling: touch;
+}
