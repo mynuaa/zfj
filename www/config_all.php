@@ -30,6 +30,11 @@ return [
     'mc_port' => 11211,
 
     // 不同应用的配置
+    'baike' => [
+        'db_user' => 'root',
+        'db_pass' => '2147483647',
+        'db_name' => 'baike',
+    ],
     'discuz' => [
         'db_user' => 'root',
         'db_pass' => '2147483647',

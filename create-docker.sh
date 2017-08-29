@@ -26,6 +26,8 @@ PHP_IMAGE="php"
 PHP_TAG="7.1.8-fpm"
 NGINX_IMAGE="nginx"
 NGINX_TAG="latest"
+MC_IMAGE="memcached"
+MC_TAG="latest"
 
 function show_input() {
     echo -e -n "$1\n> "
@@ -38,11 +40,12 @@ clear
 echo "创建纸飞机线上项目"
 echo ""
 echo "该脚本将会依次执行如下操作:"
-echo "  1. 下载 $MARIADB_IMAGE:$MARIADB_TAG, $PHP_IMAGE:$PHP_TAG, $NGINX_IMAGE:$NGINX_TAG 几个镜像"
+echo "  1. 下载 $MARIADB_IMAGE:$MARIADB_TAG, $PHP_IMAGE:$PHP_TAG, $NGINX_IMAGE:$NGINX_TAG, $MC_IMAGE:$MC_TAG 几个镜像"
 echo "  2. 创建 mariadb 运行环境"
 echo "  3. 创建 php-fpm 运行环境"
 echo "  4. 创建 nginx 运行环境"
-echo "  5. 为 php-fpm 运行环境安装扩展"
+echo "  5. 创建 memcached 运行环境"
+echo "  6. 为 php-fpm 运行环境安装扩展"
 echo ""
 
 show_input "若确认无误, 请输入小写的 'create' 并按下回车, 其余输入将放弃脚本的执行."
@@ -78,6 +81,7 @@ function docker_pull() {
 docker_pull $MARIADB_IMAGE $MARIADB_TAG
 docker_pull $PHP_IMAGE $PHP_TAG
 docker_pull $NGINX_IMAGE $NGINX_TAG
+docker_pull $MC_IMAGE $MC_TAG
 
 # =============================================================================
 
@@ -133,7 +137,7 @@ docker run -d --restart always \
     --name mynuaa_nginx \
     --net test.my.nuaa.edu.cn \
     --ip 172.30.121.4 \
-    -p $nginx_port:80 \
+    -p ${nginx_port:-80}:80 \
     -v $DIR/hosts:/etc/hosts \
     -v $DIR/config/nginx:/etc/nginx \
     --volumes-from mynuaa_php \
@@ -142,11 +146,27 @@ echo -e "已启动 nginx 运行环境.\n"
 
 # =============================================================================
 
+show_input "请输入 memcached 的端口, 留空则默认为 11211."
+read mc_port
+echo ""
+
+echo "正在创建 memcached 运行环境."
+docker run -d --restart always \
+    --name mynuaa_mc \
+    --net test.my.nuaa.edu.cn \
+    --ip 172.30.121.5 \
+    -p ${mc_port:-11211}:11211 \
+    -v $DIR/hosts:/etc/hosts \
+    $MC_IMAGE:$MC_TAG
+echo -e "已启动 memcached 运行环境.\n"
+
+# =============================================================================
+
 echo "正在为 php-fpm 运行环境安装扩展."
 docker exec mynuaa_php bash -c "echo 'deb http://mirrors.ustc.edu.cn/debian/ jessie main' > /etc/apt/sources.list"
 docker exec mynuaa_php bash -c "echo 'deb http://mirrors.ustc.edu.cn/debian/ jessie-updates main' >> /etc/apt/sources.list"
-docker exec mynuaa_php bash -c "apt-get update && apt-get install -y libfreetype6-dev libjpeg62-turbo-dev libmcrypt-dev libpng12-dev"
-docker exec mynuaa_php bash -c "docker-php-ext-install mysqli pdo_mysql iconv mbstring" > /dev/null
+docker exec mynuaa_php bash -c "apt-get update && apt-get install -y libfreetype6-dev libjpeg62-turbo-dev libmcrypt-dev libpng12-dev libicu-dev"
+docker exec mynuaa_php bash -c "docker-php-ext-install mysqli pdo_mysql iconv mbstring intl" > /dev/null
 docker exec mynuaa_php bash -c "docker-php-ext-configure gd --with-freetype-dir=/usr/include/ --with-jpeg-dir=/usr/include/" > /dev/null
 docker exec mynuaa_php bash -c "docker-php-ext-install gd" > /dev/null
 docker restart mynuaa_php

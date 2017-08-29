@@ -30,7 +30,8 @@ echo "该脚本将会依次执行如下操作:"
 echo "  1. 停止并销毁 mynuaa_nginx 容器"
 echo "  2. 停止并销毁 mynuaa_php 容器"
 echo "  3. 停止并销毁 mynuaa_db 容器"
-echo "  4. 询问是否删除 $MARIADB_IMAGE:$MARIADB_TAG, $PHP_IMAGE:$PHP_TAG, $NGINX_IMAGE:$NGINX_TAG 几个镜像"
+echo "  4. 停止并销毁 mynuaa_mc 容器"
+echo "  5. 询问是否删除 $MARIADB_IMAGE:$MARIADB_TAG, $PHP_IMAGE:$PHP_TAG, $NGINX_IMAGE:$NGINX_TAG, $MC_IMAGE:$MC_TAG 几个镜像"
 echo "此脚本并非完全销毁: 存在于本机的代码与配置文件依旧会保留, 可以通过 create-docker.sh 重新创建运行环境."
 echo ""
 
@@ -57,6 +58,7 @@ function stop_and_destroy() {
 stop_and_destroy mynuaa_nginx
 stop_and_destroy mynuaa_php
 stop_and_destroy mynuaa_db
+stop_and_destroy mynuaa_mc
 
 # =============================================================================
 
@@ -66,7 +68,7 @@ echo -e "成功.\n"
 
 # =============================================================================
 
-echo "是否要删除 $MARIADB_IMAGE:$MARIADB_TAG, $PHP_IMAGE:$PHP_TAG, $NGINX_IMAGE:$NGINX_TAG 几个镜像?"
+echo "是否要删除 $MARIADB_IMAGE:$MARIADB_TAG, $PHP_IMAGE:$PHP_TAG, $NGINX_IMAGE:$NGINX_TAG, $MC_IMAGE:$MC_TAG 几个镜像?"
 echo "注意: 你的其它基于这几个镜像的项目会受影响!"
 echo ""
 
@@ -82,6 +84,7 @@ else
     docker rmi $MARIADB_IMAGE:$MARIADB_TAG
     docker rmi $PHP_IMAGE:$PHP_TAG
     docker rmi $NGINX_IMAGE:$NGINX_TAG
+    docker rmi $MC_IMAGE:$MC_TAG
     echo -e "删除完成.\n"
 fi
 
