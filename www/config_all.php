@@ -36,6 +36,11 @@ return [
         'db_name' => 'discuz',
         'db_tablepre' => '`discuz`.ucenter_',
     ],
+    'mall' => [
+        'db_user' => 'root',
+        'db_pass' => '2147483647',
+        'db_name' => 'mall',
+    ],
     'office' => [
         'db_user' => 'root',
         'db_pass' => '2147483647',
@@ -61,6 +66,5 @@ return [
         'db_user' => 'root',
         'db_pass' => '2147483647',
         'db_name' => 'myauth',
-        'db_tablepre' => '`discuz`.ucenter_',
     ],
 ];

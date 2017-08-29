@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
+	<title>{$app_title}</title>
+	<link rel="stylesheet" href="Application/Common/Css/common_mobile.css">
+	<link rel="stylesheet" href="/lib/fontawesome/css/font-awesome.min.css">
+	<script src="Application/Common/Js/jquery-1.10.2.min.js"></script>
+	<script src="Application/Common/Noty/js/noty/packaged/jquery.noty.packaged.min.js"></script>
+	<script src="Application/Common/Js/collect.js"></script>
+	<script>
+		var page="mall";
+		var page_this={$page_this};
+	</script>
+</head>
+<body>
+	<include file="Application/Common/View/common_header_mall_mobile.html" />
+	<div class="board">
+		<div class="board-header">商城公告</div>
+		<ul class="limit" id="notice-board">
+			<FOREACH name="notice" item="vo">
+				<li><a href='./?m=admin&c=notice&id={$vo.notice_id}'>{$vo.notice_title}</a></li>
+			</FOREACH>
+		</ul>
+		<div id="more-new-notice">更多公告...</div>
+	</div>
+	<div id="content">
+	<foreach name="data" item="vo" key="k" >
+		<div class="box" id="{$vo.goods_id}" onclick="linkto({$vo.goods_id})">
+			<div class="box_left">
+				<IF condition="$vo.photo neq ''">
+				<img src="Uploads{$vo.photo}" width="100%">
+				<ELSE/>
+				<img src="./Uploads/logo.jpg" width="100%">
+				</IF>
+			</div>
+			<div class="box_right">
+				<div class="box_right_top">
+					<div class="good_title">
+						<IF condition="$vo.need_type eq 1">
+							<div class="goodcondition1">出</div>
+						<ELSE/>
+							<div class="goodcondition2">求</div>
+						</IF>
+						<a>{$vo.goods_name}</a>
+					</div>
+					<div>
+						<IF condition="$vo.price eq 0">价格面议<ELSE/>￥{$vo.price}</IF>
+						<span style="color:#FE5252">
+							<IF condition="$vo.is_co eq 1">
+								<i class="fa fa-heart heart"></i>
+							<ELSE/>
+								<i class="fa fa-heart-o heart"></i>
+							</IF>
+							<span class="col_num">{$vo.col_num}</span>
+						</span>
+						<span style="color:#66C8A3">
+							<i class="fa fa-twitch"></i>
+							<span>{$vo.mess_goods}</span>
+						</span>
+					</div>
+					<div class="good_infos">{$vo.data} by {$vo.username}</div>
+				</div>
+			    <div class="box_right_bottom">
+					<IF condition="$vo.description neq ''">{$vo.description}<ELSE/>这个人很懒，没有留下任何商品描述</IF>
+				</div>
+			</div>
+		</div>
+	</foreach>
+	</div>
+	<div class="board">
+		<div class="board-header">最新店铺<div id="new_shop_a"><a href="./?m=mall&c=shop&a=new_shop">我要开店</a></div></div>
+		<ul class="limit">
+			<FOREACH name="new_shop" item="vo">
+				<li><a href='./?m=mall&c=shop&id={$vo.shop_id}'>{$vo.shop_name}</a></li>
+			</FOREACH>
+		</ul>
+		<div id="more-new-shop"><a href='./?m=mall&c=shop&a=shop_list'>更多店铺...</a></div>
+	</div>
+	<IF condition="$page_num gt 0">
+	<div id="page">
+		<a href="?m=mall">首页</a>
+		<IF condition="$page_this neq 1"><a href="?m=mall&page={$page_this-1}">上一页</a></IF>
+		<span>第 {$page_this}/{$page_num} 页</span>
+		<IF condition="$page_this neq $page_num"><a href="?m=mall&page={$page_this+1}">下一页</a></IF>
+		<a href="?m=mall&page={$page_num}">尾页</a>
+	</div>
+	</IF>
+	<include file="Application/Common/View/common_bottom_mobile.html" />
+</body>
+</html>
+<script>
+$(function(){
+	window.linkto=function(str)
+	{
+		window.location.href='?c=goods&id='+str;
+	}
+	$("#more-new-notice").click(function(){
+		$("#notice-board").toggleClass("limit");
+	})
+});
+</script>

@@ -143,7 +143,12 @@ echo -e "已启动 nginx 运行环境.\n"
 # =============================================================================
 
 echo "正在为 php-fpm 运行环境安装扩展."
-docker exec mynuaa_php bash -c "docker-php-ext-install mysqli pdo_mysql" > /dev/null
+docker exec mynuaa_php bash -c "echo 'deb http://mirrors.ustc.edu.cn/debian/ jessie main' > /etc/apt/sources.list"
+docker exec mynuaa_php bash -c "echo 'deb http://mirrors.ustc.edu.cn/debian/ jessie-updates main' >> /etc/apt/sources.list"
+docker exec mynuaa_php bash -c "apt-get update && apt-get install -y libfreetype6-dev libjpeg62-turbo-dev libmcrypt-dev libpng12-dev"
+docker exec mynuaa_php bash -c "docker-php-ext-install mysqli pdo_mysql iconv mbstring" > /dev/null
+docker exec mynuaa_php bash -c "docker-php-ext-configure gd --with-freetype-dir=/usr/include/ --with-jpeg-dir=/usr/include/" > /dev/null
+docker exec mynuaa_php bash -c "docker-php-ext-install gd" > /dev/null
 docker restart mynuaa_php
 echo -e "扩展安装成功.\n"
 
