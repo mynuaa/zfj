@@ -1,0 +1,430 @@
+<!DOCTYPE html >
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>活动管理</title>
+<style> 
+a:link {color:#464646;text-decoration:none;}
+a:visited {color:#464646;text-decoration:none;}
+a:hover{color:#ed145b;text-decoration:none;}
+a:active{color:#ed145b;text-decoration:none;}
+a{padding: 3px 5px;}
+table{
+	font-family:"微软雅黑";
+}
+#act_group label:hover{
+cursor:pointer;
+}
+#act_list{
+	overflow:auto;
+	padding:20px auto;
+	text-align:center;
+	margin-top:20px;
+	font-family:"微软雅黑";
+}
+#act_list .center{
+	margin-left:auto;
+	margin-right:auto;
+	width:960px;
+}
+div.act_panel{
+	margin-top:4px;
+	font-size:16px;
+	float:left;
+	display:block;
+	width:980px;
+	min-height:300px;
+	background:#F2F9FD;
+	padding:5px 5px;
+	border:2px dotted #66D9EF;
+}
+div.act_panel .groupname{
+	font-size:24px;
+	background:#09C;
+	padding:5px;
+}
+.act_panel .groupinfo{
+	padding:5px;
+	text-align:right;
+}
+
+ul.content{
+float:left;
+text-align:left;
+list-style-type:none;
+margin:0;
+padding:0;
+}
+.act_panel span{
+display:inline-block;
+}
+.act_panel{
+margin:0;
+padding:0;
+}
+.content li{
+margin:4px 3px;
+}
+.act_panel .id{
+width:40px;
+}
+.act_panel .title{
+width:200px;
+font-weight:bold;
+}
+.act_panel .time{
+width:120px;
+}
+.act_panel .group-name{
+width:80px;
+}
+.act_panel .url{
+text-align:left;
+width:365px;
+}
+.act_panel a.delete-acts
+{
+color:red;
+margin:0 10px;
+}
+.act_panel a.delete-acts:hover
+{
+background:#dddddd;
+}
+.activts_t{
+	padding:5px;
+text-align:left;
+}
+a#acts_nex{
+margin-left:140px;
+}
+a#acts_pre{
+margin-right:140px;
+}
+</style>
+<script type="text/javascript" src="./static/js/jquery.min.js"></script>
+<script type="text/javascript" > 
+// jQuery.noConflict();
+var ie =navigator.appName=="Microsoft Internet Explorer"?true:false;
+function $(objID){
+	return document.getElementById(objID);
+}
+function NewDate(str) { 
+str = str.split('-'); 
+var date = new Date(); 
+date.setUTCFullYear(str[0], str[1] - 1, str[2]); 
+date.setUTCHours(0, 0, 0, 0); 
+return date; 
+} 
+function addNew()
+{
+	var day_beg;
+	var day_end;
+	var group;
+	title = $('act_title').value;
+	url = $('act_url').value;
+	fid = $('act_fid').value;
+	day_beg = NewDate( $('day_beg').value);
+	day_end = NewDate( $('day_end').value);
+	day_beg = Math.round( day_beg/1000 / 3600 /24);
+	day_end = Math.round( day_end/1000 / 3600 /24);
+	group = jQuery('#act_group :checked')[0].value;
+	if(fid=="" || title == undefined || fid <0 || fid > 1000)
+	{
+		$('static').innerHTML = '请输入正确的版块id';
+		return false;
+	};
+	if(title=="" || title == undefined)
+	{
+		$('static').innerHTML = '请输入活动标题';
+		return false;
+	}
+	if(url=="" || url == undefined)
+	{
+		$('static').innerHTML = '请输入活动帖子链接';
+		return false;
+	}
+	if( $('day_beg').value=='点击选择日期' || $('day_end').value=='点击选择日期')
+	{
+		$('static').innerHTML = '请选择日期！';
+		return false;
+	}
+	if(day_end >= day_beg)
+	{
+		$('static').innerHTML = '正在提交···';
+		jQuery.post( './plugin.php?id=nuaa_calendar:add&mod=add2', {fid:fid,title:title,url:url,day_beg:day_beg,day_end:day_end,group:group}, function( text){
+			$('static').innerHTML = text ;
+		}, 'text');
+	}else
+	{
+		$('static').innerHTML = '错误！结束日期小于开始日期！'
+	}
+}
+</script>
+<script type="text/javascript" >
+	//	全局变量定义
+	// 分别是 总页数、当前页码、从第几天开始
+	var totalpage = 0;
+	var pageno = 0;
+	var B_day = 0;
+	var time = new Date();
+	tday = Math.round( time.getTime()/1000/3600/24);
+	
+	// 时间处理函数
+	// 返回时间字符串
+	function dateToString( date)
+	{
+		if( undefined==date)
+			date=date;
+		var m = date.getMonth()+1;
+		var d = date.getDate();
+		if( m<10) m='0'+m;
+		if( d<10) d='0'+d;
+		return (""+date.getFullYear()+"-"+m+"-"+d);
+	}
+	jQuery( function( $){
+
+		// 初始化选择框
+		$('#acts_day').val(dateToString(time));
+		
+		// 定义删除活动函数
+		function del_acts( del_li)
+		{
+			var a_id = del_li.children('.id').text();
+			var a_title = del_li.children('.title').text();
+			if( !a_id)
+			{
+				alert( '无效的活动ID!');
+				return false;
+			}
+			sure = confirm( '确认删除活动 [' + a_title +'] ID=['+ a_id + '] 吗？\n此操作不可恢复！');
+			if( sure)
+			{
+				// POST( URL,date,fn,type);
+				$.post(
+					'./plugin.php?id=nuaa_calendar:add&mod=del_act',
+					{aid:a_id},
+					function( re){
+						if( '1'==re)
+						{
+							alert('活动ID='+a_id+'删除成功！');
+							del_li.remove();
+							return true;
+						}else if('0'==re){
+							alert('对活动ID='+a_id+'的删除操作执行失败！');
+							return false;
+						}else{
+							alert( '意外的返回结果：'+re);
+							return false;
+						}
+					},
+					'text'
+				);
+			}else{
+				alert( '操作被取消！');
+			}
+		}
+		// 定义，列表刷新函数
+		function fresh_acts( day, _pageno)
+		{
+			// 获取当前组的页面对象
+			var groupPanel = $('#act_list #group');
+			// 赋值短名引用
+			var G = groupPanel;
+			$.get(
+				'./source/plugin/nuaa_calendar/list.php?day='+day+'&pageno='+_pageno,
+				function( acts){
+					B_day=day;
+					// 刷新列表
+					totalpage = parseInt( acts['totalpage']);
+					G.find('.groupinfo .totalpage').text( totalpage);
+					pageno = acts['pageno'];
+					G.find('.groupinfo .pageno').text( pageno);
+
+					if( 0 == totalpage)
+					{
+						G.find('.content').html( '当前选择下无活动！');
+						return false;
+						
+					}else{
+						G.find('.content').empty();
+						for( i=0; i<acts['length']; i++)
+						{
+							var group_name='';
+							switch (acts[i]['group'])
+							{
+								case '1':
+									group_name='校园活动';
+									break;
+								case '2':
+									group_name='就业信息';
+									break;
+								case '3':
+									group_name='校园热点';
+									break;
+								default:
+									group_name='未知分组';
+									break;
+							}
+							var beginDay = dateToString( new Date( parseInt(acts[i]['day_beg']) *3600*24*1000));
+							var endDay = dateToString( new Date( parseInt(acts[i]['day_end']) *3600*24*1000));
+							contentLi = '<li class="activts_t" ><span class="id">' + acts[i]['id']+'</span><span class="group-name" >'+group_name+'</span><span class="title">'+acts[i]['title']+'</span><span class="time">'+ beginDay +'</span><span class="time">'+endDay+'</span><span class="url">'+acts[i]['url']+'</span><a href="javascript:;" class="delete-acts" > X </a></li>';
+							G.find('.content').append( contentLi);
+						}
+						$('.content a.delete-acts').click(function(){
+							del_acts( $(this).parent());
+						});
+					}
+					return true;
+				},
+				'json'
+			);
+		}
+		$('#acts_day_change').click(function(){
+			var changeTo =NewDate( $('#acts_day').val());
+			Day_changeTo = Math.round( changeTo.getTime()/1000/3600/24);
+			fresh_acts( Day_changeTo,1);
+			return true;
+		});
+		// 定义上一页下一页按钮
+		$('#acts_pre').click(function(){
+			if (pageno > 1)
+			{
+				fresh_acts( B_day,pageno-1);
+				pageno--;
+			}else{
+				alert( '已经是第一页。');
+			}
+		});
+		$('#acts_nex').click(function(){
+			if (pageno < totalpage)
+			{
+				fresh_acts( B_day,pageno+1);
+				pageno++;
+			}else{
+				alert( '已经是最后一页。');
+			}
+		});
+		// 初始化操作
+		fresh_acts( tday,1);
+	});
+</script>
+<style type="text/css">
+.set_head{
+	width:400px;
+	height:400px;
+	text-align:left;
+	padding:0  20px 30px 20px;
+	margin: 10px auto;
+	border:2px dotted #0099CC;
+	border-radius:2em;
+	background:rgba(0, 0, 0, 0.1);
+}
+#add_btn{
+	border:#0099CC solid 1px;
+	font-size:16px;
+	font-family:"微软雅黑";
+	border-radius:2em;
+
+}
+#add_btn:hover{
+	border:black solid 1px;
+}
+#acts_day_change{
+	border:#0099CC solid 1px;
+	font-size:16px;
+	font-family:"微软雅黑";
+	border-radius:2em;
+}
+#acts_day_change:hover{
+border:#0000FF solid 1px;
+}
+#acts_day{
+	font-size:16px;
+}
+#acts_pre{
+	border:#0099CC solid 1px;
+	font-size:16px;
+	font-family:"微软雅黑";
+	border-radius:2em;
+}
+#acts_pre:hover{
+border:#0000FF solid 1px;
+}
+#acts_nex{
+	border:#0099CC solid 1px;
+	font-size:16px;
+	font-family:"微软雅黑";
+	border-radius:2em;
+
+}
+#acts_nex:hover{
+border:#0000FF solid 1px;
+}
+.set_table{
+	width:500px;
+	font-family:"微软雅黑";
+	font-size:17px;
+}
+.set_table td{
+	height:55px;
+}
+.set_table input{
+	font-family:"微软雅黑";
+	font-size:15px;
+}
+</style>
+</head>
+<body>
+<script type="text/javascript" src="./source/plugin/nuaa_calendar/fullcalendar/calendar.js"></script>
+<div class="set_head">
+	<table class="set_table">
+	<tr>
+		<td><label for="act_fid">板 块 i d :</label></td>
+		<td style="padding-top:20px"><input style="width:250px;height:25px" id="act_fid" value="0" type="text" /><br/>
+		<span style="font-size:12px">(注：门户默认为0,内部区为50)</span></td>
+	</tr>
+	<tr>
+		<td><label for="act_title">活动标题 :</label></td>
+		<td><input style="width:250px;height:25px" id="act_title" type="text"  /></td>
+	</tr>
+	<tr>
+		<td><label for="act_url">帖子地址 :</label></td>
+		<td><input style="width:250px;height:25px" id="act_url" type="text" /></td>
+	</tr>
+	<tr>
+		<td id="act_group" >活动分类 :</td>
+		<td><label><input  name="act_group" type="radio" value="1" checked />校园活动</label>
+		<label><input  name="act_group" type="radio" value="2" />就业信息</label>
+		<label><input  name="act_group" type="radio" value="3" />校园热点</label></td>
+	</tr>
+	<tr>
+		<td><label for="day_beg">开始日期 :</label></td>
+		<td><input id="day_beg" name="day_beg" type="text" value="点击选择日期" size="16" style="border:1px solid #AAA" readonly="readonly" onClick="showcalendar(event, this);" onFocus="showcalendar(event, this);if(this.value=='0000-00-00')this.value=''" /></td>
+	</tr>
+	<tr>
+		<td><label for="day_end"> 结束日期 :</label></td>
+		<td><input id="day_end" name="day_end" type="text" value="点击选择日期" size="16" style="border:1px solid #AAA" readonly="readonly" onClick="showcalendar(event, this);" onFocus="showcalendar(event, this);if(this.value=='0000-00-00')this.value=''" /></td>
+	</tr>
+</table>
+	
+	<div id="static" style="width: 150px;float: left;color:red;font-weight:bold;" ></div>
+	<p align="right">
+		<a href="javascript:;" id="add_btn" onClick="addNew();" >&nbsp;添 加&nbsp;</a>
+	</p>
+	
+</div>
+<div id="act_list">
+<div class="center" >
+<p style="font-size:14px;">
+<a href="javascript:;" id="acts_pre">&nbsp;上一页&nbsp;</a><label for="acts_day">日期：</label><input id="acts_day" name="acts_day" type="text" value=" " size="16" style="border:1px solid #666" readonly="readonly" onClick="showcalendar(event, this);" onFocus="showcalendar(event, this);if(this.value=='0000-00-00')this.value=''" />&nbsp;<a href="javascript:;" id="acts_day_change" > 查看 </a> <a href="javascript:;" id="acts_nex">&nbsp;下一页&nbsp;</a></p>
+	<div id="group" class="act_panel" >
+		<div class="groupname" >活动列表</div>
+		<div class="activts_t" style="background:#ccddcc;" ><span class="id"> ID </span><span class="group-name" >活动类型</span><span class="title"> 活动标题 </span><span class="time"> 开始日期 </span><span class="time"> 结束日期 </span><span class="url"> 帖子地址 </span><a href="javascript:;"  >删除</a></div>
+		<div class="groupinfo"><sub>共<span class="totalpage" style="color:red;font-weight:bold;" ></span>页 当前第<span class="pageno" style="color:red;font-weight:bold;" ></span>页</sub></div>
+		<ul class="content" ></ul>
+	</div>
+</div>
+</div>
+ </body>
+ </html>

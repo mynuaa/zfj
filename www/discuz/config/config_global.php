@@ -6,11 +6,11 @@ $_config = array();
 
 // ----------------------------  CONFIG DB  ----------------------------- //
 $_config['db']['1']['dbhost'] = $mynuaa_config_all['db_host'];
-$_config['db']['1']['dbuser'] = $mynuaa_config_all['db_user'];
-$_config['db']['1']['dbpw'] = $mynuaa_config_all['db_pass'];
+$_config['db']['1']['dbuser'] = $mynuaa_config_all['discuz']['db_user'];
+$_config['db']['1']['dbpw'] = $mynuaa_config_all['discuz']['db_pass'];
 $_config['db']['1']['dbcharset'] = $mynuaa_config_all['db_charset'];
 $_config['db']['1']['pconnect'] = '0';
-$_config['db']['1']['dbname'] = 'discuz';
+$_config['db']['1']['dbname'] = $mynuaa_config_all['discuz']['db_name'];
 $_config['db']['1']['tablepre'] = '';
 $_config['db']['slave'] = '';
 $_config['db']['common']['slave_except_table'] = '';

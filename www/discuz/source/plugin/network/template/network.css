@@ -1,0 +1,88 @@
+#ct h2 {
+	font-size: 1.5em;
+	text-align: center;
+}
+#ct p {
+	margin: 0.2em;
+	text-indent: 2em;
+	font-size: 1.2em;
+}
+#ct a:hover > div {
+	text-decoration: underline;
+}
+.group-title {
+	border-bottom: 1px dotted #CCC;
+	font-weight: bold;
+	font-size: 1.3em;
+	padding-bottom: 0.3em;
+	clear: both;
+	margin: 0 0.4em;
+}
+.group-body {
+	float: left;
+	width: 25%;
+	padding: 1em 0.5em;
+	box-sizing: border-box;
+}
+.thumb {
+	width: 100%;
+	height: 0;
+	padding-bottom: 75%;
+	overflow: visible;
+	background-color: #EEE;
+	background-size: cover;
+	position: relative;
+	background-repeat: no-repeat;
+	background-position: center;
+	box-shadow: 0 0 3px rgba(0,0,0,0.2);
+}
+hr {
+	border: none;
+}
+.info-float {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	background:rgba(0,0,0,0.3);
+	padding: 0.5em 0.8em;
+	color: #FFF;
+	text-shadow: 1px 1px 1px #333;
+	border-top-right-radius: 0.5em;
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+.thumb:hover .info-float {
+	opacity: 1;
+}
+.right {
+	right: 0;
+	left: auto;
+	border-top-left-radius: 0.5em;
+	border-top-right-radius: 0;
+}
+.article {
+	margin: 0.5em 0;
+	display: block;
+}
+.show-title {
+	font-size: 1.5em;
+	font-weight: bold;
+	text-align: center;
+	margin: 1em 0 0.5em;
+}
+.show-info {
+	text-align: center;
+	margin: 0.5em;
+	position: relative;
+}
+.do_like {
+	position: absolute;
+	top: 0;
+	right: 0;
+	cursor: pointer;
+}
+.article p {
+	text-indent: 2em;
+	font-size: 1.2em;
+	margin: 0.2em;
+}

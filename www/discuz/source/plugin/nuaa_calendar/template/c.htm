@@ -1,0 +1,277 @@
+{block return}
+{if 1}
+<!-- ############# Calendar-BEGIN ####################### -->
+		<div id="calendar_content">
+				<link rel='stylesheet' type='text/css' href='./source/plugin/nuaa_calendar/fullcalendar/fullcalendar-new.css' />
+				<link rel='stylesheet' type='text/css' href='./source/plugin/nuaa_calendar/fullcalendar/fullcalendar.print.css' media='print' />
+				<script type='text/javascript' src='./source/plugin/nuaa_calendar/jquery/jquery-1.5.2.min.js' /></script>
+				<script type='text/javascript' src='./source/plugin/nuaa_calendar/jquery/jquery-ui-1.8.11.custom.min.js' /></script>
+				<script type='text/javascript' src='./source/plugin/nuaa_calendar/fullcalendar/fullcalendar.js' /></script>
+				<script type='text/javascript'>
+						jQuery.noConflict();
+						var calendar_on = false;
+						var calendar_v = false;
+						var a=[];
+						jQuery(function($){
+							$('#calendar_con').click(
+								calendar_swith
+							);
+
+							var calendarDOM = $('#calendar');
+							var cal_ALL = $('#calendar_content');
+							function calendar_swith(){
+	
+									if(!calendar_on)
+									{
+										cal_ALL.show();
+										calendar_init();
+										calendar_on = true;
+										$('#calendar').fadeIn('slow',function(){
+											// $(this)[0].scrollIntoView();
+										});
+										calendar_v=true;
+										return 0;
+									}
+									if(calendar_v)
+									{
+										//calendarDOM.fadeOut('fast');
+										cal_ALL.hide();
+										//$('#calendar').hide('slow');
+										calendar_v = false;
+									}else
+									{
+										cal_ALL.show();
+	
+										$('#calendar').fadeIn('slow' , function(){
+											// $(this)[0].scrollIntoView();
+										});
+										$('#calendar').fullCalendar( 'rerenderEvents' );
+	
+										
+										calendar_v = true;
+									}
+									
+							}
+							function calendar_init(){
+								$('#calendar').fullCalendar({
+								
+									editable: false,
+									disableDragging: true,
+									disableResizing: true,
+									defaultView:"basicWeek",
+									 height:122,
+									// ---------- event BEGIN ----------------------							
+									 events: function(start, end, callback) {
+													// 存储 Event 时间数据
+													var events = [];
+													// 转化为以 天 为单位的数据
+													var startDay = Math.round( start.getTime() / 1000/3600/24);
+													var endDay = Math.round( end.getTime() / 1000/3600/24);
+													// 清空浮动菜单区域
+													$('#act_menu_list').empty();
+													// 调用初始话函数
+													var fid;
+													{if $_G['fid']==false}
+														fid = 0;
+													{/if}
+													{if $_G['fid']==50}
+													fid={$_G['fid']};
+													{/if}
+													{if $_G['fid']!=50}
+													fid=0;
+													{/if}
+													//alert(fid);
+													initActivitis( fid,startDay, endDay);
+													// 将 Event 数据以约定形式添加到event数组中
+													function eventAdd( dayNum, g1_num,g2_num,g3_num){
+														//dayNum= 15245;
+														//g1_num=g2_num=g3_num=4;
+														events.push({
+																	id: 'act0_'+dayNum,
+																	title:
+																	<!--{if $_G['fid'] != 50}-->		
+																		'校园活动'
+																	<!--{elseif $_G['fid'] == 50}-->	
+																		'任务提醒'
+																	<!--{/if}-->
+																	+ '(' + g1_num + ')',
+																	start: (dayNum * 24*3600) // will be parsed
+																},{
+																	id:'act1_'+dayNum,
+																	title:
+																	<!--{if $_G['fid'] != 50}-->
+																		'就业信息'
+																	<!--{elseif $_G['fid'] == 50}-->
+																		'近期活动'
+																	<!--{/if}-->
+																	+ '(' + g2_num + ')',
+																	start: (dayNum * 24*3600) // will be parsed
+																}/*,{
+																	id:'act2_'+dayNum,
+																	title:'校园热点 (' + g3_num + ')',
+																	start: (dayNum * 24*3600) // will be parsed
+														}*/);											
+													}
+													// 初始化事件列表函数，
+													function initActivitis( fid, day_beg, day_end)
+													{
+														if( day_beg > day_end)
+														{
+															return false;
+														}
+														
+														$.get(
+															'./source/plugin/nuaa_calendar/activits.php', 
+															{fid:fid,day_beg:day_beg,day_end:day_end}, 
+															function( acts){													
+																// prama g_id to store group id
+																var g_id = 0;														
+																// prama a_id to store the on activts id
+																var a_id = 0;
+																// 声明二维数组变量 actOfDay[day][g_id] 存放每天每类活动的数目
+																var actOfDay=[];
+																// 添加事件表													
+																//eventAdd( day_beg,acts[0]['long'],acts[1]['long'],acts[2]['long']);
+	
+																// 清空浮动菜单部分内容
+																$('#act_menu_list').empty();
+																// 从分组开始进行遍历，并执行相关操作
+																for( g_id=0; g_id<3; g_id++)
+																{
+																	// 当前 g_id 内所包含的活动遍历
+																	for( a_id=0; a_id<acts[g_id]['long']; a_id++)
+																	{
+																		var acts_in_group = acts[g_id][a_id];
+																		// 定义 f_d(fetch_days) 为变量表示当前活动活动所覆盖的日期
+																		for( var f_d = acts_in_group['day_beg']; f_d <=acts_in_group['day_end']; f_d++)
+																		{
+																			//alert(a);
+																			if( f_d<day_beg||f_d>day_end)
+																				continue;
+																			// 添加活动数目记录到当天
+																			// 记录到 actOfDay[day][g_id] 数组中
+																			// 其中以 'a'+day 组成字符串做索引。
+																			if( actOfDay['a'+f_d]){
+																				if(actOfDay['a'+f_d][g_id]){
+																					actOfDay['a'+f_d][g_id]++;
+																				}else{
+																					//actOfDay['a'+f_d]=[];
+																					actOfDay['a'+f_d][g_id]=1;
+																				}
+																			}else{
+																				actOfDay['a'+f_d]=[];
+																				actOfDay['a'+f_d][g_id]=1;
+																			}
+																			
+																			// 数值初始化
+																			var title = acts[g_id][a_id]['title'];
+																			var url = acts[g_id][a_id]['url'];
+																			// 添加 标签 数据
+																			// 当天数据菜单id命名规则 act(g_id)_(f_id)_menu
+																			if( 0 == $('#act'+g_id+'_'+ f_d +'_menu').length)
+																			{
+																				cont = '<ul class="p_pop h_pop" id="act'+g_id+'_'+ f_d +'_menu" style="display:none;position: absolute; z-index: 301; left: 406px; top: 156px; " ><li><a href="'+ url +'" hidefocus="true"" >' + title +'</a></li></ul>';
+																				
+																				$('#act_menu_list').append( cont);
+																			}else{
+																				cont = '<li><a href="'+ url +'" hidefocus="true"" >' + title +'</a></li>';
+																				$('#act'+g_id+'_'+ f_d +'_menu').append( cont);
+																			}
+																		}// 当前活动覆盖日期遍历循环结束
+																	}// 当前 g_id 内所包含的活动遍历结束
+																}// 各分组遍历完毕，即所有活动数据遍历完毕
+																// 共完成了 1. 统计 各天 各组 活动的数目 2. 添加了每天每组活动的浮动菜单
+																//--------------------将每天的活动添加到 events 数组中
+																for( var p_d=day_beg; p_d<=day_end; p_d++)
+																{
+																	// 三个组中的活动数目
+																	var n=[0,0,0];
+																	if( actOfDay['a'+p_d])
+																	{
+																		// 定义 g_id_l 为循环变量
+																		var g_id_l =2;
+																		while( g_id_l >=0)
+																		{
+																			if( actOfDay['a'+p_d][g_id_l])
+																				n[g_id_l]=actOfDay['a'+p_d][g_id_l];
+																			else
+																				n[g_id_l]=0;
+																			g_id_l--;
+																		}
+																	}
+																	eventAdd( p_d, n[0],n[1],n[2]);
+																}// 每天活动添加到events数组循环完毕
+																// 调试变量 a[];
+																a[0]=events;
+																a[1]=actOfDay;
+																a[3]=day_beg;
+																a[4]=acts;
+																// 执行回调函数，加载 events 数组所包含的所有 Events.
+																callback( events);
+																// ajax 成功时回调函数完成
+															},
+															'json'
+														);
+														
+													}
+													
+													
+										},
+									// ---------- event END ----------------------							
+									eventMouseover: function(calEvent, jsEvent, view){							
+										showMenu({'ctrlid':calEvent.id,'duration':2,'timeout':0,'fade':0});
+									},				
+	
+									
+									
+								});	
+							}
+							{if $_G['basefilename']=="portal.php"}
+								calendar_swith();
+							{/if}
+							{if $_G['fid']==50}
+								calendar_swith();
+							{/if}
+						});
+				</script>
+				<style type='text/css'>	
+					#calendar_content{
+						width:960px;
+						background:#EFEFEF;
+						margin:0 auto;
+						padding:10px 0;
+						display:none;
+					}
+					#loading {
+						position: absolute;
+						width: 500px;
+						height:50px;
+						top: 200px;
+						left: 350px;
+						font-weight:bold;
+						z-index:50;
+						background:#EDEDED;
+						border:3px solid #88E;
+						font-size:20px;
+						line-height:50px;
+						letter-spacing:10px;
+						text-align:center;
+						vertical-align:middle;
+					}
+	
+					#calendar {
+						width: 900px;
+						margin: 0 auto;
+						}
+				</style>
+	
+				<div id='calendar'>
+					<a href="http://my.nuaa.edu.cn/thread-258167-1-1.html" target="_blank">点我申请上日历！</a>
+				</div>
+				<div id="act_menu_list">
+					
+				</div>
+			</div>
+<!-- ############# Calendar-END ####################### -->
+{/if}
+{/block}
