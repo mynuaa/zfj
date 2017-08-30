@@ -35,6 +35,11 @@ return [
         'db_pass' => '2147483647',
         'db_name' => 'baike',
     ],
+    'bottle' => [
+        'db_user' => 'root',
+        'db_pass' => '2147483647',
+        'db_name' => 'bottle',
+    ],
     'discuz' => [
         'db_user' => 'root',
         'db_pass' => '2147483647',

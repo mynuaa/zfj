@@ -9,7 +9,7 @@
 
 set -e
 
-for i in mynuaa_db mynuaa_php mynuaa_nginx mynuaa_mc
+for i in mynuaa_db mynuaa_php mynuaa_nginx mynuaa_mc mynuaa_node
 do
     docker restart $i
 done

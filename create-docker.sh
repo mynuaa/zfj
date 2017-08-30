@@ -28,6 +28,8 @@ NGINX_IMAGE="nginx"
 NGINX_TAG="latest"
 MC_IMAGE="memcached"
 MC_TAG="latest"
+NODE_IMAGE="node"
+NODE_TAG="latest"
 
 function show_input() {
     echo -e -n "$1\n> "
@@ -37,10 +39,10 @@ clear
 
 # =============================================================================
 
-echo "创建纸飞机线上项目"
+echo "创建纸飞机线上环境"
 echo ""
 echo "该脚本将会依次执行如下操作:"
-echo "  1. 下载 $MARIADB_IMAGE:$MARIADB_TAG, $PHP_IMAGE:$PHP_TAG, $NGINX_IMAGE:$NGINX_TAG, $MC_IMAGE:$MC_TAG 几个镜像"
+echo "  1. 下载 $MARIADB_IMAGE:$MARIADB_TAG, $PHP_IMAGE:$PHP_TAG, $NGINX_IMAGE:$NGINX_TAG, $MC_IMAGE:$MC_TAG, $NODE_IMAGE:$NODE_TAG 几个镜像"
 echo "  2. 创建 mariadb 运行环境"
 echo "  3. 创建 php-fpm 运行环境"
 echo "  4. 创建 nginx 运行环境"
@@ -82,6 +84,7 @@ docker_pull $MARIADB_IMAGE $MARIADB_TAG
 docker_pull $PHP_IMAGE $PHP_TAG
 docker_pull $NGINX_IMAGE $NGINX_TAG
 docker_pull $MC_IMAGE $MC_TAG
+docker_pull $NODE_IMAGE $NODE_TAG
 
 # =============================================================================
 
