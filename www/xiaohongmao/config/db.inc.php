@@ -1,6 +1,6 @@
 <?php
 
-$mynuaa_config_all = require '/www/config_all.php';
+$mynuaa_config_all = require $_ENV['MYNUAA_ROOT_PATH'] . '/config_all.php';
 
 $dbset['host'] = $mynuaa_config_all['db_host'];
 $dbset['user'] = $mynuaa_config_all['xiaohongmao']['db_user'];

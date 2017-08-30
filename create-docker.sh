@@ -22,8 +22,8 @@ fi
 
 MARIADB_IMAGE="mariadb"
 MARIADB_TAG="latest"
-PHP_IMAGE="php"
-PHP_TAG="7.1.8-fpm"
+PHP_IMAGE="daocloud.io/click_04/docker-php-image"
+PHP_TAG="latest"
 NGINX_IMAGE="nginx"
 NGINX_TAG="latest"
 MC_IMAGE="memcached"
@@ -47,7 +47,6 @@ echo "  2. 创建 mariadb 运行环境"
 echo "  3. 创建 php-fpm 运行环境"
 echo "  4. 创建 nginx 运行环境"
 echo "  5. 创建 memcached 运行环境"
-echo "  6. 为 php-fpm 运行环境安装扩展"
 echo ""
 
 show_input "若确认无误, 请输入小写的 'create' 并按下回车, 其余输入将放弃脚本的执行."
@@ -123,6 +122,7 @@ docker run -d --restart always \
     -p ${php_port:-9000}:9000 \
     -v $DIR/hosts:/etc/hosts \
     -v $DIR/www:/www \
+    -e MYNUAA_ROOT_PATH=///www \
     --link mynuaa_db:db \
     $PHP_IMAGE:$PHP_TAG
 echo -e "已启动 php-fpm 运行环境.\n"
@@ -162,18 +162,6 @@ docker run -d --restart always \
     -v $DIR/hosts:/etc/hosts \
     $MC_IMAGE:$MC_TAG
 echo -e "已启动 memcached 运行环境.\n"
-
-# =============================================================================
-
-echo "正在为 php-fpm 运行环境安装扩展."
-docker exec mynuaa_php bash -c "echo 'deb http://mirrors.ustc.edu.cn/debian/ jessie main' > /etc/apt/sources.list"
-docker exec mynuaa_php bash -c "echo 'deb http://mirrors.ustc.edu.cn/debian/ jessie-updates main' >> /etc/apt/sources.list"
-docker exec mynuaa_php bash -c "apt-get update && apt-get install -y libfreetype6-dev libjpeg62-turbo-dev libmcrypt-dev libpng12-dev libicu-dev"
-docker exec mynuaa_php bash -c "docker-php-ext-install mysqli pdo_mysql iconv mbstring intl" > /dev/null
-docker exec mynuaa_php bash -c "docker-php-ext-configure gd --with-freetype-dir=/usr/include/ --with-jpeg-dir=/usr/include/" > /dev/null
-docker exec mynuaa_php bash -c "docker-php-ext-install gd" > /dev/null
-docker restart mynuaa_php
-echo -e "扩展安装成功.\n"
 
 # =============================================================================
 

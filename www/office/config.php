@@ -2,7 +2,7 @@
 
 require_once ROOT_PATH . 'hacking.php';
 
-$mynuaa_config_all = require '/www/config_all.php';
+$mynuaa_config_all = require $_ENV['MYNUAA_ROOT_PATH'] . '/config_all.php';
 
 // 是否为调试，线上请改为 0
 define('DEBUG', $mynuaa_config_all['is_debug']);

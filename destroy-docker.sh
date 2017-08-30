@@ -11,10 +11,14 @@
 
 MARIADB_IMAGE="mariadb"
 MARIADB_TAG="latest"
-PHP_IMAGE="php"
-PHP_TAG="7.1.8-fpm"
+PHP_IMAGE="daocloud.io/click_04/docker-php-image"
+PHP_TAG="latest"
 NGINX_IMAGE="nginx"
 NGINX_TAG="latest"
+MC_IMAGE="memcached"
+MC_TAG="latest"
+NODE_IMAGE="node"
+NODE_TAG="latest"
 
 function show_input() {
     echo -e -n "$1\n> "
