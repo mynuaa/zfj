@@ -106,7 +106,7 @@ docker run -d --restart always \
     $MARIADB_IMAGE:$MARIADB_TAG
 echo -e "已启动 mariadb 运行环境.\n"
 
-warnings="$warnings\n* 请连接数据库, 并导入 database 目录下的数据库文件."
+warnings="$warnings\n* 请连接数据库, 并导入 database/schema.sql 文件."
 
 # =============================================================================
 
@@ -127,7 +127,7 @@ docker run -d --restart always \
     $PHP_IMAGE:$PHP_TAG
 echo -e "已启动 php-fpm 运行环境.\n"
 
-warnings="$warnings\n* 如果某一项目无法访问, 请检查文件名以 .sample 结尾的配置文件."
+warnings="$warnings\n* 请检查根目录下的 www/config_all.php.sample 文件."
 
 # =============================================================================
 

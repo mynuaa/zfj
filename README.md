@@ -51,6 +51,24 @@ sudo yum install git      # CentOS
 sudo pacman -S git        # ArchLinux
 ```
 
+## 代码提交规范
+
+本项目的 master 分支已被保护，无法直接 push 代码。开发者需要自行新建分支，写完之后推上去，提交合并请求。
+
+Commit message 的格式暂定为 `项目名: 做了哪些修改`，推荐的 Commit message 示例：
+
+* main: 修复了 create-docker 中 memcached 环境的 bug
+* nginx: 修改了 gzip 的文件类型
+* office: 添加了签到界面
+* [checklist] bottle: 更新了 npm 的依赖，请执行 `yarn upgrade`
+* [checklist] sso: 修改了用户数据表结构，请执行如下语句：
+
+```sql
+ALTER TABLE `users` ...
+```
+
+如果需要对线上的代码以外的地方做修改，请在标题起始处加上 `[checklist]` 字样。详情见示例。
+
 ## 安装指南
 
 首先执行下面的命令：
@@ -74,9 +92,15 @@ git clone git@git.coding.net:Click_04/zfj.git
 
 Bottle、五四评优等项目，由于使用了构建工具，因此需要额外构建之后才可以运行。构建脚本均位于根目录下的 `build-script` 文件夹中。
 
-如果要开发 Node.js 相关项目（例如 Vue 项目、Webhook 等），请独立安装 Node.js。点击 [这里](http://nodejs.cn/download/) 下载。推荐安装完成之后换成国内源。
+虽然线上环境中已经包含了 Node.js，但如果要在本地开发 Node.js 相关项目（例如 Vue 项目、Webhook 等），请再次独立安装 Node.js。安装步骤十分简单，请点击 [这里](http://nodejs.cn/download/) 下载。推荐安装完成之后换成国内源。
 
 > 强烈推荐使用 `yarn` 作为包管理器。具体可以看 [这里](https://yarn.bootcss.com/docs/install.html)。
+
+根目录下的 `node-exec.sh` 可以进入 Docker 中的 Node.js 环境并执行代码，例如：
+
+```bash
+./node-exec.sh "cd /www/bottle && yarn install"
+```
 
 ## 目录结构
 
@@ -90,5 +114,6 @@ zfj
 ├─www               # 线上项目的代码
 ├─create-docker.sh  # 初始化运行环境
 ├─destroy-docker.sh # 销毁运行环境
+└─node-exec.sh      # 进入 Node.js 环境中运行
 └─restart-docker.sh # 重启运行环境
 ```
