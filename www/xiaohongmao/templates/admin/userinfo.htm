@@ -1,0 +1,137 @@
+{include file="header.htm"}
+<div id="main">
+<style type="text/css">
+
+#lm{
+display:inline-block;
+*display:inline;*zoom:1;
+}
+.delete-user{ background:none;color:red;font-size:16px; }
+#rm td{ height:30px;text-align:center;padding:0 10px;border:1px solid white; }
+#rm{ float:left;width:800px;margin-left:20px;margin-bottom:20px; }
+.noshow{ display:none; }
+</style>
+{include file="leftmenu.htm"}
+<div id="rm">
+      <table width="790" border="0" cellpadding="2" cellspacing="0" bgcolor="white">
+        <tbody>
+		<tr bgcolor="#CBF3FB">
+          <td colspan="5" style="font-size:16px;font-weight:bold;color:red;height:40px;" ><strong>
+			<a href="./index.php?a=user&uid={$_user['uid']}&reconize=1">查看认证信息</a></strong>
+			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+			<a href="./index.php?a=user&uid={$_user['uid']}&del=1" onclick="return confirm( '确认删除此用户？\n操作不可恢复！');" class="method delete-user" >删除此用户</a>
+			</td>
+        </tr>
+		<tr>
+		
+			<ul class="act_li" id='act_li'>
+				<p><span class="cont-title" >近期申请过的活动</span></p>
+				{foreach $ap_list as $k=>$act}
+				<li {if $k+1 is even}class="unusual"{/if} >
+					<span class="id noshow">{$act['aid']}</span>
+					<span class="type">[{$INTENTION_NAMES[$act['type']]}]</span>
+					<span class="title"><a href="index.php?a=activities&aid={$act['aid']}" target="_blank" title="{$act['title']}" >{$act['title']}</a></span>
+					<span class="hoster">{$HOSTER[$act['hoster']]}</span><span class="lasts">{$act['time_last']} 小时</span>
+					<span class="ap_id" style="display:none;">{$act['apply_id']}</span>
+					<span class="status status{$act['status']}" >
+					{if $act['status']==5 }
+						<a href="javascript:;" class="forbiden_msg" title="点击查看审核原因" >未通过</a>
+					{else}
+						{$STATUS[$act['status']]}
+					{/if}
+					</span>
+					<span class="day">{$act['time']}</span>
+				</li>
+				{foreachelse}
+					<div style="float:none;margin:20px;font-size:20px;">暂时没有申请！</div>
+				{/foreach}
+			</ul>
+		</tr>
+        <tr bgcolor="#EDEFFE">
+          <td rowspan="3" width="120" bgcolor="#e7f2fd">注册信息</td>
+          <td bgcolor="#e7f2fd" width="120" class="required" >学&nbsp;&nbsp;&nbsp;&nbsp;号*</td>
+          <td style="text-align:left;"  width="220" >{$_user['stu_num']}</td>
+          <td bgcolor="#e7f2fd" width="120" class="required">姓&nbsp;&nbsp;&nbsp;&nbsp;名*</td> 
+          <td style="text-align:left;" width="320" >{$_user['name']}</td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd" class="required">用户等级</td>
+          <td style="text-align:left;">{$_user['act_time']}</td>
+          <td bgcolor="#e7f2fd" class="required">性&nbsp;&nbsp;&nbsp;&nbsp;别*</td>
+          <td style="text-align:left;">{$SEX[$_user['sex']]}</label></td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd" class="required">出生日期*</td>
+          <td style="text-align:left;">{$_user['birthday']}</td>
+		  <td bgcolor="#e7f2fd" ></td>
+          <td style="text-align:left;"></td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td rowspan="3" bgcolor="#e7f2fd">个人基本信息</td>
+          <td bgcolor="#e7f2fd" class="required">联系电话*</td>
+		  <td style="text-align:left;">{$_user['phone_num']}</td>
+          <td bgcolor="#e7f2fd" class="required">民&nbsp;&nbsp;&nbsp;&nbsp;族*</td>
+          <td style="text-align:left;">
+				{$NATION_NAMES[$_user['nation']]}
+			</td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd">身&nbsp;&nbsp;&nbsp;&nbsp;高&nbsp;</td>
+          <td style="text-align:left;">{$_user['height']}&nbsp;cm</td>
+          <td bgcolor="#e7f2fd" class="required">年&nbsp;&nbsp;&nbsp;&nbsp;级*</td>
+          <td style="text-align:left;">{$_user['grade']}</td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd">专&nbsp;&nbsp;&nbsp;&nbsp;业&nbsp;</td>
+          <td style="text-align:left;">{$_user['major']}</td>
+          <td bgcolor="#e7f2fd" class="required" >学&nbsp&nbsp&nbsp&nbsp院*&nbsp</td>
+          <td style="text-align:left;">
+				{$COLLEGE_NAMES[$_user['college']]}
+		  </td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td rowspan="4" bgcolor="#e7f2fd">志愿服务信息</td>
+          <td bgcolor="#e7f2fd" class="required">志愿服务意向*</td>
+          <td style="text-align:left;" valign="top">
+		  {html_checkboxes name=intention selected=$intention_selected options=$intention_option separator="<br />"}
+		   <label><input type="checkbox" name="intention[]" value="17" {if in_array( 17, $free_time_selected )} checked {/if}  onclick="document.getElementById('intention_more').readOnly=!this.checked;" >其它</label><br>
+		   {if in_array( 17, $free_time_selected )} {$_user['intention_more']} {/if}
+          </td>
+          <td bgcolor="#e7f2fd" class="required" >服务时间*</td>
+          <td style="text-align:left;" valign="top">
+            <table>
+              <tbody><tr>
+                <td valign="top">
+				{html_checkboxes name=free_time selected=$free_time_selected options=$free_time_option separator="<br />"}
+				<label><input type="checkbox" name="free_time[]" {if in_array( 22, $free_time_selected )} checked {/if} value="22" >其它</label></td>
+              </tr>
+            </tbody></table>
+			{if in_array( 22, $free_time_selected )}
+			{$_user['free_time_more']}
+			{/if}
+          </td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="ddd#e7f2fd" class="required">爱好、特长*</td>
+          <td colspan="3" style="text-align:left;">{$_user['hobby']}</td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd">主要志愿服务<br>经历</td>
+          <td colspan="3" style="text-align:left;">{$_user['experience']}</td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd">受表彰情况</td>
+          <td colspan="3" style="text-align:left;">{$_user['award']}</td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td width="120" bgcolor="#e7f2fd">其它信息</td>
+          <td bgcolor="#e7f2fd">宿&nbsp&nbsp&nbsp&nbsp舍</td>
+          <td style="text-align:left;" colspan="3">{$_user['address']}</td>
+        </tr>
+       </tbody></table>
+</div>
+
+<script type="text/javascript" >
+</script>
+</div>
+{include file="footer.htm"}

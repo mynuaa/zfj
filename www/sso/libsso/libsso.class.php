@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/config.php';
+require_once 'config.php';
 
 class SSO {
     protected static $ssodb = null;
@@ -9,6 +9,7 @@ class SSO {
     protected static $pbkey = null;
     protected static $prkey = null;
     protected static $uid = -1;
+    protected static $tablepre = null;
     protected static function ssoInit($args) {
         self::$ssodb = new mysqli($args['host'], $args['user'], $args['pass'], $args['dbnm'], $args['port']);
         self::$ssodb->set_charset('utf8mb4');
@@ -29,6 +30,7 @@ class SSO {
         self::$ucdb->set_charset('utf8mb4');
     }
     public static function init() {
+        self::$tablepre = $GLOBALS['__CONFIG']['uc']['tablepre'];
         self::ssoInit($GLOBALS['__CONFIG']['sso']);
         self::ucInit($GLOBALS['__CONFIG']['uc']);
     }
@@ -44,24 +46,26 @@ class SSO {
     public static function getPubkeyForJs() {
         return trim(file_get_contents(self::$cert . "/js_public_key.dat"));
     }
-    public static function generateLoginUrl() {
+    public static function generateLoginUrl($uri = '') {
+        if ($uri == '') {
+            $uri = base64_encode($_SERVER['REQUEST_URI']);
+        }
         if (self::$uid != -1) {
             return "http://{$_SERVER['HTTP_HOST']}{$_SERVER['REQUEST_URI']}";
         }
-        $uri = base64_encode($_SERVER['REQUEST_URI']);
         return "http://{$_SERVER['HTTP_HOST']}/sso/?page=login&redirect_uri={$uri}";
     }
     public static function gotoLogin() {
         if (self::$uid != -1) {
             return;
         }
-        header("Location: http://{$_SERVER['HTTP_HOST']}/sso/?page=login&redirect_uri=" . base64_encode($_SERVER['REQUEST_URI']));
+        header('Location: http://' . $_SERVER['HTTP_HOST'] . '/sso/?page=login&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']));
         die();
     }
     public static function getUserInfo($id = null) {
         if ($id == null) $id = self::$uid;
         $ucRow = $ssoRow = null;
-        $ucResult = self::$ucdb->query("SELECT `username`, `email` FROM `members` WHERE `uid` = {$id}");
+        $ucResult = self::$ucdb->query("SELECT `username`, `email` FROM " . self::$tablepre . "members WHERE `uid` = {$id}");
         $ssoResult = self::$ssodb->query("SELECT `auth_ded`,`name` FROM `sso` WHERE `auth_id` = {$id}");
         if ($ucResult) $ucRow = $ucResult->fetch_array();
         if ($ssoResult) $ssoRow = $ssoResult->fetch_array();
@@ -86,7 +90,7 @@ class SSO {
                 'stu_num' => ''
             ];
         } else {
-            $user = self::$ucdb->query("SELECT `username` FROM `members` WHERE `uid` = {$info['auth_id']}");
+            $user = self::$ucdb->query("SELECT `username` FROM " . self::$tablepre . "members WHERE `uid` = {$info['auth_id']}");
             $user = $user->fetch_array();
             $return = [
                 'uid' => $info['auth_id'],

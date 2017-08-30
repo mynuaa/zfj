@@ -1,0 +1,81 @@
+{include file="header.htm"}
+<div id="main">
+	{include file="leftmenu.htm"}
+	<style type="text/css">
+	#ct{ width:810px;float:left; }
+	.v_li li{
+		margin:5px 0;
+		padding:5px 0 5px 13px; 
+		height:22px;
+		line-height:22px;
+		overflow:hidden;
+	}
+	.v_li{
+	margin:10px 10px;
+	width:810px;
+	font-size:14px;
+	opacity: 0.75;
+	filter: alpha(opacity=75);
+	}
+	.nt-list{
+	}
+	.v_li span{ 	display:inline-block; 	}
+	.v_li .id{ 		width:40px;display:none; 	}
+	.v_li .title{ 	float:left;display:inline;width:500px; 	}
+	.v_li .time{ 	width:120px;display:inline;float:right; 	}
+	.v_li .operate{ width:140px;float:right; }
+	</style>
+	<div id="ct">
+		<p><span class="list-title" ></span></p>
+		<ul class="v_li" id='v_li'>
+				<p style="background:#cbf3fb;width:810px;height:30px;line-height:30px;text-indent:10px;font-famaliy:微软雅黑;font-size:16px;">意见列表</p>
+				{foreach $list as $k=>$v}
+				<li {if $k+1 is even}class="unusual"{/if}><span class="id">{$v['vid']}</span><span class="title"><a href="index.php?a=advice&vid={$v['vid']}" target="_blank" >{$v['title']}</a></span>
+				
+				<span class="operate">
+					<a href="./index.php?a=advice&m=1&vid={$v['vid']}&reply=1"  class="method" >回复/修改</a>
+					<a href="javascript:;" class="delete method"  >删除</a>
+				</span>
+				<span class="time">{date('Y-m-d',$v['time'])}</span>
+				</li>
+				{foreachelse}
+					<div style="width:800px;font-size:20px;text-align:center;">暂时没有意见信息！</div>
+				{/foreach}
+		</ul>
+		<p style="margin:20px auto;text-align:center;" >
+			<span style="margin-left:100px;">
+				<a style="color:gray;" {if $pageno > 1} href="./index.php?a=advice&p={$pageno-1}" {/if} >上一页</a>
+				<span style="margin:0 10px;">当前第 {$pageno} 页  共 {$totalpage} 页</span>
+				<a  style="color:gray;" {if $pageno < $totalpage} href="./index.php?a=advice&p={$pageno+1}" {/if}>下一页</a>
+			</span>
+			<span style="display:none;" >
+				<input id="baseUrl" type="text" hidden value="./index.php?a=advice&p=" >
+				<input id="totalPageNum" type="text" hidden value="{$totalpage}" >
+			</span>
+			<span style="float:right;margin:0 10px 0 0;">跳到第<input type="text" id="gotoPage" name="p" style="width:30px;" />页<input type="submit" value="确定" onclick="gotoPage();" /></span>
+		</p>
+	</div>
+	<script type="text/javascript" >
+		$('.delete').click(function(){
+			if( !confirm('确认删除？\n操作不可恢复！')) return false;
+			var thisDOM  = $(this);
+			var id_str =  thisDOM.parent().prevAll('.id').text();
+			id_num = parseInt( id_str);
+			if( isNaN(id_num) ){
+				alert( '获取意见ID失败！可能是浏览器不兼容。');
+				return false;
+			}
+			var url  = './index.php?a=advice';
+			var data = { ajax:1,vid:id_num,del:1 };
+			$.get( url, data,function( res){
+				res = parseInt( res);
+					if( 1 == res){
+						thisDOM.parent().parent().remove();
+					}else{
+						alert( res);
+					}
+			},'text');
+		});
+	</script>
+</div>
+{include file="footer.htm"}

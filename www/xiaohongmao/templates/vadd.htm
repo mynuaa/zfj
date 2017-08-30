@@ -1,0 +1,36 @@
+{include file="header.htm"}
+<style type="text/css">
+div#ct div{ float:none; }
+</style>
+<div id='main'>
+	{include file="leftmenu.htm"}
+	<div id="ct">
+		<div>
+			<form method="POST" action="" >
+			<table width="100%">
+				<tr><td class="" >标  题：</td><td><input type="text" size="30" name="title" /></td></tr>
+				<tr><td>内  容：</td><td><textarea name="content"  style="width:700px;height:100px;" > </textarea></td></tr>
+				<tr><td> </td><td><input type="submit" class="btn" /></td></tr>
+			</table>
+			</form>
+		</div>
+	</div>
+	
+{* 编辑器需要的JS *}
+<script type="text/javascript" src="./static/kindeditor/kindeditor-min.js"></script>
+<script type="text/javascript" src="./static/kindeditor/lang/zh_CN.js"></script>
+<script type="text/javascript" >
+	$(function() {
+		var editor = KindEditor.create('textarea[name="content"]',{
+					width : '700px',
+					height: '100px',
+					items:EDITOR_ITEMS
+				});
+	});
+</script>
+{* 编辑器需要的JS *}
+<script type="text/javascript" >
+	
+</script>
+</div>
+{include file="footer.htm"}

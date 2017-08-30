@@ -1,0 +1,104 @@
+{include file="header.htm"}
+<div id="main">
+{include file="leftmenu.htm"}
+<div id="ct">
+<style type="text/css">
+	#ct{ float:left;width:800px;padding-left:10px;margin-left:10px;margin-top:10px; }
+	.add-user{ margin:40px 0 0 30px;font-size:14px;line-height:16px;display:none; }
+	.info{ font-size:0.9em;color:red; }
+	.on{ background:none; }
+	ul.hoster-list{ display:block;}
+	.hoster-list li{ padding-left:10px;width:790px;height:22px;padding:5px 0; }
+	ul.hoster-list span{ display:inline-block;margin:5px 10px;font-size:14px;text-align:center;line-height:16px; }
+	.mod-btn{ width:100%;margin-bottom:15px; }
+	span.hoster_id{ width:120px; }
+	span.hoster_name{ width:160px; }
+	span.manage_uid{ width:120px; }
+	span.manage_name{ width:140px; }
+	.operate { width:80px; }
+</style>
+	<div class="mod-btn cont-title">
+		<a id="show_list" class="method" style="font-size:14px;" >显示列表</a>
+		<span style="padding:0 40px;" >
+		<span><a id="add_new" class="method on" style="font-size:14px;" >添加新组织者	</a></span>
+	</div>
+		<p class="info" >{if $info} {$info} {/if}</p>
+	<div class="user-manage">
+		<ul class="hoster-list">
+			<li><span class="hoster_id" >组织者ID</span><span class="hoster_name" >组织者名字</span><span class="manage_uid" >管理者UID</span><span class="manage_name" >管理帐号</span><span class="operate" >操作</span></li>
+			{foreach $list as $k=>$v}
+			<li {if $k is even}class="unusual"{/if} ><span class="hoster_id" >{$v['hoster_id']}</span><span class="hoster_name" >{$v['hoster_name']}</span><span class="manage_uid" >{$v['uid']}</span><span class="manage_name" >{$v['name']}</span><span class="operate" ><a href="./index.php?a=user&h_id={$v['hoster_id']}" target="_blank">查看详细</a></span><a class="delete method" style="font-size:14px;" >删除</a></li>
+			{foreachelse}
+			<p class="info">目前没有组织者！<p>
+			{/foreach}
+		</ul>
+	</div>
+	<div class="add-user">
+		<table>
+	<form method="POST" action="" >
+		<tr height="30">
+			<td style="width:140px;" >  组织名称：</td><td><input type="text" name="host_name" /></td>
+			<td>(该组织在实际中的名称，如：校青协)</td>
+		</tr>
+		<tr height="30" >
+			<td>管理纸飞机UID：</td>
+			<td><input type="text" id="manage_uid" name="manage_uid" /></td>
+			<td>(如果是已有用户，请输入该用户的UID。请确定是已有纸飞机用户)</td>
+		</tr>
+		<tr height="30">
+			<td></td><td><input type="submit" class="btn" /></td>
+		</tr>
+	</form>
+	</table>
+	</div>
+</div>
+<script type="text/javascript">
+
+	jQuery(function($){
+	$(".delete").click(
+	function(){
+		if( !confirm('是否确认删除？操作不可恢复！\n关联用户的信息将同时被删除。')) return false;
+		var thisDOM = $(this);
+		var id_str =  thisDOM.prevAll('.hoster_id').text();
+		var id_num = parseInt( id_str);
+		if( isNaN( id_num)){
+			alert( 'ID读取失败！不是期望的值！');
+			return false;
+		}
+		var del_user = 1;
+		//if( !confirm( '是否同时删除该高级用户的关联账户？\n选否将至将该用户修改为普通用户。')) del_user = 0;
+		var url='index.php?a=user&m=4';
+		var data={ 'ajax':'1','d_h_id':id_num, 'user': del_user};
+
+		$.get( url, data, function( res){
+				if( 1 == res){
+					thisDOM.parent().remove();
+				}else{
+					alert( res);
+				}
+			},'text'
+		);
+	});	
+	$("#show_list").click(function(){
+		$('div.add-user').hide();
+		$(this).removeClass('on');
+		$("#add_new").addClass("on");
+		$('div.user-manage').show();
+	});
+	$("#add_new").click(function(){
+		$('div.user-manage').hide();
+		$(this).removeClass('on');
+		$("#show_list").addClass("on");
+		$('div.add-user').show();
+	});
+	$('.manage_mod').click(function(){
+		$('.manage_mod').each(function(){
+			var t = $(this).children('input').attr( 'checked');
+			t = !t;
+			$(this).parent().next().children('input').attr( 'readOnly', t);
+		});
+	});
+	});
+</script>
+</div>
+{include file="footer.htm"}

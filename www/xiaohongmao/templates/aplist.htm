@@ -1,0 +1,70 @@
+{include file="header.htm"}
+<div id="main">
+	{include file="leftmenu.htm"}
+	<style type="text/css">
+	#ct{ width:800px;margin-left:10px; }
+	.act_li{ 	font-size:14px; width:800px;padding:10px 0px; 	}
+	.act_li li{ padding:5px 15px;margin-left:0;height:22px;line-height:22px;overflow:hidden; }
+	.act_li li span{ float:left;padding: 0; }
+	.act_li span{ 	display:inline-block; 	}
+	ul.act_li .id{ 		width:40px;display:none; 	}
+	ul.act_li .title{ 	width:240px; 	}
+	ul.act_li .type{ 	width:90px; 	}
+	ul.act_li .hoster{ 	width:180px; 	}
+	ul.act_li .day{ 	width:80px;float:right; 	}
+	ul.act_li .lasts{ 	width:40; 	}
+	.ap_id{ display:none; }
+	.act_li .status{ float:right;width:60px;height:16px;margin-right:10px;margin-left:5px;font-weight:bold; }
+	.forbiden_msg{ color:blue; }
+	.list-title{ font-size:16px;}
+	.noshow{ display:none; }
+	</style>
+	<div id="ct">
+		<ul class="act_li" id='act_li'>
+				<p><span class="cont-title" style="text-indent:20px;width:800px;" >申请过的活动列表</span></p>
+				{foreach $list as $k=>$act}
+				<li {if $k+1 is even}class="unusual"{/if} >
+					<span class="id noshow">{$act['aid']}</span>
+					<span class="type">[{$INTENTION_NAMES[$act['type']]}]</span>
+					<span class="title"><a href="index.php?a=activities&aid={$act['aid']}" target="_blank" title="{$act['title']}" >{$act['title']}</a></span>
+					<span class="hoster">{$HOSTER[$act['hoster']]}</span><span class="lasts">{$act['time_last']} 小时</span>
+					<span class="ap_id" style="display:none;">{$act['apply_id']}</span>
+					<span class="status status{$act['status']}" >
+					{if $act['status']==5 }
+						<a href="javascript:;" class="forbiden_msg" title="点击查看审核原因" >未通过</a>
+					{else}
+						{$STATUS[$act['status']]}
+					{/if}
+					</span>
+					<span class="day">{$act['time']}</span>
+				</li>
+				{foreachelse}
+					<div style="clear:both">暂时没有活动！</div>
+				{/foreach}
+		</ul>
+	</div>
+	<script type="text/javascript">
+	jQuery(function($){
+		$('.forbiden_msg').click(function(){
+			var thisDOM = $(this);
+			var ap_id = thisDOM.parent().prev('.ap_id').text();
+			ap_id = parseInt( ap_id);
+			if( isNaN( ap_id)){
+				alert( '申请ID获取失败！');
+				return false;
+			}
+			var url = './index.php?a=activities&m=2';
+			var data = { ajax:1,ap_id:ap_id };
+			$.get( url, data,function( res){
+				if( 0 == res){
+					alert( '没有相应的信息！');
+				}else{
+					alert('原因：\n' + res);
+				}
+				return true;
+			},'text');
+		});
+	});
+	</script>
+</div>
+{include file="footer.htm"}

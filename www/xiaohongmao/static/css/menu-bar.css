@@ -1,0 +1,91 @@
+.menu {
+	height: 30px;
+	display: block;
+	padding: 0 20px 0 20px;
+	width: 920px;
+	margin-top: 0px;
+	margin-right: auto;
+	margin-bottom: 10px;
+	margin-left: auto;
+	color: #444444;
+}
+
+.menu ul {
+	float:left;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.menu ul li {
+	/* width and height of the menu items */  
+			float: left;
+	overflow: hidden;
+	position: relative;
+	line-height: 30px;
+	text-align: center;
+	display：inline;
+}
+
+.menu ul li a {
+			/* must be postioned relative  */ 
+			position: relative;
+			display: block;
+			width: 100px;
+			height: 30px;
+			font-family: "幼圆";
+			font-size: 16px;
+			font-weight:900;
+			text-decoration: none;
+			cursor: pointer;
+}
+
+.menu ul li a span {
+			/* all layers will be absolute positioned */
+			position: absolute;
+			left: 0;
+			width: 100px;
+}
+
+.menu ul li a span.out {
+			top: 0px;
+}
+/*
+.menu ul li a span.over,
+.menu ul li a span.bg {
+	top: -40px;
+}
+*/
+#menu {
+	background: #CDCDCD;		
+	opacity: 0.9;
+	filter: alpha(opacity=90);
+}
+		
+#menu ul li a {
+			color: #222222;
+}
+
+#menu ul li a span.over {
+	color: #000000;
+	background-color: white;
+
+}
+.ext_menu {
+	display:block;
+	width:260px;
+	float:right;
+	margin-right:10px;
+	height:30px;
+	overflow:hidden;
+}
+.ext_menu span{
+	line-height:30px;
+}
+.ext_menu span a{
+	color: blue;
+	text-decoration: none;
+}
+a#logout{
+color:red;
+}

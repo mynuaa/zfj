@@ -1,0 +1,73 @@
+{include file="header.htm"}
+<style>
+.main-acts{
+	margin-top:10px;
+	float:right;
+	width:600px;
+	padding-left: 20px;
+	height:260px;
+	margin-left:10px;
+}
+.main-acts li{
+	height:22px;
+	line-height:22px;
+	padding:4px 0;
+	overflow:hidden;
+}
+.scroll{
+	overflow:hidden;
+	height:240px;
+}
+.main-acts .hoster{
+	float:right;
+	width:120px;
+	display:inline;
+	text-align:center;
+	margin-right:10px;
+	overflow:hidden;
+}
+.main-left-panel{ float:left;width:300px;overflow:hidden;margin:0; }
+ul .time{
+	float:right;
+	display:inline;
+	margin-right:15px;
+}
+ul .title{
+	float:left;
+	display:inline;
+}
+</style>
+<div id="main" style="height:280px;" class="clear-after">
+		<div class="main-left-panel">
+			<div class="main-notice" class="clear-after">
+				<p class="list-title" ><a href="./index.php?a=notice" id="n_title">公告</a><a href="./index.php?a=notice" class="f_r">更多...</a></p>
+				<ul class="n-list cls" id="n_li" >
+					{foreach $nlist as $n}
+						<li class="cls"><span class="title"><a href="./index.php?a=notice&nid={$n['nid']}" title="{$n['title']}" >{$n['title']}</a></span><span class="time">{$n['time']}</span></li>
+					{/foreach}
+				</ul>
+			</div>
+			<div class="main-advise">
+				<p class="list-title"><a href="./index.php?a=advice">意见箱</a><a href="./index.php?a=advice" class="f_r">更多...</a></p>
+				<ul class="a-list cls" id="a_li" >
+					{foreach $vlist as $n}
+						<li class="cls"><span class="title"><a href="./index.php?a=advice&vid={$n['vid']}" title="{$n['title']}" >{$n['title']}</a></span><span class="time">{$n['time']}</span></li>
+					{/foreach}
+				</ul>
+			</div>
+		</div>
+		<div class="main-acts" class="clear-after">
+			<p class="list-title"><a href="./index.php?a=activities">最近活动</a><a href="./index.php?a=activities" class="f_r">更多...</a></p>
+			<ul class="act_li scroll" id="act_li">
+				{foreach $alist as $act}
+				<li><span class="title"><a href="index.php?a=activities&aid={$act['aid']}" target="_blank" title="{$act['title']}" >{$act['title']}</a></span>
+				<span class="time">{$act['time']}</span>
+					<span class="hoster" title="{$HOSTER[$act['hoster']]}" >{$HOSTER[$act['hoster']]}</span>
+				</li>
+				{foreachelse}
+					<div style="clear:both">暂时没有活动！</div>
+				{/foreach}
+			</ul>
+		</div>
+</div>
+{include file="footer.htm"}

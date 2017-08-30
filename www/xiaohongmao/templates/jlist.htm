@@ -1,0 +1,54 @@
+{include file="header.htm"}
+<div id="main">
+	{include file="leftmenu.htm"}
+	<style type="text/css">
+	#ct{ width:800px;float:left; }
+	.act_li{ 	font-size:14px; 	width:810px; 	padding:10px 0px; 	}
+	.act_li li{ padding:5px 0;height:20px;line-height:20px;width:100%; }
+	.act_li li span{ float:left;padding:5px 0;overflow:hidden; }
+	ul.act_li .id{ 		width:40px;display:none; 	}
+	ul.act_li .title{ 	width:320px; 	}
+	ul.act_li .type{ 	width:120px; 	}
+	ul.act_li .hoster{ 	width:140px; 	}
+	ul.act_li .day{ 	width:90px;float:right; 	}
+	ul.act_li .lasts{ 	width:60px; 	}
+	.act_li .status{ float:right;width:60px;height:16px;margin-right:20px; }
+	.list-title{
+		font-size:16px;
+	}
+	</style>
+	<div id="ct">
+		<p class="cont-title" >我参与的活动列表</p>
+		<ul class="act_li" id='act_li'>
+				{foreach $list as $act}
+				<li><span class="id">{$act['aid']}</span><span class="type">[{$INTENTION_NAMES[$act['type']]}]</span><span class="title"><a href="index.php?a=activities&aid={$act['aid']}" target="_blank" >{$act['title']}</a></span><span class="hoster">{$HOSTER[$act['hoster']]}</span><span class="lasts">{$act['time_last']}小时</span><span class="status status{$act['status']}" >{if $act['status']==5 }<a href="javascript:;" class="forbiden_msg method" j_id="{$act['join_id']}" title="点击查看审核原因" >未通过</a>{else} {$STATUS[$act['status']]} {/if}</span><span class="day">{$act['time']}</span></li>
+				{foreachelse}
+					<div style="clear:both">暂时没有活动！</div>
+				{/foreach}
+		</ul>
+	</div>
+	<script type="text/javascript">
+	jQuery(function($){
+		$('.forbiden_msg').click(function(){
+			var thisDOM = $(this);
+			var j_id = thisDOM.attr('j_id');
+			j_id = parseInt( j_id);
+			if( isNaN( j_id)){
+				alert( 'ID获取失败！');q
+				return false;
+			}
+			var url = './index.php?a=activities&m=4';
+			var data = { ajax:1,j_id:j_id };
+			$.get( url, data,function( res){
+				if( 0 == res){
+					alert( '没有相应的信息！');
+				}else{
+					alert( res);
+				}
+				return true;
+			},'text');
+		});
+	});
+	</script>
+</div>
+{include file="footer.htm"}

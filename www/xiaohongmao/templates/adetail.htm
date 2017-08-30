@@ -1,0 +1,251 @@
+{include file="header.htm"}
+<div id="main">
+<style type="text/css">
+#info_msg{
+width: 100%;
+text-align: center;
+color:red;
+font-size:20px;
+line-height:30px;
+margin:15px auto;
+}
+#ct{
+float:left;
+width:800px;
+margin-left:10px;
+}
+.title{
+font-size:18px;
+}
+.title-cont{
+background:#CBF3FB;
+font-size:1.2em;
+font-weight:bold;
+height:22px;
+text-align:center;
+margin-top:10px;
+margin-bottom:10px;
+padding:10px 0;
+}
+#add_act{
+width: 100%;
+}
+.apply_user{
+float:left;text-align:center;margin:3px 8px;width:100px;
+}
+.apply_list_l{ width:100%;padding:10px 0;margin:0;clear:both; }
+.ap-list{ width:755px;border:3px solid #ceffbb;min-height:30px;margin-top:20px;padding:5px 10px; }
+.ap-list-title{ 
+background:#ceffbb;height:30px;line-height:30px;text-indent:20px;font-weight:bold; }
+.ap-list-box{ width:100%;overflow:auto; }
+.ap-list-tag{ float:left;width:100px;height:100%;line-height:30px; }
+.ap-list-cont{ float:left;width:620px;max-height:200px;_height:200px; }
+
+</style>
+{include file="leftmenu.htm"}
+<div id="ct">
+		{if $info_msg}
+		<div id="info_msg">{$info_msg}</div>
+		{/if}
+{if !empty($act)}
+<div style="margin-bottom:100px;">
+		<div class="title-cont" >
+			<span class="title">{$act['title']}</span>
+		</div>
+	<div style="text-align:center;margin:10px auto;" >
+		<span  width="600" style="font-size:14px;" ><a href="./index.php?a=activities&h_id={$act['hoster']}" class="">{$HOSTER[$act['hoster']]}</a>
+		<span class="little-label" >[{$INTENTION_NAMES[$act['type']]}]</span>
+		&nbsp;&nbsp; 时长：<span class="red">{$act['time_last']}</span>小时 &nbsp;&nbsp;&nbsp;日期：{$act['time_beg']} - {$act['time_end']}</span>
+	</div>
+	<div style="width:810px;text-align:center;">
+			<span style="font-size:14px;color:gray;" >【上次修改: <span style="color:gray;">{$act['update']}</span>】</span>
+		{if $modify}
+			<span>
+				<a href="./index.php?a=activities&aid={$act['aid']}&edit=1" class="red" >修改</a>
+			</span>
+		{/if}
+		{if $master}
+			<span>
+				<a href="./index.php?a=activities&aid={$act['aid']}&delete=1" class="red" >删除</a>
+			</span>
+		{/if}
+	</div>
+	<div>
+		<p style="background:#ceffbb;height:30px;line-height:30px;text-indent:20px;font-weight:bold;" >活动地点：
+		</p>
+		<p style="text-indent:85px;height:30px;line-height:30px;" >
+			{$act['place']}
+		</p>
+	</div>
+	<div style="margin-bottom:10px;">
+		<p 
+style="background:#ceffbb;height:30px;line-height:30px;text-indent:20px;font-weight:bold;"
+		 >活动简介：</p>
+		<div class="clear-after" style="width:755px;border:3px solid #ceffbb;min-height:200px;margin-top:20px;padding:15px 20px;" > {$act['content']} 
+		</div>
+	</div>
+	<div style="width:50%;float:left;margin:10px auto 20px 0;height:30px;">
+		<p style="color:red;font-size:22px;font-weight:bold;line-height:30px;">报名截至日期：{$act['time_apply_end_str']}</p>
+	</div>
+	{if $modify}
+	<div class="apply_list_l clear-after">
+		<p class="ap-list-title" >申请列表：</p>
+		 {if count($apply)>0}
+		<div class="ap-list clear-after" >
+			<div class="ap-list-box clear-after">
+				<div class="ap-list-tag">
+					<p>已通过 [{count($apply['pass'])} 人]:</p>
+					<p>
+						<a href="javascript:;" onclick="showmsgsender({$act['aid']});" class="method" >发消息</a>
+						<br>
+						<a href="./index.php?a=export2excel&aid={$act['aid']}" target="_blank" class="method" >导出</a>
+					</p>
+				</div>
+				<ul class="ap-list-cont ">
+					{foreach $apply['pass'] as $v}
+					<li class="apply_user status{$v['status']}" title="{$v['name']}-[{$STATUS_DE[$v['status']]}]" >
+						<span class="apply_id" style="display:none;" >{$v['apply_id']}</span>
+						<span style="display:none;" >{$v['uid']}</span>
+						<span><a href="./index.php?a=user&uid={$v['uid']}" target="_blank">{$v['stu_num']}</a>
+							<a title="取消" href="javascript:;" class="cancel red" >X</a>
+						</span>
+					</li>
+					{/foreach}
+				</ul>
+			</div>
+			<div class="ap-list-box clear-after">
+				<div class="ap-list-tag">
+					已拒绝 [{count($apply['reject'])} 人]:
+				</div>
+				<ul class="ap-list-cont">
+					{foreach $apply['reject'] as $v}
+					<li class="apply_user status{$v['status']}" title="{$v['name']}-[{$STATUS_DE[$v['status']]}]" >
+						<span class="apply_id" style="display:none;" >{$v['apply_id']}</span>
+						<span style="display:none;" >{$v['uid']}</span>
+						<span><a href="./index.php?a=user&uid={$v['uid']}" target="_blank">{$v['stu_num']}</a>
+							<a title="取消" href="javascript:;" class="cancel red" >X</a>
+						</span>
+					</li>
+					{/foreach}
+				</ul>
+			</div>
+			<div class="ap-list-box clear-after">			
+				<div class="ap-list-tag">
+					未处理 [{count($apply['none'])} 人]:
+				</div>
+				<ul class="ap-list-cont">
+					{foreach $apply['none'] as $v}
+					<li class="apply_user status{$v['status']}" title="{$v['name']}-[{$STATUS_DE[$v['status']]}]" >
+						<span class="apply_id" style="display:none;" >{$v['apply_id']}</span>
+						<span style="display:none;" >{$v['uid']}</span>
+						<span>
+							<a href="./index.php?a=user&uid={$v['uid']}" target="_blank">{$v['stu_num']}</a>
+							<a title="取消" href="javascript:;" class="cancel red" >X</a>
+						</span>
+					</li>
+					{/foreach}
+				</ul>
+			</div>
+			<script type="text/javascript">			
+				function showmsgsender(aid)
+				{
+					var top = $(window).scrollTop() + 80;
+					var left = Math.abs($(window).width()/2-200);
+					var is_exist = $('#msgsendform');
+					if( undefined == is_exist[0])
+					{
+						var aid_int = parseInt(aid);
+						if(isNaN(aid_int))
+						{
+							alert('活动选择出错！');
+							return false;
+						}
+						var url = 'index.php?a=pm2usermod';
+						var data = { ajax:1,aid:aid_int };
+						$.get(url,data,function(res){
+							$('body').append(res);
+							$('#msgsendform').css('top',top).css('left',left).hide().fadeIn('fast');
+						},'text');
+					}
+					else
+					{
+						$('#msgsendform').css('top',top).css('left',left).fadeIn('fast');
+					}
+				}
+				function msg_send()
+				{
+					var touser = $('#msg_touser').val();
+					var title = $('#msg_title').val();
+					var content = $('#msg_cont').val();
+					if( touser=="")
+					{
+						alert('没有接受用户。');
+						return false;
+					}
+					else if(title=="")
+					{
+						alert('请输入标题。');
+						return false;	
+					}
+					else if(content=="")
+					{
+						alert('请输入内容。');
+						return false;
+					}
+					
+					var url = 'index.php?a=pm2usermod';
+					var data = { touser:touser,msgtitle:title,msgcont:content };
+					$.post(url,data,function(res){
+						if('1'==res)
+						{
+							alert('发送成功。');
+							msg_formhide();
+						}
+						else
+						{
+							alert(res);
+						}
+					},'text');
+				}
+				function msg_formhide()
+				{
+					$('#msgsendform').fadeOut('fast');
+				}
+				$('.cancel').click(function(){
+					if(!confirm('操作不可恢复，确认取消此条申请？'))
+						return false;
+					var thisDOM = $(this);
+					var apply_id_str = thisDOM.parent().prevAll('.apply_id').text();
+					var apply_id_int = parseInt(apply_id_str);
+					if(isNaN(apply_id_int))
+					{
+						alert('申请记录ID获取失败。');
+						return false;
+					}
+					var url = "./index.php?a=activities&aid={$act['aid']}&ajax=1" ;
+					var data = { ap_id:apply_id_int };
+					$.get(url,data,function(r){
+						if('1'==r)
+						{
+							thisDOM.parent().parent().remove();
+						}
+						else
+						{
+							alert(r);
+						}
+					},'text');
+				});
+			</script>
+		</div>
+		{/if}
+	</div>
+	{else}
+		<a  style="margin:10px;float:left;font-size:16px;background:#CBF3FB;line-height:22px;padding:5px;" onclick="if(confirm('确认申请活动？')){ }else{ return false; }"		href="./index.php?a=activities&aid={$act['aid']}&apply=1" class="method" >
+			申请参与
+		</a>
+	{/if}
+{/if}
+</div>
+</div>
+
+{include file="footer.htm"}

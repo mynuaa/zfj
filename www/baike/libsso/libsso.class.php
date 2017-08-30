@@ -12,6 +12,7 @@ class SSO {
     protected static $tablepre = null;
     protected static function ssoInit($args) {
         self::$ssodb = new mysqli($args['host'], $args['user'], $args['pass'], $args['dbnm'], $args['port']);
+        self::$ssodb->set_charset('utf8mb4');
         self::$cert = $args['cert'];
         self::$pbkey = openssl_pkey_get_public(file_get_contents(self::$cert . "/public_key.pem"));
         self::$prkey = openssl_pkey_get_private(file_get_contents(self::$cert . "/private_key.pem"));
@@ -26,6 +27,7 @@ class SSO {
     }
     protected static function ucInit($args) {
         self::$ucdb = new mysqli($args['host'], $args['user'], $args['pass'], $args['dbnm'], $args['port']);
+        self::$ucdb->set_charset('utf8mb4');
     }
     public static function init() {
         self::$tablepre = $GLOBALS['__CONFIG']['uc']['tablepre'];
@@ -60,22 +62,62 @@ class SSO {
         header('Location: http://' . $_SERVER['HTTP_HOST'] . '/sso/?page=login&redirect_uri=' . base64_encode($_SERVER['REQUEST_URI']));
         die();
     }
-    public static function getUser() {
-        $id = intval(self::$uid);
+    public static function getUserInfo($id = null) {
+        if ($id == null) $id = self::$uid;
         $ucRow = $ssoRow = null;
         $ucResult = self::$ucdb->query("SELECT `username`, `email` FROM " . self::$tablepre . "members WHERE `uid` = {$id}");
-        $ssoResult = self::$ssodb->query("SELECT `auth_ded` FROM `sso` WHERE `auth_id` = {$id}");
+        $ssoResult = self::$ssodb->query("SELECT `auth_ded`,`name` FROM `sso` WHERE `auth_id` = {$id}");
         if ($ucResult) $ucRow = $ucResult->fetch_array();
         if ($ssoResult) $ssoRow = $ssoResult->fetch_array();
         if (!$ucRow || !$ssoRow) return null;
         $row = [
-            'uid' => self::$uid,
+            'uid' => $id,
             'username' => $ucRow['username'],
             'email' => $ucRow['email'],
             'auth_ded' => $ssoRow['auth_ded'],
+            'name' => $ssoRow['name'],
         ];
         if (!$ssoRow) return null;
         return $row;
+    }
+    public static function getUserByOpenid($openid) {
+        $info = self::$ssodb->query("SELECT `auth_id`, `auth_ded` FROM `sso` WHERE `auth_wechat` = '{$openid}' LIMIT 1");
+        $info = $info->fetch_array();
+        if (!$info) {
+            $return = [
+                'uid' => -1,
+                'username' => '',
+                'stu_num' => ''
+            ];
+        } else {
+            $user = self::$ucdb->query("SELECT `username` FROM " . self::$tablepre . "members WHERE `uid` = {$info['auth_id']}");
+            $user = $user->fetch_array();
+            $return = [
+                'uid' => $info['auth_id'],
+                'username' => $user['username'],
+                'stu_num' => $info['auth_ded']
+            ];
+        }
+        return $return;
+    }
+    public static function getUserRepeats() {
+        $auth_ded = self::$ssodb->query('SELECT `auth_ded` FROM `sso` WHERE `auth_id` = ' . self::$uid);
+        $auth_ded = $auth_ded->fetch_array()['auth_ded'];
+        if (in_array($auth_ded, array('JUST4TEST', 'FRESHMAN', 'MALLUSER'))) {
+            return false;
+        }
+        $result = self::$ssodb->query("SELECT `auth_id` FROM `sso` WHERE `auth_ded` = '{$auth_ded}'");
+        $t = [];
+        while ($row = $result->fetch_array()) {
+            $t []= $row['auth_id'];
+        }
+        return $t;
+    }
+    public static function getUserByDed($stuid){
+        if (!$stuid) return NULL;
+        $auth = self::$ssodb->query("SELECT * FROM `sso` WHERE `auth_ded` = '$stuid'");
+        $auth = $auth->fetch_assoc();
+        return $auth;
     }
 }
 

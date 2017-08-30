@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="Author" content="纸飞机技术部" />
+		<title>{$title}</title>
+
+		{foreach $files['css'] as $url}
+		<link rel="stylesheet" type="text/css" href="./static/css/{$url}.css" />
+		{/foreach}
+		{foreach $files['js'] as $url}
+		<script type="text/javascript" src="./static/js/{$url}.js" ></script>
+		{/foreach}
+	</head>
+	<body>
+<!-- 	{if $UN_VERIFY eq '1'}
+	<div class="hdmention">
+		系统发现你未通过实名认证，请到 <a href="index.php?a=selfinfo">个人信息</a> --&gt; <a href="index.php?a=selfinfo&m=4">实名认证</a> 进行重新认证。
+		以免给你的使用造成不便。 &nbsp;&nbsp;&nbsp;&nbsp; <a href="index.php?a=selfinfo&m=4">进入&gt;&gt;</a>
+	</div>
+	{/if}
+ -->		<div id="hd">
+			<div id="web_name">
+			</div>
+			<div id="menu" class="menu" >
+				<ul>
+					{foreach $menu as $url => $li}
+					<li {if $url eq $a}class="over"{/if} ><a href="index.php?a={$url}" {if $url eq "reconiz" }target="_blank"{/if}><span>{$li}</span></a></li>
+					{/foreach}
+				</ul>
+				{if $user['uid'] == 0}
+				<span class="ext_menu">
+					<span><a href="/sso/?page=login&redirect_uri=L3hpYW9ob25nbWFvL2luZGV4LnBocA==">登录</a></span>	
+				</span>
+				{else}
+				<div class="ext_menu">
+					<span><a href="/sso/?action=logout&redirect_uri=L3hpYW9ob25nbWFvL2luZGV4LnBocA==" id="logout">退出</a></span>
+					<span style="overflow:hidden;">欢迎您，<a href='index.php?a=selfinfo' title="用户:{$user['name']}（uid:{$user['uid']}），现有积分 {$user['act_time']} 小时" style="width:158px;"><div style="width:100px;display:inline;float:none;overflow:hidden;">{$user['name']}</div> | 个人信息</a></span>
+				</div>
+				{/if}
+				<div class="cls"></div>
+			</div>
+		</div>
+		<div id="ct_main" >

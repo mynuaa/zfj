@@ -1,0 +1,57 @@
+{include file="header.htm"}
+<style type="text/css">
+div#ct div{ float:none; }
+#ct{ width:810px;float:left; }
+</style>
+<div id='main'>
+	{include file="leftmenu.htm"}
+	<div id="ct">
+		<div style="margin:10px 0 0 10px;">
+			<p style="background:#cbf3fb;width:810px;height:30px;line-height:30px;text-indent:10px;font-famaliy:微软雅黑;font-size:16px;">添加公告</p>
+			<form method="POST" action="" >
+			<table width="810">
+				<tr>
+					<td class="" >标题：</td>
+					<td>
+						<input type="text" size="30" name="title" />
+						<select name='type'>
+							<option value='0'>公告</option>
+							<option value='1'>往期回顾</option>		
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<td>内容：</td>
+					<td><textarea name="content"  style="width:700px;height:100px;" > </textarea></td>
+				</tr>
+				<tr>
+					<td> </td>
+					<td><input type="submit" class="btn" value="发布"></td>
+				</tr>
+			</table>
+			</form>
+		</div>
+	</div>
+	
+{* 编辑器需要的JS *}
+<script type="text/javascript" src="./static/kindeditor/kindeditor-all-min.js"></script>
+<script type="text/javascript" src="./static/kindeditor/lang/zh_CN.js"></script>
+<script type="text/javascript">
+	var hasInput = false;
+	$(function() {
+		KindEditor.ready(function(K) {
+			window.editor = K.create('textarea[name="content"]',{
+				width: '700px',
+				height: '100px',
+				items: EDITOR_ITEMS,
+				afterFocus: function() {
+					if (!hasInput) editor.text('');
+					hasInput = true;
+				}
+			});
+        });
+	});
+</script>
+{* 编辑器需要的JS *}
+</div>
+{include file="footer.htm"}

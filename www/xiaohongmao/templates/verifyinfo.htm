@@ -1,0 +1,31 @@
+{include file="header.htm"}
+<div id="main">
+<style type="text/css">
+#lm{
+display:inline-block;
+*display:inline;*zoom:1;
+}
+#rm table{
+margin:50px auto;
+}
+#rm td{ text-align:center;border:1px solid white; }
+#rm { width:780px;float:left;margin-left:10px;padding-left:10px; }
+
+</style>
+{include file="leftmenu.htm"}
+<div id="rm">
+	  <form name="reverify_form" method="POST" action="" onsubmit="return false;" >
+		<table>
+			<thead>
+				<tr><td colspan="2" class="title red" >你已经通过了实名认证</td></tr>
+			</thead>
+			<tr><td>学号：</td><td>{$U['stu_num']}</td></tr>
+			<tr><td>姓名：</td><td>{$U['name']}</td></tr>
+		</table>
+	  </form>
+</div>
+</div>
+<script type="text/javascript">
+
+</script>
+{include file="footer.htm"}

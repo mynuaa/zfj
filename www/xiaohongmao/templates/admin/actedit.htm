@@ -1,0 +1,100 @@
+{include file="header.htm"}
+<style type="text/css">
+#info_msg{
+width: 100%;
+text-align: center;
+color:red;
+font-size:28px;
+line-height:30px;
+margin:15px auto;
+}
+
+#ct div{
+float:none;
+}
+</style>
+<script type="text/javascript" src="./static/js/My97DatePicker/WdatePicker.js" ></script>
+{* 编辑器需要的JS *}
+<script type="text/javascript" src="./static/kindeditor/kindeditor-min.js"></script>
+<script type="text/javascript" src="./static/kindeditor/lang/zh_CN.js"></script>
+<script type="text/javascript" >
+	$(function() {
+		var editor = KindEditor.create('textarea[name="content"]',{
+					width : '600px',
+					height: '100px',
+					items:EDITOR_ITEMS
+				});
+	});
+</script>
+{* 编辑器需要的JS *}
+<div id="main">
+{include file="leftmenu.htm"}
+<div id="ct">
+		{if $info_msg}
+		<div id="info_msg">{$info_msg}</div>
+		{/if}
+		{if !empty($act)}
+<p>上次修改: <span style="color:#282828;">{$act['update']}</span></p>
+
+<form action="" method="POST">
+<table>	
+	<tbody>
+	<tr>
+		<td width="120" >活动主办方：</td>
+		<td width="600">{html_options name=hoster selected=$act['hoster'] options=$HOSTER }</td>
+	</tr>
+	<tr>
+		<td>活动标题：</td>
+		<td><input type="text" name="title" value="{$act['title']}" size="20" maxlength="30" /></td>
+	</tr>
+	<tr>
+		<td>活动类型：</td>
+		<td>{html_options name="type" selected=$act['type'] options=$INTENTION_NAMES }</td>
+	</tr>
+	<tr>
+		<td>活动分组：</td>
+		<td>{html_options name="group" id="groupselect"  selected=$act['act_group_id']  options=$ACTIVITE_GROUP }
+		    <input type="text" id="newgroupinput" name="n_group_name" style="display:none" />
+		</td>
+	</tr>
+	<tr>
+		<td>活动地点：</td>
+		<td><input type="text" name="place"  value="{$act['place']}" size="25" maxlength="30" /></td>
+	</tr>
+	<tr>
+		<td>活动开始时间：</td>
+		<td><input type="text" name="time_beg" size="10"  onfocus="WdatePicker();"   value="{$act['time_beg']}" /></td>
+	</tr>
+	<tr>
+		<td>活动结束时间：</td>
+		<td><input type="text" name="time_end" size="10"  onfocus="WdatePicker();"   value="{$act['time_end']}" /></td>
+	</tr>
+	<tr>
+		<td>活动报名截止时间：</td>
+		<td><input type="text" name="apply_end" size="10"  onfocus="WdatePicker();"   value="{$act['time_apply_end_str']}" /></td>
+	</tr>
+	<tr>
+		<td>活动时长：</td>
+		<td><input type="text" name="time_last" value="{$act['time_last']}" size="5" maxlength="6" onkeyup="value=value.replace(/[^\d]/g,'');" />小时</td>
+	</tr>
+	<tr>
+		<td>活动简介：</td>
+		<td><textarea type="text" name="content" style="width:600px;height:100px;" />{$act['content']}</textarea></td>
+	</tr>
+	<tr>
+		<td colspan="2" ><input type="submit" class="btn" value="保存" /></td>
+	</tr>
+	</tbody>
+</table></form>
+	<script type="text/javascript">
+		$('#groupselect').change(function(){
+			if( $(this).val() == 'newgroup')
+				$('#newgroupinput').show();
+			else
+				$('#newgroupinput').hide();
+		});
+	</script>
+{/if}
+</div>
+</div>
+{include file="footer.htm"}

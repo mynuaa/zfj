@@ -1,0 +1,454 @@
+﻿* {
+	margin: auto 0;
+	padding: 0 0;
+	outline: none;
+}
+html, body {
+	width: 100%;
+}
+a {
+	color: #444444;
+	text-decoration: underline;
+}
+a:hover {
+	cursor: pointer;
+	text-decoration: underline;
+	color: red;
+}
+body {
+	/*	background: #D2D8DE;*/
+	margin: auto 0px;
+	padding: auto 0px;
+	font-family: "微软雅黑", 黑体, Tahoma, Verdana, STHeiTi, simsun, sans-serif, "Arial";
+	font-size: 14px;
+	color: #111111;
+	background: white;
+}
+ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.cls {
+	clear: both;
+}
+.cls:after {
+	content: "";
+	display: block;
+	clear: both;
+}
+#ct_main {
+	width: 960px;
+	display: block;
+	float: none;
+	overflow: hidden;
+	margin: 0 auto;
+}
+/* **************************** THE HEADER ************************** */
+#hd {
+	width: 100%;
+	text-align: center;
+	margin: 0 auto;
+	overflow: hidden;
+}
+#hd #web_name {
+	background: url('../img/header.jpg');
+	height: 290px;
+	width: 1366px;
+	z-index: 10;
+	background-repeat: no-repeat;
+	overflow: hidden;
+}
+#menu {
+	margin-top: -35px;
+}
+.menu {
+	height: 39px;
+	display: block;
+	width: 960px;
+	margin-top: 0px;
+	margin-right: auto;
+	margin-left: auto;
+	margin-bottom: 10px;
+	color: #444444;
+}
+.menu ul {
+	float: left;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.menu ul li {
+	/* width and height of the menu items */
+	float: left;
+	overflow: hidden;
+	height: 39px;
+	position: relative;
+	line-height: 30px;
+	text-align: center;
+	display: inline;
+}
+.menu ul li a {
+	/* must be postioned relative  */
+	position: relative;
+	display: block;
+	color: #fa7d88;
+	width: 100px;
+	font-family: "幼圆";
+	font-size: 16px;
+	font-weight: 600;
+	border-right: 2px solid #fa7d88;
+	text-decoration: none;
+	cursor: pointer;
+}
+.menu ul li a span {
+	/* all layers will be absolute positioned */
+	position: absolute;
+	left: 0;
+	height: 30px;
+	width: 100px;
+}
+.menu ul li a span.out {
+	top: 0px;
+}
+#menu ul li.over {
+	color: white;
+	text-decoration: none;
+	background: url('../img/menu-selected.png');
+}
+.menu ul li.over a {
+	color: white;
+}
+.ext_menu {
+	display: block;
+	float: right;
+	margin-right: 0px;
+	height: 30px;
+	overflow: hidden;
+}
+.ext_menu span {
+	float: right;
+	overflow: hidden;
+	line-height: 30px;
+}
+.ext_menu span a {
+	color: black;
+	text-decoration: none;
+}
+a#logout {
+	color: gray;
+	margin-left: 10px;
+}
+/* **************************** THE HEADER ************************** */
+/* **************************** LEFT MENU  ************************** */
+#lm {
+	float: left;
+	width: 114px;
+	padding: 0px;
+	text-align: center;
+	font-size: 14px;
+	margin-top: 10px;
+	background: #fefdd4;
+	margin-bottom: 40px;
+	margin-left: 16px;
+	overflow: visible;
+}
+#lm li {
+	float: left;
+	height: 35px;
+	line-height: 35px;
+	border: none;
+}
+#lm li span {
+	float: left;
+	margin-left: -8px;
+	display: inline-block;
+	width: 130px;
+}
+#lm li a {
+	color: #232323;
+	text-decoration: none;
+}
+#lm ul {
+	width: auto;
+	margin: 0 auto;
+}
+#lm li a:hover {
+	color: #ABABAB;
+}
+#lm .over {
+	background: #fef741;
+}
+#lm .over a {
+	text-decoration: none;
+}
+/* **************************** LEFT MENU  ************************** */
+#main, #ft {
+	width: 960px;
+	margin: 0 auto;
+}
+#main {
+	margin: 0px auto;
+}
+.clear-after::after {
+	content: "";
+	display: block;
+	clear: both;
+}
+#ct {
+	float: left;
+	width: 800px;
+	padding: 0 10px;
+}
+#site_info {
+	float: none;
+	margin: 10px auto 5px auto;
+	text-align: center;
+	font-size: 12px;
+}
+#site_info #my_tech {
+	color: #234489;
+	font-weight: bold;
+}
+.row {
+	float: none;
+	margin: 10px auto;
+}
+.act_li div {
+	float: none;
+}
+.act_li_h {
+	background: url('../img/alist/h.png');
+	background-repeat: no-repeat;
+	width: 100%;
+	height: 39px;
+}
+.act_li_c {
+	background: url('../img/alist/c.png');
+	background-repeat: repeat-y;
+	width: 100%;
+}
+.act_li_f {
+	background: url('../img/alist/f.png');
+	background-repeat: no-repeat;
+	height: 39px;
+	width: 100%;
+}
+.cont-title {
+	background: #cbf3fb;
+	width: 810px;
+	height: 30px;
+	line-height: 30px;
+	text-indent: 10px;
+	font-family: '微软雅黑';
+	font-size: 16px;
+}
+.list-title {
+	padding: 0 0.5em;
+	box-sizing: border-box;
+	margin: 4px 0 10px 0;
+	color: black;
+	font-size: 16px;
+	border-radius: 4px;
+}
+.list-title a {
+	color: #222;
+    font-size: 16px;
+	line-height: 30px;
+	display: inline-block;
+	text-decoration: none;
+}
+.list-title a:hover {
+	color: #CC0000;
+}
+.main-notice {
+	height: 180px;
+}
+.main-notice .list-title {
+	width: 300px;
+	background: -webkit-linear-gradient(90deg, #FFEB3B, #F4FF94, transparent);
+	background: -moz-linear-gradient(90deg, #FFEB3B, #F4FF94, transparent);
+	background: -ms-linear-gradient(90deg, #FFEB3B, #F4FF94, transparent);
+	background: -o-linear-gradient(90deg, #FFEB3B, #F4FF94, transparent);
+	background: linear-gradient(90deg, #FFEB3B, #F4FF94, transparent);
+}
+.main-advise, .main-notice{
+	float: left;
+	width: 300px;
+	height: 120px;
+	margin-top: 10px;
+	margin-left: 5px;
+	overflow: hidden;
+}
+.main-advise .list-title{
+	width: 300px;
+	background: -webkit-linear-gradient(90deg, #FFC6A7, #FFDAC4, transparent);
+	background: -moz-linear-gradient(90deg, #FFC6A7, #FFDAC4, transparent);
+	background: -ms-linear-gradient(90deg, #FFC6A7, #FFDAC4, transparent);
+	background: -o-linear-gradient(90deg, #FFC6A7, #FFDAC4, transparent);
+	background: linear-gradient(90deg, #FFC6A7, #FFDAC4, transparent);
+}
+.main-acts .list-title{
+	background: -webkit-linear-gradient(90deg, #B3FCFF, #D3FCFF, transparent);
+	background: -moz-linear-gradient(90deg, #B3FCFF, #D3FCFF, transparent);
+	background: -ms-linear-gradient(90deg, #B3FCFF, #D3FCFF, transparent);
+	background: -o-linear-gradient(90deg, #B3FCFF, #D3FCFF, transparent);
+	background: linear-gradient(90deg, #B3FCFF, #D3FCFF, transparent);
+}
+.f_r {
+	float: right;
+}
+.n-list li {
+	width: 100%;
+	clear: both;
+}
+.method {
+	text-decoration: none;
+	color: #345576;
+	background: #8ec2f5;
+	margin: 2px;
+	font-size: 0.8em;
+	padding: 3px 8px;
+}
+.btn:hover {
+	cursor: pointer;
+	background: #cccccc;
+}
+.little-label {
+	font-size: 0.9em;
+	color: #676767;
+}
+.little-label:hover {
+	cursor: pointer;
+	color: #6767AA;
+}
+.red {
+	color: red;
+}
+.input-text {
+	width: 200px;
+	padding: 10px;
+	height: 20px;
+	line-height: 20px;
+	background: transparent url("../img/input_back.png");
+	background-position: 0 51px;
+	border: 0;
+	outline: none;
+	/*font-family: "Microsoft Yahei", "微软雅黑", Tahoma, Arial, Helvetica, STHeiti;*/
+	position: absolute;
+	font-size: 14px;
+	color: #8F8F8F;
+	z-index: 20;
+}
+.input-wrap.focus {
+	background-position: -280px 0;
+}
+.input-wrap {
+	width: 218px;
+	height: 54px;
+	position: relative;
+	display: block;
+	margin: 7px;
+}
+input[type=text] {
+	border: 1px solid #DDD;
+	padding: 4px;
+}
+input[type=text]:focus {
+	border: 1px solid #556598
+}
+input[type=submit] {
+	margin: 8px 0;
+	padding: 8px 20px;
+	border: none;
+}
+.input-wrap label, .input-wrap .blogurl-address {
+	position: absolute;
+	width: 170px;
+	height: 35px;
+	margin: 0 6px;
+	line-height: 35px;
+	color: #343434;
+	font-size: 14px;
+	left: 12px;
+	top: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	z-index: 10;
+}
+.input-button {
+	display: block;
+	width: 96px;
+	height: 45px;
+	background: url(../img/button.png) no-repeat 0px 0px;
+	_background-image: url(../img/button.png);
+	border: 0;
+	cursor: pointer;
+	float: left;
+	margin-top: 4px;
+	font-size: 16px;
+	color: #8C8C8D;
+}
+.input-button:hover {
+	background-position: 0 -45px;
+}
+.over {
+	text-decoration: underline;
+	font-weight: bold;
+}
+.status {}
+.status0 {}
+.status1 {}
+.status5 {}
+.error {
+	margin: 60px auto;
+	min-height: 60px;
+	_height: 60px;
+	line-height: 160%;
+	width: 430px;
+}
+.error p {
+	line-height: 18px;
+	font-size: 16px;
+	font-weight: bold;
+	text-align: center;
+}
+.error .mention {
+	background: #F1F1F1;
+	margin-top: 10px;
+	padding: 20px;
+}
+.error a {
+	font-size: 14px;
+	color: #6666CC;
+}
+.error a:hover {
+	color: #73AA0A;
+}
+.unusual {
+	background: #E7F2FD;
+}
+/**
+* msgsendform
+*/
+#msgsendform {
+	position: absolute;
+	dispaly: none;
+	top: 320px;
+	left: 430px;
+	z-index: 100;
+	width: 420px;
+	padding: 5px;
+	background: #CBF3FB;
+	border: 5px solid #C3C3D5;
+}
+#msgsendform input, #msgsendform textarea {
+	width: 360px;
+	max-width: 360px;
+}
+#msgsendform p {
+	padding: 10px 0;
+}
+#sconditionI img{
+	vertical-align: middle;
+}

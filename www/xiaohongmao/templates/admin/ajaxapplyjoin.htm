@@ -1,0 +1,65 @@
+<ul class="act_li">
+<p style="background:#cbf3fb;width:810px;height:30px;line-height:30px;text-indent:10px;font-famaliy:微软雅黑;font-size:16px;">用户申请列表</p>
+	<li style="font-weight:bold;text-align:center;">
+		<span class="id"> 序号 </span>
+		<span class="title"> 活动标题 </span>
+		<span class="time"> 活动时间 </span>
+		<span class="name"> 姓名 </span>
+		<span class="stu-num"> 学号 </span>
+		<span class="act-time"> 积分 </span>
+		<span class="sex">性别</span>
+		<span class="operate"> 操作 </span>
+	</li>
+	{foreach $apply_list as $k=>$ap}
+	<li {if $k is even}class="unusual" {/if}  >
+		<span class="id">{$ap['apply_id']}</span>
+		<span class="title" title="{$ap['title']}" ><a href="index.php?a=activities&aid={$ap['aid']}" target="_blank" >{$ap['title']}</a></span>
+		<span class="time">{$ap['time_beg']}</span>
+		<span class="name"><a href="index.php?a=user&uid={$ap['uid']}" target="_blank" >{$ap['name']}</a></span>
+		<span class="stu-num">{$ap['stu_num']}</span>
+		<span class="act-time">{$ap['act_time']}</span>
+		<span class="sex">{if $ap['sex']==1}男{else}女{/if}</span>
+		<span class="aoperate">
+			<a href="javascript:;" class="goThrough method" >通过</a>
+			<a href="javascript:;" class="forbiden method" >拒绝</a>
+			<a href="javascript:;" class="delete method"  >删除</a>
+		</span>
+	</li>
+	{foreachelse}
+		<li style="float:none;margin:20px;font-size:20px;">没有检索到相关结果。</li>
+	{/foreach}
+</ul>
+<ul class="act_li normal">
+<p style="background:#cbf3fb;width:810px;height:30px;line-height:30px;text-indent:10px;font-famaliy:微软雅黑;font-size:16px;">活动认证列表</p>
+	<li style="font-weight:bold;">
+		<span class="id"> 序号 </span>
+		<span class="title"> 活动标题 </span>
+		<span class="time"> 活动时间 </span>
+		<span class="act-time"> 时长 </span>
+		<span class="name"> 姓名 </span>
+		<span class="stu-num"> 学号 </span>
+		<span class="sex">性别</span>
+		<span class="operate"> 操 作 </span>
+	</li>
+	{foreach $join_list as $k=>$ap}
+	<li {if $k is even}class="unusual"{/if}>
+		<span class="id jid{$ap['join_id']}">{$ap['join_id']}</span>
+		<span class="title" title="{$ap['title']}" ><a href="index.php?a=activities&aid={$ap['aid']}" title="{$ap['title']}" target="_blank">{$ap['title']}</a></span>
+		<span class="time">{$ap['sub_time']}</span>
+		<span class="act-time">
+			<span class="tvalue">{$ap['time_last']}</span>
+			<span class="modify-time">修改</span>
+		</span>
+		<span class="name"><a href="index.php?a=user&uid={$ap['uid']}" target="_blank" >{$ap['name']}</a></span>
+		<span class="stu-num">{$ap['stu_num']}</span>
+		<span class="sex">{if $ap['sex']==1}男{else}女{/if}</span>
+		<span class="joperate">
+			<a href="javascript:;" class="goThrough method" >通过</a>
+			<a href="javascript:;" class="forbiden method" >拒绝</a>
+			<a href="javascript:;" class="delete method"  >删除</a>
+		</span>
+	</li>
+	{foreachelse}
+		<li style="float:none;margin:20px;font-size:20px;">没有检索到相关结果。</li>
+	{/foreach}
+</ul>

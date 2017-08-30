@@ -1,0 +1,126 @@
+{include file="header.htm"}
+<div id="main">
+	{include file="leftmenu.htm"}
+	<style type="text/css">
+	#ct{ float:left; }
+	.n_li{ 	float:left;width:780px;line-height:26px;padding:0px 5px;margin:10px 0 0 10px; 	}
+	.n_li span{ 	float:left; 	}
+	ul.n_li{}
+	ul.n_li .id{ 		width:40px;display:none; 	}
+	ul.n_li .title{ 	width:220px; 	}
+	ul.n_li .type{ 	width:80px; 	}
+	ul.n_li .hoster{ 	width:140px; 	}
+	ul.n_li .day{ 	width:120px; 	}
+	ul.n_li .lasts{ 	width:40px; 	}
+	.operate{ 	width:180px; 	}
+	.t-header span{ text-align:center; }
+	</style>
+	<div id="ct">
+		<ul class="n_li">
+			<div class="cont-title" >
+				<span>公告&动态审核</span>
+				<span>
+					<select name='type' onchange='window.location="./index.php?a=notice&m=3&type="+this.value;'>
+						<option value='0'>公告</option>
+						<option value='1' {if $type==1}selected='selected'{/if}>往期回顾</option>		
+					</select>
+				</span>
+			</div>
+			<li style="font-weight:bold;width:100%;" class="t-header">
+				<span class="id">序号</span><span class="title">标题</span><span class="hoster">发布者</span><span class="day">发布日期</span><span class="operate"> 操作 </span>
+			</li>
+			{foreach $nlist as $n}
+			<li class="n-li" >
+				<span class="id">{$n['nid']}</span><span class="title"><a href="./index.php?a=notice&nid={$n['nid']}" target="_blank" >{$n['title']}</a></span><span class="hoster">{$n['hoster_name']}</span><span class="day">{$n['time']}</span>
+				<span class="operate">
+					<a href="javascript:;" class="goThrough method" >通过</a>
+					<a href="javascript:;" class="forbiden method" >拒绝</a>
+					<a href="javascript:;" class="delete method"  >删除</a>
+				</span>
+			</li>
+			{foreachelse}
+				<div style="clear:both">暂时没有未审核公告&动态！</div>
+			{/foreach}
+		</ul>
+	</div>
+</div>
+<script type="text/javascript">
+		function forbidenByReason( n_id, reason , actionDOM){
+			var url = './index.php?a=notice&m=3&ajax=2';
+			var data = { 'n_id':n_id, 'reason':reason };
+
+			$.ajax({
+				type: 'POST',
+				url: url,
+				data: data,
+				success:function( res){
+					if( '1' == res){
+						actionDOM.parent().parent().parent().remove();
+						return true;
+					}else{
+						alert( res);
+						return false;
+					}
+				},
+				dataType:'text'
+			});
+		}
+jQuery(function($){
+	$(".goThrough").click(
+	function(){
+		var thisDOM = $(this);
+		var id_str =  thisDOM.parent().prevAll('.id').text();
+		var id_num = parseInt( id_str);
+		if( isNaN( id_num)){
+			alert( '公告ID读取失败！不是期望的值！');
+			return false;
+		}
+		var url='index.php?a=notice&m=3';
+		var data={ 'ajax':'1','n_id':id_num };
+		$.get( url, data, function( res){
+				res = parseInt( res);
+				if( 1 == res){
+					// alert( '公告ID为:'+id_num+' 的活动通过审核！');
+					thisDOM.parent().parent().remove();
+				}else{
+					alert( '操作失败！');
+				}
+			},'text'
+		);
+	});
+
+	$('.forbiden').click(function(){
+			var thisDOM  = $(this);
+			var n_id =  thisDOM.parent().prevAll('.id').text();
+			a_id = parseInt( n_id);
+			if( isNaN(n_id) ){
+				alert( '获取申请ID失败！可能是浏览器不兼容。');
+				return false;
+			}
+			var reason_input = '<div style="position:relative;background:white;padding:5px;z-index:1;">理由：<textarea onfocus="this.innerHTML=\'\';" onblur="if(this.innerHTML == \'\' ) this.innerHTML=\'格式不规范\';" class="reason">格式不规范</textarea><a href="javascript:;" style="text-decoration:none;" onclick="forbidenByReason( '+n_id +',$(this).prev(\'textarea\').val(), $(this));" class="forbidenByReason btn">确定</a>&nbsp;&nbsp;&nbsp;<a href="javascript:;" style="text-decoration:none;" onclick="$(this).parent().remove();" class="btn">取消</a></div>';
+			thisDOM.parent().append( reason_input);
+		});
+
+	$( '.delete').click(function(){
+			if( !confirm('确认删除？\n操作不可恢复！'))return false;
+			var thisDOM  = $(this);
+			var n_id =  thisDOM.parent().prevAll('.id').text();
+			n_id = parseInt( n_id);
+			if( isNaN(n_id) ){
+				alert( '获取公告ID失败！可能是浏览器不兼容。');
+				return false;
+			}
+			var url  = './index.php?a=notice&m=3';
+			var data = { ajax:3,n_id:n_id };
+			$.get( url, data,function( res){
+				res = parseInt( res);
+					if( 1 == res){
+						thisDOM.parent().parent().remove();
+					}else{
+						alert( res);
+					}
+			},'text');
+		});
+});
+</script>
+{include file="footer.htm"}

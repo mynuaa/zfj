@@ -1,0 +1,258 @@
+{include file="header.htm"}
+<div id="main">
+	{include file="leftmenu.htm"}
+	<style type="text/css">
+		#ct{ width:810px;float:left; }
+		.id{ display:none; }
+		ul.act_li .title{ width:200px;text-align:left; } ul.act_li .time{ width:90px; } ul.act_li .name{ width:120px; }
+		ul.act_li .aoperate{ width:140px; }		
+		.act_li{ font-size:14px; line-height:20px; width:800px; padding:10px 0px;margin-left:10px; }
+		.act_li span{ float:left;text-align:center;overflow:hidden;height:22px; } 
+		ul.act_li li{  padding:5px 0px 5px 20px;margin:0;width:100%;height:22px;line-height:22px;overflow:hidden; }
+		ul.act_li .id{ width:40px;display:none; }
+		.id{ display:none; }
+		ul.act_li .title{ width:220px;text-align:left; } ul.act_li .time{ width:90px; } ul.act_li .name{ width:120px; }
+		ul.act_li .stu-num{ width:110px; } .act-time{ width:80px; } ul.act_li .sex{ width:30px; } ul.act_li .joperate{ width:140px; }
+		.act-time .tvalue{ float:left;width:50px; }
+		.modify-time{ visibility:hidden;color:blue; }
+		.modify-time:hover{ visibility:visible; }
+		.action_bar label{ cursor:pointer;float:left;width:80px;height:21px;line-height:21px;text-align:right;background:#EDEDED;margin-left:10px;border:2px solid #B9B9B9; }
+	</style>
+	<div id="ct">
+		<p class="action_bar" >
+			<label>UID:<input type="radio" class="scondition" name="scondition" value="suid" /></label>
+			<label>学号:<input type="radio" class="scondition" checked name="scondition" value="snum" /></label>
+			<label>姓名:<input type="radio" class="scondition" name="scondition" value="snam" /></label>
+			&nbsp;&nbsp;&nbsp;
+			<input type="text" id="sconditionT" />
+			&nbsp;&nbsp;&nbsp;	
+			<a href="javascript:;" class="query_it method"  >查询</a>
+			<span id="sconditionI" class="red" style="float:none;"></span>
+		</p>
+		<div class="listbox">
+		</div>
+	</div>
+	<script type="text/javascript" >
+		function aforbidenByReason( ap_id, reason , actionDOM){
+			var url = './index.php?a=activities&m=2&ajax=2';
+			var data = { 'ap_id':ap_id, 'reason':reason };
+
+			$.ajax({
+				type: 'POST',
+				url: url,
+				data: data,
+				success:function( res){
+					if( '1' == res){
+						actionDOM.parent().parent().parent().remove();
+						return true;
+					}else{
+						alert( res);
+						return false;
+					}
+				},
+				dataType:'text'
+			});
+		}
+	jQuery(function($){
+		$('.aoperate .goThrough').live('click',function(){
+			var thisDOM  = $(this);
+			var apply_id =  thisDOM.parent().prevAll('.id').text();
+			apply_id = parseInt( apply_id);
+			if( isNaN(apply_id) ){
+				alert( '获取申请ID失败！可能是浏览器不兼容。');
+				return false;
+			}
+			var url  = './index.php?a=activities&m=2';
+			var data = { ajax:1,ap_id:apply_id };
+			$.get( url, data,function( res){
+				res = parseInt( res);
+					if( 1 == res){
+						thisDOM.parent().parent().remove();
+					}else if( 2 == res){
+						alert( '申请处理失败！数据操作异常。');
+					}else{
+						alert( '意外的返回结果。');
+					}
+			},'text');
+		});
+		$('.aoperate .forbiden').live('click',function(){
+			var thisDOM  = $(this);
+			var apply_id =  thisDOM.parent().prevAll('.id').text();
+			apply_id = parseInt( apply_id);
+			if( isNaN(apply_id) ){
+				alert( '获取申请ID失败！可能是浏览器不兼容。');
+				return false;
+			}
+			var reason_input = '<div style="position:absolute;width:160px;background:white;padding:5px;z-index:1;">理由：<textarea onfocus="this.innerHTML=\'\';" onblur="if(this.innerHTML == \'\' ) this.innerHTML=\'格式不规范\';" class="reason">格式不规范</textarea><a href="javascript:;" style="text-decoration:none;" onclick="aforbidenByReason( '+apply_id +',$(this).prev(\'textarea\').val(), $(this));" class="aforbidenByReason btn">确定</a>&nbsp;&nbsp;&nbsp;<a href="javascript:;" style="text-decoration:none;" onclick="$(this).parent().remove();" class="btn">取消</a></div>';
+			thisDOM.parent().append( reason_input);
+		});
+
+		$( '.aoperate .delete').live('click',function(){
+			if( !confirm('确认删除？\n操作不可恢复！'))return false;
+			var thisDOM  = $(this);
+			var apply_id =  thisDOM.parent().prevAll('.id').text();
+			apply_id = parseInt( apply_id);
+			if( isNaN(apply_id) ){
+				alert( '获取申请ID失败！可能是浏览器不兼容。');
+				return false;
+			}
+			var url  = './index.php?a=activities&m=2';
+			var data = { ajax:3,ap_id:apply_id };
+			$.get( url, data,function( res){
+				res = parseInt( res);
+					if( 1 == res){
+						thisDOM.parent().parent().remove();
+					}else{
+						alert( res);
+					}
+			},'text');
+		});
+	});
+	
+	/*** 认证申请处理部分脚本 ***/
+	function forbidenByReason( j_id, reason , actionDOM){
+			var url = './index.php?a=activities&m=4&ajax=2';
+			var data = { 'j_id':j_id, 'reason':reason };
+
+			$.ajax({
+				type: 'POST',
+				url: url,
+				data: data,
+				success:function( res){
+					if( '1' == res){
+						actionDOM.parent().parent().parent().remove();
+						return true;
+					}else{
+						alert( res);
+						return false;
+					}
+				},
+				dataType:'text'
+			});
+		}
+
+		$('.joperate .goThrough').live('click',function(){
+			var thisDOM = $(this);
+			var join_id = thisDOM.parent().prevAll( '.id').text();
+			var join_id = parseInt( join_id);
+			if( isNaN( join_id)){
+				alert( '用户选择失败！');
+				return false;
+			}
+			var url = './index.php?a=activities&m=4&ajax=1';
+			var data = { j_id:join_id };
+			$.get( url, data,function( res){
+				if( '1' == res){
+					thisDOM.parent().parent().remove();
+				}else{
+					alert( res);
+				}
+			},'text');
+		});
+		$('.joperate .forbiden').live('click',function(){
+			var thisDOM  = $(this);
+			var join_id =  thisDOM.parent().prevAll('.id').text();
+			join_id = parseInt( join_id);
+			if( isNaN(join_id) ){
+				alert( '获取申请ID失败！可能是浏览器不兼容。');
+				return false;
+			}
+			var reason_input = '<div style="position:absolute;width:160px;background:white;padding:5px;z-index:1;">理由：<textarea onfocus="this.innerHTML=\'\';" onblur="if(this.innerHTML == \'\' ) this.innerHTML=\'格式不规范\';" class="reason">格式不规范</textarea><a href="javascript:;" style="text-decoration:none;" onclick="forbidenByReason( '+join_id +',$(this).prev(\'textarea\').val(), $(this));" class="forbidenByReason btn">确定</a>&nbsp;&nbsp;&nbsp;<a href="javascript:;" style="text-decoration:none;" onclick="$(this).parent().remove();" class="btn">取消</a></div>';
+			thisDOM.parent().append( reason_input);
+		});
+		$( '.joperate .delete').live('click',function(){
+			if( !confirm('确认删除？\n操作不可恢复！'))return false;
+			var thisDOM  = $(this);
+			var join_id =  thisDOM.parent().prevAll('.id').text();
+			join_id = parseInt( join_id);
+			if( isNaN(join_id) ){
+				alert( '获取申请ID失败！可能是浏览器不兼容。');
+				return false;
+			}
+			var url  = './index.php?a=activities&m=4';
+			var data = { ajax:3,j_id:join_id };
+			$.get( url, data,function( res){
+				res = parseInt( res);
+					if( 1 == res){
+						thisDOM.parent().parent().remove();
+					}else{
+						alert( res);
+					}
+			},'text');
+		});
+		
+		// 修改活动时间
+		$('.act-time').live('mouseover',function(){
+			$(this).children('.modify-time').css('visibility','visible');
+		}).live('mouseout',function(){
+			$(this).children('.modify-time').css('visibility','hidden');
+		});;
+		$('.act-time .modify-time').live('click',function(){
+			var jid = $(this).parent('.act-time').prevAll('.id').text();
+			var act_o = $(this).prev('.tvalue').text();
+			var int_jid = parseInt(jid);
+			if(isNaN(int_jid)){
+				alert('操作失败，关键ID获得失败！');
+				return false;
+			}
+			$(this).prev('.tvalue').empty().html('<input type="txt" size="3" maxsize="4" onblur="modifyTime( ' + int_jid + ', this.value)" value="'+act_o	+'" />');
+			$(this).prev('.tvalue').focus()
+		});
+		
+		function modifyTime( jid, v){
+			var int_jid = parseInt(jid);
+			if(isNaN(int_jid)){
+				alert('操作失败，关键ID获得失败！');
+				return false;
+			}
+			var int_v = parseInt(v);
+			if(isNaN(int_v)){
+				alert('应该输入一个数字。');
+				return false;
+			}
+			
+			var url = 'index.php?a=activities&m=4';
+			var data = { ajax:4,mjid:int_jid,mto:int_v };
+			$.get(url,data,function(res){
+				if(res == 1){
+					$('.jid'+int_jid).nextAll('.act-time').children('.tvalue').empty().text(int_v);
+				}else
+					alert(res);
+			},'text');
+		}
+		
+		/**查看某用户**/
+		$('.query_it').click(function(){
+			var mod = $('.scondition:checked').val();
+			var qcondition = $('#sconditionT').val();
+			if(undefined == mod ){
+				$('#sconditionI').html('请选择要查询的形式。');
+				return;
+			}else if(undefined == qcondition || '' == qcondition){
+				$('#sconditionI').html('请填写要查询的关键词。');
+				return ;
+			}
+			
+			var data = { ajax:1};
+			if('snum'==mod)
+				data.snum = qcondition;
+			else if('snam' == mod)
+				data.snam = qcondition;
+			else if('suid' == mod)
+				data.uid = qcondition;
+			else{
+				$('#sconditionI').html('请选择要查询的形式。');
+				return;
+			}
+			var url = 'index.php?a=activities&m=6';
+			
+			$('#sconditionI').html('<img src="static/img/loading.gif" width="19" height="19">正在进行查询……');
+			$.get(url,data,function(res){
+				$('.listbox').empty();
+				$('.listbox').append(res);
+				$('#sconditionI').html('查询完毕！');
+			},'html');
+		});
+	</script>
+</div>
+{include file="footer.htm"}

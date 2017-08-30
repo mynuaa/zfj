@@ -1,0 +1,269 @@
+{include file="header.htm"}
+<div id="main">
+<style type="text/css">
+.required{
+
+}
+input,select{
+line-height: 14px;
+font-size: 14px;
+}
+.style1{
+font-size:14px;
+text-align:center;
+}
+.style1 td{ text-align:center;height:30px;border:1px solid white;overflow:hidden; }
+.Wdate{
+	border:#999 1px solid;
+	height:20px;
+	background:#fff url(datePicker.gif) no-repeat right;
+}
+
+.WdateFmtErr{
+	font-weight:bold;
+}
+.tabel1{
+width:110px;
+}
+input{ font-family: 微软雅黑; }
+</style>
+<script type="text/javascript" src="./static/js/My97DatePicker/WdatePicker.js" ></script>
+<script type="text/javascript" src="./static/js/behaviour.js" ></script>
+<script type="text/javascript" src="./static/js/textarea_maxlen.js" ></script>
+	<div>
+	  <form name="regist_form" method="POST" action="?a=register" onsubmit="return check();" onload = "setTimeout('document.regist_form.reset()',200);" >
+      <table width="960px" class="style1" cellpadding="1" border=0 cellspacing="1" bgcolor="white">
+        <tbody><tr bgcolor="#CBF3FB" width="960">
+          <td colspan="5" style="font-weight:bold;height:40px;"><strong>补全志愿者信息（请尽量完整填写以下信息以便您完成注册志愿者的申请， ＊为必填项目）</strong></td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td rowspan="2" style="width:150px;" class="tabel1" bgcolor="#E7F2FD" >注册信息</td>
+          <td bgcolor="#E7F2FD"  style="width:120px;" width="120" class="required" >学&nbsp;&nbsp;&nbsp;&nbsp;号<span style="color:red;">*</span></td>
+          <td style="text-align:left;width:310px;" width=310 ><input type="text" name="stu_num" id="stu_num"  onkeyup="value=value.replace(/[^\w]/ig,'')"  maxlength="16" /><span id="stu_num_sta" style="color:red;" ></span></td>
+          <td bgcolor="#E7F2FD" width="120" style="width:120px;"  class="required">姓&nbsp;&nbsp;&nbsp;&nbsp;名<span style="color:red;">*</span></td> 
+          <td style="text-align:left;width:310px;"  ><input name="name" id="stu_name" value="" maxlength="32" type="text" /><span id="real_name" class="red" ></span></td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#E7F2FD" class="required">性&nbsp;&nbsp;&nbsp;&nbsp;别<span style="color:red;">*</span></td>
+          <td style="text-align:left;">&nbsp;&nbsp;<label><input type="radio" name="sex" value="1" />&nbsp;男&nbsp;</label>&nbsp;<label><input type="radio" name="sex" value="2" />&nbsp;女&nbsp;</label></td>
+          <td bgcolor="#E7F2FD" class="required">出生日期<span style="color:red;">*</span></td>
+          <td style="text-align:left;"><input name="birthday" type="text" size="10" value="" onfocus="WdatePicker();" /></td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td rowspan="3" bgcolor="#E7F2FD" class="tabel1" >个人基本信息</td>
+          <td bgcolor="#E7F2FD" class="required">联系电话<span style="color:red;">*</span></td>
+		  <td style="text-align:left;"><input name="phone_num" value="" maxlength="24" size="20" type="text" /></td>
+          <td bgcolor="#E7F2FD" class="required">民&nbsp;&nbsp;&nbsp;&nbsp;族<span style="color:red;">*</span></td>
+          <td style="text-align:left;">
+				<select name="nation">
+					<option value="1">汉</option><option value="2">回</option>
+					<option value="3">壮</option><option value="4">满</option>
+					<option value="5">苗</option><option value="6">维吾尔</option>
+					<option value="7">其它</option>
+				</select>
+			</td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#E7F2FD" class="required">年&nbsp;&nbsp;&nbsp;&nbsp;级<span style="color:red;">*</span></td>
+          <td style="text-align:left;">{* start and end year can be relative to current year *}
+		{html_select_date prefix='in_' time=$smarty.now  start_year='-10' display_months=false  display_days=false}</td>
+          <td bgcolor="#E7F2FD">身&nbsp;&nbsp;&nbsp;&nbsp;高&nbsp;</td>
+          <td style="text-align:left;"><input name="height" value="" maxlength="3" size="5" onkeyup="value=value.replace(/[^\d]/g,'')" type="text">&nbsp;cm</td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#E7F2FD" class="required" >学&nbsp&nbsp&nbsp&nbsp院<span style="color:red;">*</span>&nbsp</td>
+          <td style="text-align:left;">
+			<select class="college" name="college">
+				<option value="" >请选择...</option>
+				<option value="1">航空宇航学院</option>
+				<option value="2">能源与动力学院</option>
+				<option value="3">自动化学院</option>
+				<option value="4">电子信息工程学院</option>
+				<option value="5">机电学院</option>
+				<option value="6">材料科学与技术学院</option>
+				<option value="7">民航飞行学院</option>
+				<option value="8">理学院</option>
+				<option value="9">经济与管理学院</option>
+				<option value="10">人文与社会科学学院</option>
+				<option value="11">艺术学院</option>
+				<option value="12">外国语学院</option>
+				<option value="13">航天学院</option>
+				<option value="14">国际教育学院</option>
+				<option value="15">继续教育学院</option>
+				<option value="16">计算机科学与技术学院</option>
+			</select>
+		  </td>
+          <td bgcolor="#E7F2FD">专&nbsp;&nbsp;&nbsp;&nbsp;业&nbsp;</td>
+          <td style="text-align:left;"><input name="major" value="" maxlength="40" size="20" type="text"></td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td rowspan="4" bgcolor="#E7F2FD" class="tabel1" >志愿服务信息</td>
+          <td bgcolor="#E7F2FD" class="required">志愿服务意向<span style="color:red;">*</span></td>
+          <td style="text-align:left;" valign="top">
+		  <span style="float:left;margin:10px 12px;">
+           <label><input type="checkbox" name="intention[]" value="0001" >帮残助弱</label><br>
+		   <label><input type="checkbox" name="intention[]" value="0002" >扶贫济困</label><br>
+		   <label><input type="checkbox" name="intention[]" value="0003" >支教助学</label><br>
+		   <label><input type="checkbox" name="intention[]" value="0004" >环境保护</label><br>
+		   <label><input type="checkbox" name="intention[]" value="0005" >应急救援</label><br>
+		   </span>
+		  <span style="float:left;margin:10px 12px;">
+		   <label><input type="checkbox" name="intention[]" value="0006" >治安防范</label><br>
+		   <label><input type="checkbox" name="intention[]" value="0007" >法律援助</label><br>
+		   <label><input type="checkbox" name="intention[]" value="0008" >便民服务</label><br>
+		   <label><input type="checkbox" name="intention[]" value="0009" >交通协勤</label><br>
+		   <label><input type="checkbox" name="intention[]" value="0010" >医疗卫生</label><br>
+		   		  </span>
+		  <span style="float:left;margin:10px 12px;">
+		   <label><input type="checkbox" name="intention[]" value="0011" >技能培训</label><br>
+		   <label><input type="checkbox" name="intention[]" value="0012" >科普宣教</label><br>
+		   <label><input type="checkbox" name="intention[]" value="0013" >心理咨询</label><br>
+		   <label><input type="checkbox" name="intention[]" value="0014" >文明礼仪宣传</label><br>
+		   <label><input type="checkbox" name="intention[]" value="0015" >大型社会活动</label><br>
+		   		  </span>
+		  <span style="display:block;width:100%;clear:both;margin:10px 12px;">
+		   <label><input type="checkbox" name="intention[]" value="0016" onclick="document.getElementById('intention_more').readOnly=!this.checked;" >其它</label>
+		   </span>
+		   <br>
+		   <textarea id="intention_more" maxlength="120" showremain='intent_remain' name="intention_more" style="width:300px;height:50px;resize:none;margin-top:-5px;" cols="38" readOnly ></textarea>
+		   <br/>
+		   还剩<span id="intent_remain" >120</span>字
+          </td>
+          <td bgcolor="#E7F2FD" class="required" >服务时间<span style="color:red;">*</span></td>
+          <td style="text-align:left;border-width:0;padding:5px;" valign="top">
+            <table cellpadding="0" cellspacing="0" >
+              <tbody border=0 ><tr>
+                <td valign="top" width="50" border=0 >
+				<b>
+					周一<br/>
+					周二<br/>
+					周三<br/>
+					周四<br/>
+					周五<br/>
+					周六<br/>
+					周日<br/>
+				</b>
+                </td>
+                <td valign="top" border=0 >
+				<label><input type="checkbox" name="free_time[]" value="0001" >周一上午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0002" >周一下午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0003" >周一晚上</label><br>
+				<label><input type="checkbox" name="free_time[]" value="0004" >周二上午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0005" >周二下午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0006" >周二晚上</label><br>
+				<label><input type="checkbox" name="free_time[]" value="0007" >周三上午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0008" >周三下午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0009" >周三晚上</label><br>
+				<label><input type="checkbox" name="free_time[]" value="0010" >周四上午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0011" >周四下午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0012" >周四晚上</label><br>
+				<label><input type="checkbox" name="free_time[]" value="0013" >周五上午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0014" >周五下午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0015" >周五晚上</label><br>
+				<label><input type="checkbox" name="free_time[]" value="0016" >周六上午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0017" >周六下午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0018" >周六晚上</label><br>
+				<label><input type="checkbox" name="free_time[]" value="0019" >周日上午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0020" >周日下午</label>&nbsp;
+				<label><input type="checkbox" name="free_time[]" value="0021" >周日晚上</label><br>
+				
+			  <span style="display:block;width:100%;clear:both;margin:0px;text-align:left;">
+				<label><input type="checkbox" name="free_time[]" value="0022" onclick="document.getElementById('free_time_more').readOnly=!this.checked;" >其它</label>
+			</span>	
+			</td>
+              </tr>
+            </tbody></table>
+            <textarea name="free_time_more" maxlength="120" style="width:300px;height:50px;resize:none;margin:0 auto;" showremain="free_remain" id="free_time_more" cols="38" readOnly ></textarea>
+			<br/>
+		   还剩<span id="free_remain" >120</span>字
+          </td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#E7F2FD" class="required">爱好、特长<span style="color:red;">*</span></td>
+          <td colspan="3" style="text-align:left;"><textarea maxlength="120" showremain="hobby_remain" name="hobby" cols="96"></textarea>
+			<br/>
+			还剩<span id="hobby_remain">120</span>字
+			</td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#E7F2FD">主要志愿服务<br>经历</td>
+          <td colspan="3" style="text-align:left;"><textarea maxlength="120" showremain="experi_remain" name="experience" cols="96"></textarea>
+			<br/>
+			还剩<span id="experi_remain">120</span>字
+		  </td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#E7F2FD">受表彰情况</td>
+          <td colspan="3" style="text-align:left;">
+			<textarea name="award" maxlength="120" showremain="award_remain" cols="96"></textarea>
+			<br/>
+			还剩<span id="award_remain">120</span>字
+		  </td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#E7F2FD" class="tabel1" >其它信息</td>
+          <td bgcolor="#E7F2FD">宿&nbsp&nbsp&nbsp&nbsp舍</td>
+          <td style="text-align:left;" colspan="3"><input name="address" value="" maxlength="120" size="100" type="text"></td>
+        </tr>
+              </tbody></table>
+      <table width="960px" border="0" cellspacing="0" cellpadding="5" style="margin-bottom:30px;">
+        <tbody><tr>
+          <td align="center">
+		    <input type="submit" value="[确定]" class="btn" style="border-width:0;background:white;color:black;font-size:15px;cursor:pointer;text-decoration:underline;margin-right:50px;" />
+		    <input type="reset" value="[重置]" style="border-width:0;background:white;color:black;font-size:14px;height:18px;cursor:pointer;line-height:18px;text-decoration:underline;" class="btn" />
+		  </td>
+        </tr>
+      </tbody>
+	 </table>
+	  </form>
+	 </div>
+<script type="text/javascript">
+var REAL_NAME = false;
+function check()
+{
+	if( !REAL_NAME)
+	{
+		return (confirm( '你未通过实名认证，注册后不具有基本操作权限！\n仍要继续吗？'));
+	}else{
+		return true;
+	}
+}
+var pwd_des = $('#password_sta');
+$('#pwd').focus(function(){
+	pwd_des.text('');
+});
+$('#pwd').blur(function(){
+	if($(this).val() == '')
+	pwd_des.text('密码不能少于6位');
+});
+
+jQuery(function($){
+function check_real_name(){
+	var stu_num = $('#stu_num').val();
+	var stu_name = $('#stu_name').val();
+	if( '' != stu_num  && ''!= stu_name){
+		var url = './index.php?a=check_user';
+		var data = { num:stu_num,name:stu_name};
+		$('#real_name').text( '正在进行实名验证. . . ');
+		$.get( url, data, function( res){
+			if( '1' == res )
+			{
+				REAL_NAME = true;
+				$('#real_name').text( '恭喜你通过了实名验证！');
+			} else if( res == '255') {
+				REAL_NAME = false;
+				$('#real_name').text( '你的账号尚未绑定学号，请退出后用教务处账号重新登录以获取信息。');
+			}
+			else {
+				REAL_NAME = false;
+				$('#real_name').text( '很抱歉你未能通过实名认证，请仔细核对你的姓名学号或联系校青协。');
+			}
+		});
+	}
+}
+$('#stu_num').change(check_real_name);
+$('#stu_name').change(check_real_name);
+});
+</script>
+</div>
+{include file="footer.htm"}

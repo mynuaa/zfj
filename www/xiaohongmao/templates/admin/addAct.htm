@@ -1,0 +1,102 @@
+{include file="header.htm"}
+<style type="text/css">
+#info_msg{
+width: 100%;
+text-align: center;
+color:red;
+font-size:28px;
+line-height:30px;
+margin:15px auto;
+}
+#add_act{
+width: 800px;
+margin-left:12px;
+}
+#add_act div{
+float:none;
+font-size:14px;
+}
+.act-form p{
+margin:10px auto;
+}
+.act-form{
+margin-left:10px;
+}
+#ct{ width:810px;float:left;margin-top:10px; }
+</style>
+<script type="text/javascript" src="./static/js/My97DatePicker/WdatePicker.js" ></script>
+{* 编辑器需要的JS *}
+<script type="text/javascript" src="./static/kindeditor/kindeditor-min.js"></script>
+<script type="text/javascript" src="./static/kindeditor/lang/zh_CN.js"></script>
+<script type="text/javascript" >
+	var hasInput = false;
+	$(function() {
+		var editor = KindEditor.create('textarea[name="content"]',{
+					width : '700px',
+					height : '100px',
+					items:EDITOR_ITEMS,
+					afterFocus : function(){ if(!hasInput) editor.text('');hasInput=true; }
+				});
+	});
+</script>
+{* 编辑器需要的JS *}
+<div id="main">
+	{include file="leftmenu.htm"}
+	<div id="ct">
+		{if $info_msg}
+		<div id="info_msg">{$info_msg}</div>
+		{/if}
+		<div id="add_act">
+			<p style="background:#cbf3fb;height:30px;line-height:30px;text-indent:10px;font-famaliy:微软雅黑;font-size:16px;">添加活动</p>
+			<form action="" method="POST">
+			<div class="act-form" >
+				<p>
+					<span width="85" >活动承办方：</span>
+					<span width="620" >{html_options name=hoster options=$HOSTER_LI }</span>
+					<span>活动类型：</span>
+					<span>{html_options name="type" options=$INTENTION_NAMES }</span>
+					<span>活动分组：</span>
+					<span>{html_options name="group" id="groupselect" options=$ACTIVITE_GROUP }</span>
+					<span><input type="text" id="newgroupinput" name="n_group_name" /></span>
+				</p>
+				<p>
+					<span>活动标题：</span>
+					<span><input type="text" name="title" size="25" maxlength="30" /></span>
+					<span>活动地点：</span>
+					<span><input type="text" name="place" size="25" maxlength="30" /></span>
+					<span>活动时长：</span>
+					<span><input type="text" name="time_last" size="3" maxlength="6" onkeyup="value=value.replace(/[^\d]/g,'');" /> 小时</span>
+				</p>
+				<p>
+					<span>活动开始时间：</span>
+					<span><input type="text" name="time_beg" size="10" onfocus="WdatePicker();" /></span>
+
+					<span>活动结束时间：</span>
+					<span><input type="text" name="time_end" size="10" onfocus="WdatePicker();" /></span>
+					<span>活动报名截止时间：</span>
+					<span><input type="text" name="apply_end" size="10" onfocus="WdatePicker();" /></span>
+				</p>
+				<p >
+					<span>活动简介：</span>
+					<div style="margin-top:15px;" >
+						<textarea type="text" name="content"  style="width:700px;height:100px;"  /><span style="white-space:nowrap;font-size:16px;font-family:'Microsoft YaHei';"><strong>[请详细说明服务对象、内容、形式，活动负责人联系方式及其它注意事项。]</strong></span></textarea>
+					</div>
+				</p>
+				<p style="margin-left:280px;">
+					<span><input type="submit" value="提交" class="btn" /></span>
+					<span><input type="reset"  value="重置" class="btn" /></span>
+				</p>
+			</p>
+			</form>
+		</div>
+	</div>
+	<script type="text/javascript">
+		$('#groupselect').change(function(){
+			if( $(this).val() == 'newgroup')
+				$('#newgroupinput').show();
+			else
+				$('#newgroupinput').hide();
+		});
+	</script>
+</div>
+{include file="footer.htm"}

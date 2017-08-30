@@ -1,0 +1,61 @@
+{include file="header.htm"}
+<style type="text/css">
+#ct div{
+	float:none;
+}
+.title-cont{
+	background:#CBF3FB;
+	font-size:1.2em;
+	font-weight:bold;
+	height:22px;
+	text-align:center;
+	margin-top:10px;
+	margin-bottom:10px;
+	padding:10px 0;
+}
+.v-content{
+	margin:10px 0px ;
+	background:#EDF3F3;
+	padding:20px 15px;
+	width:780px;
+}
+.v-describe{
+	padding:5px 0;
+	text-align:center;
+}
+.v-reply{
+	margin:8px 0;
+	padding:12px 10px;
+	width:950px;
+	background:#FFFFFF;
+}
+</style>
+<div id='main'>
+	{include file="leftmenu.htm"}
+	<div id="ct">
+		<div  class="title-cont" >
+			<span class="title">{$V['title']}</span>
+		</div>
+		<div class="v-describe" >
+			<span class="v-time" >发布时间：</span><span>{$V['time']}</span>
+			<span class="v-owner" >发布者：</span><span>{$V['name']}</span>
+		</div>
+		<div class="v-content">
+			{$V['content']}
+		</div>
+		<hr width="700" color="#AAAAAA" />
+		<div class="v-reply">
+		{if $V['reply']}
+			<div>
+				发布时间：{$V['time']}
+			</div>
+			<div class="v-content" style="min-height:0;">
+				{$V['reply']}
+			</div>
+		{else}
+			<p>还没有回复。</p>
+		{/if}
+		</div>
+	</div>
+</div>
+{include file="footer.htm"}

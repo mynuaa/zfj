@@ -1,0 +1,7 @@
+<div id="lm" class="clear-after">
+	<ul class=".clear-after">
+		{foreach $leftmenu as $key=>$li}
+		<li><span {if $key eq $m}class="over"{/if} ><a href="index.php?a={$a}&m={$key}">{$li}</a></span></li>
+		{/foreach}
+	</ul>
+</div>

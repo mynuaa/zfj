@@ -1,0 +1,87 @@
+{include file="header.htm"}
+<div id='main'>
+<style type="text/css">
+.title{
+	text-align:left;
+	width:300px;
+	float:left;
+}
+#ct{ width:800px; }
+.title a{ color:black; }
+.n-list li{ 
+	margin:5px 0;
+	padding:5px 0 5px 13px; 
+	height:22px;
+	clear:both;
+	line-height:22px;
+	overflow:hidden;
+}
+.n-list{
+	font-size:14px;
+	opacity: 0.75;
+	filter: alpha(opacity=75);
+}
+.n-list .ctrl{
+	float:right;
+	margin-right:15px;
+}
+.n-list .ctrl a{
+	color:#4444EE;
+}
+.nt-list{
+	margin:10px 10px;
+	width:810px;
+}
+#ct{ width:810px;float:left; }
+.time{
+	float:right;
+	height:22px;
+	margin-right:10px;
+}
+</style>
+	{include file="leftmenu.htm"}
+	<div id="ct">
+		<div class="nt-list">
+			<div style="background:#cbf3fb;width:810px;height:30px;line-height:30px;text-indent:10px;font-famaliy:微软雅黑;font-size:16px;">
+				<span>公告&动态列表</span>
+				<span>
+					<select name='type' onchange='window.location="?a=notice&type="+this.value;'>
+						<option value='0'>公告</option>
+						<option value='1' {if $type==1}selected='selected'{/if}>往期回顾</option>		
+					</select>
+				</span>
+			</div>
+			<ul class="n-list clear-after" >
+				{foreach $nlist as $k=>$n}
+					<li {if $k+1 is even}class="unusual"{/if} >
+					<span class="title"><a title="{$n['title']}" href="?a=notice&nid={$n['nid']}">{$n['title']}</a></span>
+					<span class="time">{$n['time']}</span>
+					{if $user['adminid'] eq 9}
+						<span class="ctrl"><a href="?a=notice&nid={$n['nid']}&del=1" onclick="return confirm('确认删除？\n此操作不可恢复！')">删除</a></span>
+						<span class="ctrl"><a href="?a=notice&nid={$n['nid']}&edit=1">编辑</a></span>
+						<span class="ctrl"><a href="?a=notice&nid={$n['nid']}&top=1">置顶</a></span>
+						{if $n['priority'] neq 0}
+						<span class="ctrl">+{$n['priority']}<a href="?a=notice&nid={$n['nid']}&notop=1">取消置顶</a></span>
+						{/if}
+					{/if}
+					</li>
+				{foreachelse}
+					没有公告&动态！
+				{/foreach}
+			</ul>
+			<p style="margin:20px auto;text-align:center;" >
+				<span style="margin-left:100px;">
+					<a style="color:gray;" {if $pageno > 1} href="?a=notice&type={$type}&p={$pageno-1}" {/if} >上一页</a>
+					<span style="margin:0 10px;">当前第 {$pageno} 页  共 {$totalpage} 页</span>
+					<a  style="color:gray;" {if $pageno < $totalpage} href="?a=notice&type={$type}&p={$pageno+1}" {/if}>下一页</a>
+				</span>
+				<span style="display:none;" >
+					<input id="baseUrl" type="text" hidden value="?a=notice&type={$type}&p=" >
+					<input id="totalPageNum" type="text" hidden value="{$totalpage}" >
+				</span>
+				<span style="float:right;margin:0 10px 0 0;">跳到第<input type="text" id="gotoPage" name="p" style="width:30px;" />页<input type="submit" value="确定" onclick="gotoPage();" /></span>
+			</p>
+		</div>
+	</div>
+</div>
+{include file="footer.htm"}

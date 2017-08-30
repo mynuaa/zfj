@@ -1,0 +1,122 @@
+{include file="header.htm"}
+<div id="main">
+<style type="text/css">
+.Wdate{
+	border:#999 1px solid;
+	height:20px;
+	background:#fff url(datePicker.gif) no-repeat right;
+}
+
+.WdateFmtErr{
+	font-weight:bold;
+	color:red;
+}
+#lm{
+display:inline-block;
+*display:inline;*zoom:1;
+}
+#rm table{
+margin:0 auto;
+}
+#rm td{ text-align:center;border:1px solid white; }
+#rm { width:780px;float:left;margin-left:10px;padding-left:10px; }
+
+</style>
+<script type="text/javascript" src="./static/js/My97DatePicker/WdatePicker.js" ></script>
+{include file="leftmenu.htm"}
+<div id="rm">
+	  <form name="regist_form" method="POST" action="?a=selfinfo&m=3" onsubmit="check();" >
+      <table width="840" border="0" cellpadding="2" cellspacing="1" bgcolor="white">
+        <tbody>
+		<tr bgcolor="#CBF3FB" width="100%">
+          <td colspan="5" style="font-weight:bold;height:40px;">用户组：{$ADMIN_NAMES[$_user['adminid']]}</td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td rowspan="3"  width="120"  bgcolor="#e7f2fd">注册信息</td>
+          <td bgcolor="#e7f2fd" width="120" class="required" >学&nbsp;&nbsp;&nbsp;&nbsp;号<span style="color:red;">*</span></td>
+          <td style="text-align:left;" width="210" >{$_user['stu_num']}</td>
+          <td bgcolor="#e7f2fd" width="120" class="required">姓&nbsp;&nbsp;&nbsp;&nbsp;名<span style="color:red;">*</span></td> 
+          <td style="text-align:left;" width="210" >{$_user['name']}</td>
+        </tr>
+        <tr bgcolor="#EDEFFE" height="20">
+          <td bgcolor="#e7f2fd" >用户等级</td>
+          <td style="text-align:left;" id="star_bar_area" >{$_user['act_time']}</td>
+          <td bgcolor="#e7f2fd" >用户积分</td>
+          <td style="text-align:left;" align="center" >{$_user['act_time']} 小时</td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd" class="required">性&nbsp;&nbsp;&nbsp;&nbsp;别<span style="color:red;">*</span></td>
+          <td style="text-align:left;">&nbsp;&nbsp;{if $_user['sex'] == 1}男{else}女{/if}</td>
+          <td bgcolor="#e7f2fd" class="required">出生日期<span style="color:red;">*</span></td>
+          <td style="text-align:left;"><input name="birthday" type="text" size="10" value="{$_user['birthday']}" onfocus="WdatePicker();" /></td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td rowspan="3" bgcolor="#e7f2fd">个人基本信息</td>
+          <td bgcolor="#e7f2fd" class="required">联系电话<span style="color:red;">*</span></td>
+		  <td style="text-align:left;"><input name="phone_num" value="{$_user['phone_num']}" maxlength="24" size="20" type="text" /></td>
+          <td bgcolor="#e7f2fd" class="required">民&nbsp;&nbsp;&nbsp;&nbsp;族<span style="color:red;">*</span></td>
+          <td style="text-align:left;">
+				<select name="nation" selected="0004">
+					{html_options options=$nation_option selected=$_user['nation'] }
+				</select>
+			</td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd" class="required">年&nbsp;&nbsp;&nbsp;&nbsp;级<span style="color:red;">*</span></td>
+          <td style="text-align:left;">{* start and end year can be relative to current year *}{$_user['grade']}</td>
+          <td bgcolor="#e7f2fd">身&nbsp;&nbsp;&nbsp;&nbsp;高&nbsp;</td>
+          <td style="text-align:left;"><input name="height" value="{$_user['height']}" maxlength="3" size="5"onkeyup="value=value.replace(/[^\d]/g,'')" type="text">&nbsp;cm</td></tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd" class="required" >学&nbsp&nbsp&nbsp&nbsp院<span style="color:red;">*</span>&nbsp</td>
+          <td style="text-align:left;">
+			<select class="college" name="college">
+				{html_options options=$college_option selected=$college_selected }
+			</select>
+		  </td>
+		  <td bgcolor="#e7f2fd">专&nbsp;&nbsp;&nbsp;&nbsp;业&nbsp;</td>
+          <td style="text-align:left;"><input name="major" value="{$_user['major']}" maxlength="40" size="20" type="text"></td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td rowspan="4" bgcolor="#e7f2fd">志愿服务信息</td>
+          <td bgcolor="#e7f2fd" class="required">志愿服务意向<span style="color:red;">*</span></td>
+          <td style="text-align:left;" valign="top">
+		  {html_checkboxes name=intention  checked=$intention_checked options=$intention_option separator="<br />"}
+		   <label><input type="checkbox" {if in_array( 17, $free_time_selected )} checked {/if}  name="intention[]" value="17" onclick="document.getElementById('intention_more').readOnly=!this.checked;" >其它</label><br/>
+		   <textarea id="intention_more" name="intention_more" cols="38" style="width:200px;height:50px;resize:none;margin:0 auto;" readOnly >{$_user['intention_more']}</textarea>
+          </td>
+          <td bgcolor="#e7f2fd" class="required" >服务时间<span style="color:red;">*</span></td>
+          <td style="text-align:left;" valign="top">
+				{html_checkboxes name=free_time checked=$free_time_checked options=$free_time_option separator="<br />"}
+				<label><input type="checkbox"  {if in_array( 22, $free_time_selected )} checked {/if}  name="free_time[]" value="22" onclick="document.getElementById('free_time_more').readOnly=!this.checked;" />其它</label><br/>
+				<textarea name="free_time_more" id="free_time_more" style="width:200px;height:50px;resize:none;margin:0 auto;" cols="38" readOnly >{$_user['free_time_more']}</textarea>
+          </td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd" class="required">爱好、特长<span style="color:red;">*</span></td>
+          <td colspan="3" style="text-align:left;"><textarea name="hobby" cols="90" >{$_user['hobby']}</textarea></td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd">主要志愿服务<br>经历</td>
+          <td colspan="3" style="text-align:left;"><textarea name="experience" cols="90" >{$_user['experience']}</textarea></td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd">受表彰情况</td>
+          <td colspan="3" style="text-align:left;"><textarea name="award" cols="90">{$_user['award']}</textarea></td>
+        </tr>
+        <tr bgcolor="#EDEFFE">
+          <td bgcolor="#e7f2fd">其它信息</td>
+          <td bgcolor="#e7f2fd">宿&nbsp&nbsp&nbsp&nbsp舍</td>
+          <td style="text-align:left;" colspan="3"><input name="address" value="{$_user['address']}" maxlength="128" size="100" type="text"></td>
+        </tr>
+              </tbody></table>
+      <table width="98%" border="0" cellspacing="0" cellpadding="5">
+        <tbody><tr>
+          <td align="center">
+		    <input type="submit" class="btn" value="保存" />
+		  </td>
+        </tr>
+      </tbody></table>
+	  </form>
+</div>
+</div>
+{include file="footer.htm"}

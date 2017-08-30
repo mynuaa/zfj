@@ -72,4 +72,9 @@ return [
         'db_pass' => '2147483647',
         'db_name' => 'myauth',
     ],
+    'xiaohongmao' => [
+        'db_user' => 'root',
+        'db_pass' => '2147483647',
+        'db_name' => 'volunteer',
+    ],
 ];

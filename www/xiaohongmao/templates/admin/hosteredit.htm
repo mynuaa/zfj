@@ -1,0 +1,51 @@
+{include file="header.htm"}
+<div id="main">
+{include file="leftmenu.htm"}
+<div id="ct">
+<style type="text/css">
+	#ct{ width:800px;padding-left:10px;float:left; }
+	.manage-info{ margin:40px auto 0 100px;font-size:14px;line-height:16px; }
+	.manage-info span{ display:inline-block;min-width:160px;_width:160px;padding:5px 0; }
+	.info{ font-size:0.9em;color:red; }
+</style>
+	<div class="manage-info">
+		<span class="info">选择要修改的项目，然后在编辑框进行修改，每次只能修改 1 项内容。</span>
+		{if !empty($hoster_info)}
+	<form method="POST" action=""  onsubmit="return checkEdit();">
+		<p>
+			<span>组织者ID：</span><span>{$hoster_info['hoster_id']}</span>
+		</p>
+		<p>
+			<span><label><input type="radio" onchange="S[0]= this.checked;" name="modify" value="1" />组织名称： </label></span>
+			<span><input type="text" name="hoster_name" value="{$hoster_info['hoster_name']}" /></span>
+		</p>
+		<p>
+			<span><label><input type="radio" onchange="S[1]= this.checked;" name="modify" value="2" />管理帐号UID：</label></span>
+			<span><input type="text" name="manage_uid"  value="{$hoster_info['uid']}" /></span>
+		</p>
+		<p>
+			<span><label><input type="radio"  onchange="S[2]= this.checked;" name="modify" value="3" />管理者名字：</label></span>
+			<span><input type="text" name="manage_name"  value="{$hoster_info['name']}" /></span>
+		</p>
+		<p>
+			<span></span><span><input type="submit" class="btn" /></span>
+		</p>
+	</form>
+		{/if}
+		<p class="info" >{if $info} {$info} {/if}</p>
+	</div>
+</div>
+<script type="text/javascript">
+	var S = [ 0,0,0];
+	function checkEdit()
+	{
+		if( !(S[0] | S[1] | S[2]))
+		{
+			alert( '请单选要修改的项目！');
+			return false;
+		}
+	}
+
+</script>
+</div>
+{include file="footer.htm"}

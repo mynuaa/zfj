@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="Author" content="纸飞机技术部" />
+		<title>{$title}</title>
+
+		{foreach $files['css'] as $url}
+		<link rel="stylesheet" type="text/css" href="./static/css/{$url}.css" />
+		{/foreach}
+		{foreach $files['js'] as $url}
+		<script type="text/javascript" src="./static/js/{$url}.js" ></script>
+		{/foreach}
+	</head>
+	<body>
+<div id="ct_main">
+<div id="main">
+<style type="text/css" >
+	div#logform{
+		float:none;
+		position:absolute;
+		width:400px;
+		margin:100px auto auto 690px;
+	}
+	#logform div{
+		float:none;
+	}
+	div.log_btn{
+	margin:10px auto 0 auto;
+	padding:0px;
+	padding-left:20px;
+	}
+	#login_bg{
+		width:960px;
+		height:420px;
+		margin-top:10px;
+		background:url('./static/img/login/bg.png');
+		background-repeat:no-repeat;
+		background-position:0px 0px;
+		padding-top:120px;
+	}
+	#regist_btn{
+		position:absolute;
+		margin-top:25px;
+		margin-left:835px;
+		border:none;
+	}
+</style>
+	<div class="dt" id="login_bg" >
+		<a href="/sso/?page=login&redirect_uri=L3hpYW9ob25nbWFvLw==" id="regist_btn" ><img src="./static/img/login/regist_btn.png" border=0 /></a>
+		<div id="logform" class="logform" >
+			<form method="POST" action="./index.php?a=login">
+				<div class="input-wrap" style="margin-top:40px;" ><label>请在这里输入纸飞机帐号</label><input type="text" name="username"  class="input-text" /></div>
+				<div class="input-wrap" ><label>请在这里输入密码</label><input type="password" name="password"  class="input-text" /></div>
+				<div class="log_btn" >
+					<input type="image" src="./static/img/login/login_btn.png" /> 
+					<a  href="/member.php?mod=logging&action=login&lostpasswd=yes" style="text-align:center;padding-top:10px;height:32px;margin:5px 0 0 50px ;"><img src="./static/img/login/find_my_pwd.png" /></a></div>
+			</form>
+		</div>
+	</div>
+<script type="text/javascript" >
+$('.input-text').focus(function(){
+	$(this).css('background-position', '0 0');
+});
+$('.input-text').blur(function(){
+	$(this).css('background-position', '0 51px');
+	if($(this).val() != ""){
+		$(this).prev('label').empty()
+	}
+});
+</script>
+</div>
+{include file="footer.htm"}

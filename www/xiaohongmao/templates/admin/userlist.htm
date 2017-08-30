@@ -1,0 +1,67 @@
+{include file="header.htm"}
+<div id="main">
+<style type="text/css">
+	.user-list{ margin:5px 0 0 5px;font-size:13px; }
+	#ct{ float:left;width:810px; }
+	.user-list td{ text-align:center; }
+	a.reset-psw{ font-size:12px; }
+</style>
+{include file="leftmenu.htm"}
+<div id="ct">
+<div style="margin:0 auto;width:800px;">
+	<table class="user-list" border=0 width="800" align="center" >
+		<tbody>
+			<tr height="35" style="font-size:14px;font-weight:bold;" ><td width="80">用户ID</td><td width="140">学号</td><td width="120">用户姓名</td><td width="80" >积分</td><td width="200" >学 院</td><td width="75">用户组</td><td width="80px" >操作</td></tr>
+			{foreach $list as $k=>$v}
+			<tr height="30" {if $k is even}class="unusual"{/if}  ><td class="uid" width="80">{$v['uid']}</td><td width="140">{$v['stu_num']}</td><td width="120"><a target="_blank" href="./index.php?a=user&uid={$v['uid']}">{$v['name']}</a></td><td width="80" >{$v['act_time']}</td><td width="130" >{$COLLEGE_NAMES[$v['college']]}</td><td width="75">{$toNAME[$v['adminid']]}</td><td><a href="./index.php?a=user&uid={$v['uid']}&del=1" onclick="return confirm( '确认删除此用户？\n操作不可恢复！');" class="method delete-user" >删除此用户</a></td></tr>
+			{foreachelse}
+				没有内容！
+			{/foreach}
+		</tbody>
+		<tfoot>
+			<tr>
+				<td colspan="7">
+				<p style="float:none;margin:20px auto;text-align:center;" >
+					<span style="margin-left:100px;">
+						<a style="color:gray;" {if $pageno > 1} href="./index.php?a=user&p={$pageno-1}" {/if} >上一页</a>
+						<span style="margin:0 10px;">当前第 {$pageno} 页  共 {$totalpage} 页</span>
+						<a  style="color:gray;" {if $pageno < $totalpage} href="./index.php?a=user&p={$pageno+1}" {/if}>下一页</a>
+					</span>
+					<span style="display:none;" >
+						<input id="baseUrl" type="text" hidden value="./index.php?a=user&p=" >
+						<input id="totalPageNum" type="text" hidden value="{$totalpage}" >
+					</span>
+					<span style="float:right;margin:0 10px 0 0;">跳到第<input type="text" id="gotoPage" name="p" style="width:30px;" />页<input type="submit" value="确定" onclick="gotoPage();" /></span>
+				</p>
+				</td>
+			<tr>
+		</tfoot>
+	</table>
+	</div>
+</div>
+<script type="text/javascript">
+	$('.reset-psw').click(function(){
+		if( !confirm( '确认要重置该用户密码？\n 该用户密码将会被重置为:\nmynuaa')){
+			return false;
+		}
+		var thisDOM = $(this);
+		var uid = thisDOM.parent().prevAll('.uid').text();
+		uid = parseInt( uid);
+		if( isNaN( uid)){
+			alert( '选择用户失败！请尝试刷新页面或更换浏览器！');
+			return false;
+		}
+
+		var url = 'index.php?a=user&ajax=resetpsw';
+		var data = { 'uid':uid };
+		$.get( url,data,function( res){
+			if( '1' == res){
+				alert( '重置成功！');
+			}else{
+				alert( res);
+			}
+		},'text');
+	});
+</script>
+</div>
+{include file="footer.htm"}

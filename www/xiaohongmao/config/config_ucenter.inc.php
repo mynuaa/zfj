@@ -1,0 +1,22 @@
+<?php
+
+$mynuaa_config_all = require '/www/config_all.php';
+
+define('UC_CONNECT', 'mysql');
+define('UC_DBHOST', $mynuaa_config_all['db_host']);
+define('UC_DBUSER', $mynuaa_config_all['discuz']['db_user']);
+define('UC_DBPW', $mynuaa_config_all['discuz']['db_pass']);
+define('UC_DBNAME', $mynuaa_config_all['discuz']['db_name']);
+define('UC_DBCHARSET', $mynuaa_config_all['db_charset']);
+define('UC_DBTABLEPRE', $mynuaa_config_all['discuz']['db_tablepre']);
+define('UC_DBCONNECT', '0');
+
+define('UC_KEY', '123456');
+
+define('UC_API', $mynuaa_config_all['uc_api']);
+define('UC_CHARSET', 'utf-8');
+define('UC_IP', '');
+define('UC_APPID', '3');
+define('UC_PPP', '20');
+
+define('COOKIE_NAME', '736919225');

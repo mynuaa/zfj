@@ -1,0 +1,51 @@
+{include file="header.htm"}
+<style type="text/css">
+#ct div{
+	float:none;
+}
+.v-content{
+	width:80%;
+	margin:15px 5px;
+}
+.v-describe{
+	padding:5px 0;
+}
+.reply-edit{
+	margin:10px 0;
+}
+</style>
+<div id='main'>
+	{include file="leftmenu.htm"}
+	<div id="ct">
+		<div>
+			<span class="title">{$V['title']}</span>
+		</div>
+		<div class="v-describe" >
+			<span class="v-time" >发布时间：</span><span >{$V['time']}</span>
+			<span class="v-owner" >发布者：</span><span >{$V['name']}</span>
+		</div>
+		<div class="v-content">
+			{$V['content']}
+		</div>
+		<hr width="700" color="#AAAAAA" />
+		<form method="POST" action="" >
+		<div class="reply-edit"><textarea name="content"  style="width:700px;height:100px;" >{if $V['reply']}  {$V['reply']}  {/if}</textarea></div>
+		<div ><input type="submit" class="btn" ></div>
+		</form>
+	</div>
+
+{* 编辑器需要的JS *}
+<script type="text/javascript" src="./static/kindeditor/kindeditor-min.js"></script>
+<script type="text/javascript" src="./static/kindeditor/lang/zh_CN.js"></script>
+<script type="text/javascript" >
+	$(function() {
+		var editor = KindEditor.create('textarea[name="content"]',{
+					width : '700px',
+					height: '100px',
+					items:EDITOR_ITEMS
+				});
+	});
+</script>
+{* 编辑器需要的JS *}
+</div>
+{include file="footer.htm"}

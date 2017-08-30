@@ -1,0 +1,15 @@
+{assign var=title value="操作提示"}
+{include file="header.htm"}
+<meta http-equiv="refresh" content="{$WAIT_TIME};url={$URL}" />
+<div id="main">
+	<div class="dt">
+		<div class="error">
+			<p class="cont-title" style="width:430px;color:black;font-size:14px;line-height:30px;text-align:left;">系统提示：</p>
+			<div class="mention">
+				<p>{$MSG}</p>
+				<p><a href="{$URL}" >[ 点击进行跳转 ]</a></p>
+			</div>
+		</div>
+	</div>
+</div>
+{include file="footer.htm"}

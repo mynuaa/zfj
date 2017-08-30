@@ -1,0 +1,70 @@
+{include file="header.htm"}
+<div id='main'>
+<style type="text/css">
+.title{
+	text-align:left;
+	width:300px;
+	float:left;
+}
+#ct{ width:800px; }
+.title a{ color:black; }
+.n-list li{ 
+	margin:5px 0;
+	padding:5px 0 5px 13px; 
+	height:22px;
+	line-height:22px;
+	overflow:hidden;
+}
+.n-list li a{
+
+}
+.n-list{
+	font-size:14px;
+	opacity: 0.75;
+	filter: alpha(opacity=75);
+}
+.nt-list{
+	margin:10px 10px;
+	width:810px;
+}
+#ct{ width:810px;float:left; }
+.time{
+	float:right;
+	margin-right:10px;
+}
+</style>
+	{include file="leftmenu.htm"}
+	<div id="ct">
+		<div class="nt-list">
+			<div style="background:#cbf3fb;width:810px;height:30px;line-height:30px;text-indent:10px;font-famaliy:微软雅黑;font-size:16px;">
+				<span>公告&动态列表</span>
+				<span>
+					<select name='type' onchange='window.location="./index.php?a=notice&type="+this.value;'>
+						<option value='0'>公告</option>
+						<option value='1' {if $type==1}selected='selected'{/if}>往期回顾</option>		
+					</select>
+				</span>
+			</div>
+			<ul class="n-list clear-after" >
+				{foreach $nlist as $k=>$n}
+					<li {if $k+1 is even}class="unusual"{/if} ><span class="title"><a  title="{$n['title']}" href="./index.php?a=notice&nid={$n['nid']}">{$n['title']}</a></span><span class="time">{$n['time']}</span></li>
+				{foreachelse}
+					没有公告！
+				{/foreach}
+			</ul>
+			<p style="margin:20px auto;text-align:center;" >
+				<span style="margin-left:100px;">
+					<a style="color:gray;" {if $pageno > 1} href="./index.php?a=notice&type={$type}&p={$pageno-1}" {/if} >上一页</a>
+					<span style="margin:0 10px;">当前第 {$pageno} 页  共 {$totalpage} 页</span>
+					<a  style="color:gray;" {if $pageno < $totalpage} href="./index.php?a=notice&type={$type}&p={$pageno+1}" {/if}>下一页</a>
+				</span>
+				<span style="display:none;" >
+					<input id="baseUrl" type="text" hidden value="./index.php?a=notice&type={$type}&p=" >
+					<input id="totalPageNum" type="text" hidden value="{$totalpage}" >
+				</span>
+				<span style="float:right;margin:0 10px 0 0;">跳到第<input type="text" id="gotoPage" name="p" style="width:30px;" />页<input type="submit" value="确定" onclick="gotoPage();" /></span>
+			</p>
+		</div>
+	</div>
+</div>
+{include file="footer.htm"}
