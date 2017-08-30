@@ -20,6 +20,13 @@ fi
 NODE_IMAGE="node"
 NODE_TAG="latest"
 
+PREVIOUS_DOCKER_ID=`docker ps -f name=mynuaa_node -q`
+if [[ "$PREVIOUS_DOCKER_ID" != "" ]]
+then
+    echo "Stopping previous docker image "$PREVIOUS_DOCKER_ID
+    docker stop mynuaa_node && docker rm mynuaa_node
+fi
+
 docker run --rm \
     --name mynuaa_node \
     --net test.my.nuaa.edu.cn \
@@ -28,5 +35,6 @@ docker run --rm \
     -v $DIR/hosts:/etc/hosts \
     -v $DIR/www:/www \
     -v $DIR/npm-cache:/root/.npm \
+    -e YARN_CACHE_FOLDER=///root/.npm \
     $NODE_IMAGE:$NODE_TAG \
     bash -c "$@"
