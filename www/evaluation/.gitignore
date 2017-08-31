@@ -1,0 +1,9 @@
+/vendor
+/node_modules
+.env
+.buildpath
+.project
+.settings
+/public/photos
+/storage
+composer.lock

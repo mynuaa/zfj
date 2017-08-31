@@ -35,7 +35,7 @@ echo "  1. 停止并销毁 mynuaa_nginx 容器"
 echo "  2. 停止并销毁 mynuaa_php 容器"
 echo "  3. 停止并销毁 mynuaa_db 容器"
 echo "  4. 停止并销毁 mynuaa_mc 容器"
-echo "  5. 询问是否删除 $MARIADB_IMAGE:$MARIADB_TAG, $PHP_IMAGE:$PHP_TAG, $NGINX_IMAGE:$NGINX_TAG, $MC_IMAGE:$MC_TAG 几个镜像"
+echo "  5. 询问是否删除 $MARIADB_IMAGE:$MARIADB_TAG, $PHP_IMAGE:$PHP_TAG, $NGINX_IMAGE:$NGINX_TAG, $MC_IMAGE:$MC_TAG, $NODE_IMAGE:$NODE_TAG, $COMPOSER_IMAGE:$COMPOSER_TAG 几个镜像"
 echo "此脚本并非完全销毁: 存在于本机的代码与配置文件依旧会保留, 可以通过 create-docker.sh 重新创建运行环境."
 echo ""
 
@@ -73,7 +73,7 @@ echo -e "成功.\n"
 # =============================================================================
 
 echo "是否要删除 $MARIADB_IMAGE:$MARIADB_TAG, $PHP_IMAGE:$PHP_TAG, $NGINX_IMAGE:$NGINX_TAG, $MC_IMAGE:$MC_TAG 几个镜像?"
-echo "注意: 你的其它基于这几个镜像的项目会受影响!"
+echo "注意: 在纸飞机的项目以外，你的所有基于这几个镜像的项目都会受影响!"
 echo ""
 
 show_input "如果要删除，请输入小写的 'clearall' 并按下回车, 其余输入将放弃删除操作."

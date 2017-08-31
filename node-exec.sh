@@ -20,15 +20,15 @@ fi
 NODE_IMAGE="node"
 NODE_TAG="latest"
 
-PREVIOUS_DOCKER_ID=`docker ps -f name=mynuaa_node -q`
+PREVIOUS_DOCKER_ID=`docker ps -f name=mynuaa_node_exec -q`
 if [[ "$PREVIOUS_DOCKER_ID" != "" ]]
 then
     echo "Stopping previous docker image "$PREVIOUS_DOCKER_ID
-    docker stop mynuaa_node && docker rm mynuaa_node
+    docker stop mynuaa_node_exec && docker rm mynuaa_node_exec
 fi
 
 docker run --rm \
-    --name mynuaa_node \
+    --name mynuaa_node_exec \
     --net test.my.nuaa.edu.cn \
     --ip 172.30.121.6 \
     -p 8080:8080 \

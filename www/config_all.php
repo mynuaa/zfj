@@ -46,6 +46,14 @@ return [
         'db_name' => 'discuz',
         'db_tablepre' => '`discuz`.ucenter_',
     ],
+    'evaluation' => [
+        'db_user' => 'root',
+        'db_pass' => '2147483647',
+        'db_name' => 'evaluation',
+        'key' => 'YIPdO0SdvKByuCSG2IvtlNkQfM6NZJpb',
+        'cipher' => 'AES-256-CBC',
+        'cache_driver' => 'memcached'
+    ],
     'mall' => [
         'db_user' => 'root',
         'db_pass' => '2147483647',
