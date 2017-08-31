@@ -12,13 +12,24 @@
 
 ## Docker 安装
 
-### Windows、Mac 用户
+### Windows 用户
 
 > 下载链接及更详细的说明请点击 [这里](http://get.daocloud.io/#install-docker-for-mac-windows)。
 
 Windows 版本必须满足 Windows 10 64 位，且开启 Hyper-V。
 
-Hyper-V 是微软原生的虚拟化技术，占用资源更少，而且所有 VMWare 和 VirtualBox 支持的系统 Hyper-V 均可以完美支持，**但请注意 Hyper-V 与 VMWare 和 VirtualBox 均不兼容，因此如果老师强制要求使用后两款软件，或者你的系统不是 Windows 10 64 位，请不要开启 Hyper-V，可以使用 Docker Toolbox 来代替，或者不使用 Docker。**
+Hyper-V 是微软原生的虚拟化技术，占用资源更少，而且所有 VMWare 和 VirtualBox 支持的系统 Hyper-V 均可以完美支持，**但请注意 Hyper-V 与 VMWare 和 VirtualBox 均不兼容，因此如果必须使用后两款软件中的至少一种，请参考本段末的扩展阅读；如果你的操作系统不是 Windows 10 64 位，请使用官方的 Docker Toolbox 来代替。**
+
+扩展阅读：
+
+* [Hyper-V 和 VMware Workstation 不兼容的解决方法](http://blog.163.com/hr_test/blog/static/164852107201308114435207/)
+* [hyper-v 和 vmware 不兼容，是技术的原因？还是商业原因？](https://www.zhihu.com/question/21260608)
+
+若因为种种原因确实无法使用 Docker，可以在自己配好开发环境后，添加环境变量 `MYNUAA_ROOT_PATH` 为 `www` 所在的完整路径（例如 `E:/zfj_docker/www`），也可以完美运行。
+
+### Mac 用户
+
+下载地址和说明同 Windows 用户。
 
 Mac 版本必须满足 OS X 10.10.3 及以上，如果原本装有 4.3.30 以下版本的 VirtualBox，请升级，否则会出现兼容性问题。
 
@@ -88,19 +99,21 @@ git clone git@git.coding.net:Click_04/zfj.git
 
 最后在浏览器中访问 `http://localhost` 即可看到论坛主页。如果之前修改过端口，请访问 `http://localhost:{nginx_port}`。
 
-## 特殊项目
+## 其它说明
 
 Bottle、五四评优等项目，由于使用了构建工具，因此需要额外构建之后才可以运行。构建脚本均位于根目录下的 `build-script` 文件夹中。
 
 虽然线上环境中已经包含了 Node.js，但如果要在本地开发 Node.js 相关项目（例如 Vue 项目、Webhook 等），请再次独立安装 Node.js。安装步骤十分简单，请点击 [这里](http://nodejs.cn/download/) 下载。推荐安装完成之后换成国内源。
 
-> 强烈推荐使用 `yarn` 作为包管理器。具体可以看 [这里](https://yarn.bootcss.com/docs/install.html)。
+> 强烈推荐使用 `yarn` 来代替 `npm` 作为包管理器。具体可以看 [这里](https://yarn.bootcss.com/docs/install.html)。
 
-根目录下的 `node-exec.sh` 可以进入 Docker 中的 Node.js 环境并执行代码，例如：
+根目录下的 `xxx-exec.sh` 可以进入 Docker 中对应的语言环境并执行代码，例如：
 
 ```bash
 ./node-exec.sh "cd /www/bottle && yarn install"
 ```
+
+使用 `./services.sh start` 来启动所有容器，同理使用 `./services.sh stop` 停止所有容器，使用 `./services.sh restart` 重启所有容器。
 
 ## 目录结构
 
@@ -114,6 +127,8 @@ zfj
 ├─www               # 线上项目的代码
 ├─create-docker.sh  # 初始化运行环境
 ├─destroy-docker.sh # 销毁运行环境
+├─hosts             # 所有容器内共享的 hosts 文件
 └─node-exec.sh      # 进入 Node.js 环境中运行
-└─restart-docker.sh # 重启运行环境
+└─php-exec.sh       # 进入 PHP 环境中运行
+└─services.sh       # 启动/停止/重启全部服务
 ```

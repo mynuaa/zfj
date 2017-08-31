@@ -1,6 +1,6 @@
 <?php
 
-$docker_pre = 'mynuaa_';
+$docker_pre = '';
 
 return [
     // 是否为调试模式，线上请改为 0，否则有被攻击的风险
@@ -46,6 +46,14 @@ return [
         'db_name' => 'discuz',
         'db_tablepre' => '`discuz`.ucenter_',
     ],
+    'evaluation' => [
+        'db_user' => 'root',
+        'db_pass' => 'root',
+        'db_name' => 'evaluation',
+        'key' => 'YIPdO0SdvKByuCSG2IvtlNkQfM6NZJpb',
+        'cipher' => 'AES-256-CBC',
+        'cache_driver' => 'memcached'
+    ],
     'mall' => [
         'db_user' => 'root',
         'db_pass' => 'root',
@@ -55,14 +63,14 @@ return [
         'db_user' => 'root',
         'db_pass' => 'root',
         'db_name' => 'office',
-        'tbot_appid' => '',
+        'tbot_appid' => 'ac26e41bbd490652d7875c96ec55447e',
         'default_page' => 'data',
-        // sso 权限
+        // sso 权限，若修改则需要修改 sso 数据库中的 oauth_info 表
         'appid' => 'office',
         'appsecret' => '123456',
         // 微信权限
-        'wechat_appid' => '',
-        'wechat_appsecret' => '',
+        'wechat_appid' => 'wx92ebadb7d6f55094',
+        'wechat_appsecret' => '66a2110ec9aca8620f8ffd2c387f8f42',
         // 个人 openid，为了在微信以外的环境测试微信功能
         'debug_openid' => '',
         'debug_uid' => 1,
