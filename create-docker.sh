@@ -90,7 +90,7 @@ docker_pull $COMPOSER_IMAGE $COMPOSER_TAG
 
 # =============================================================================
 
-show_input "请输入数据库的端口, 留空则默认为 3306."
+show_input "请输入数据库对本机暴露的端口, 留空则默认为 3306."
 read db_port
 echo ""
 
@@ -113,7 +113,7 @@ warnings="$warnings\n* 请连接数据库, 并导入 database/schema.sql 文件.
 
 # =============================================================================
 
-show_input "请输入 php-fpm 的端口, 留空则默认为 9000."
+show_input "请输入 php-fpm 对本机暴露的端口, 留空则默认为 9000."
 read php_port
 echo ""
 
@@ -131,10 +131,11 @@ docker run -d --restart always \
 echo -e "已启动 php-fpm 运行环境.\n"
 
 warnings="$warnings\n* 请检查根目录下的 www/config_all.php.sample 文件."
+warnings="$warnings\n* 对于需要构建才能运行的特殊项目，请检查 build-scripts 目录下的脚本文件."
 
 # =============================================================================
 
-show_input "请输入 nginx 的端口, 留空则默认为 80."
+show_input "请输入 nginx 对本机暴露的端口, 留空则默认为 80."
 read nginx_port
 echo ""
 
@@ -152,7 +153,7 @@ echo -e "已启动 nginx 运行环境.\n"
 
 # =============================================================================
 
-show_input "请输入 memcached 的端口, 留空则默认为 11211."
+show_input "请输入 memcached 对本机暴露的端口, 留空则默认为 11211."
 read mc_port
 echo ""
 
