@@ -12,11 +12,15 @@
 
 ## Docker 安装
 
+> 安装完成后，请在 Docker 的设置中将源替换成 `https://docker.mirrors.ustc.edu.cn` 以加快下载速度。
+
 ### Windows 用户
 
 > 下载链接及更详细的说明请点击 [这里](http://get.daocloud.io/#install-docker-for-mac-windows)。
 
-Windows 版本必须满足 Windows 10 64 位，且开启 Hyper-V。
+> Windows 用户请在 Docker 设置中将本项目所在的驱动器设为共享驱动器。
+
+Windows 版本必须满足 Windows 10 64 位，且开启 Hyper-V。如果 Docker 启动过程中出现 `You are not allowed to use Docker. You must be in the "docker-users" group.`，请打开“计算机管理”，并将你的用户加入到 `docker-users` 用户组。
 
 Hyper-V 是微软原生的虚拟化技术，占用资源更少，而且所有 VMWare 和 VirtualBox 支持的系统 Hyper-V 均可以完美支持，**但请注意 Hyper-V 与 VMWare 和 VirtualBox 均不兼容，因此如果必须使用后两款软件中的至少一种，请参考本段末的扩展阅读；如果你的操作系统不是 Windows 10 64 位，请使用官方的 Docker Toolbox 来代替。**
 
