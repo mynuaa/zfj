@@ -1,0 +1,31 @@
+<!--{template common/header}-->
+<link rel="stylesheet" href="{$plugPosi}/video.css">
+
+<div id="pt" class="bm cl">
+	<!--{subtemplate common/simplesearchform}-->
+	<div class="z">
+		<a href="./" class="nvhm" title="{lang homepage}">$_G[setting][bbname]</a>
+		<em>&rsaquo;</em><a href="plugin.php?id=network:network">纸飞机视频区</a>
+	</div>
+</div>
+<div id="ct" class="ct2_a wp cl">
+	<div class="appl" id="video-left" onselectstart="return false"></div>
+	<div class="mn">
+		<div class="dplayer"></div>
+		<span id="video-title">……</span>
+		<a href="#" id="video-download">点此下载</a>
+	</div>
+</div>
+<div class="wp mtn"></div>
+<script>
+	window.G = {
+		videos: {$videos},
+		plugPosi: '{$plugPosi}',
+		host: 'my.nuaa.edu.cn',
+		defaultVideoPath: '{$videoPath}',
+		defaultVideoName: '{$videoName}',
+	};
+</script>
+<script src="/lib/dplayer4dz/dist/DPlayer.min.js"></script>
+<script src="{$plugPosi}/video.js"></script>
+<!--{template common/footer}-->

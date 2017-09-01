@@ -1,0 +1,38 @@
+<!--{template common/header}-->
+<link rel="stylesheet" href="{$plugPosi}/video.css">
+<style>
+.dplayer .dplayer-controller .dplayer-icons .dplayer-icon {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	width: 30px;
+}
+.dplayer .dplayer-controller .dplayer-icons .dplayer-comment .dplayer-comment-box .dplayer-comment-input {
+	width: 270px;
+}
+#video-left {
+	margin: 1em;
+}
+#video-left li {
+	padding: 0.5em 1em;
+}
+</style>
+<div>
+	<div>
+		<div class="dplayer"></div>
+		<span id="video-title">……</span>
+		<a href="#" id="video-download">点此下载</a>
+	</div>
+	<div id="video-left" onselectstart="return false"></div>
+</div>
+<script>
+	window.G = {
+		videos: {$videos},
+		plugPosi: '{$plugPosi}',
+		host: 'my.nuaa.edu.cn',
+		defaultVideoPath: '{$videoPath}',
+		defaultVideoName: '{$videoName}',
+	};
+</script>
+<script src="/lib/dplayer4dz/dist/DPlayer.min.js"></script>
+<script src="{$plugPosi}/video.js"></script>
+<!--{template common/footer}-->

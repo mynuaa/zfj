@@ -6,7 +6,7 @@ if (!isset($_GET['id'])) {
 
 $id = intval($_GET['id']);
 
-$user = SSO::getUser();
+$user = SSO::getUserInfo();
 $userId = ($user && isset($user['uid'])) ? $user['uid'] : 0;
 $sql = "SELECT
             d.id, d.content, d.gender, d.secret, d.avatar, d.userId,

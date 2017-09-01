@@ -1,6 +1,6 @@
 <?php
 
-$user = SSO::getUser();
+$user = SSO::getUserInfo();
 if (!$user) {
     Result::jump(SSO::generateLoginUrl());
 }

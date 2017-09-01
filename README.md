@@ -1,5 +1,7 @@
 # 纸飞机项目运行/开发环境
 
+![mynuaa logo](http://my.nuaa.edu.cn/template/newzfj/images/logo.png)
+
 > 请认真阅读本文。
 
 本项目跑在 Docker 上，使用 Git 做代码托管，请提前安装好这两个软件。
@@ -107,14 +109,14 @@ git clone git@git.coding.net:Click_04/zfj.git
 
 Bottle、五四评优等项目，由于使用了构建工具，因此需要额外构建之后才可以运行。构建脚本均位于根目录下的 `build-script` 文件夹中。
 
-虽然线上环境中已经包含了 Node.js，但如果要在本地开发 Node.js 相关项目（例如 Vue 项目、Webhook 等），请再次独立安装 Node.js。安装步骤十分简单，请点击 [这里](http://nodejs.cn/download/) 下载。推荐安装完成之后换成国内源。
-
 > 强烈推荐使用 `yarn` 来代替 `npm` 作为包管理器。具体可以看 [这里](https://yarn.bootcss.com/docs/install.html)。
 
 根目录下的 `xxx-exec.sh` 可以进入 Docker 中对应的语言环境并执行代码，例如：
 
 ```bash
-./node-exec.sh "cd /www/bottle && yarn install"
+# 在 bottle 项目中运行 yarn run dev，然后访问 http://localhost:8080
+# 可以以开发模式打开 bottle 前端，并且具有模块热更新的效果
+./node-exec.sh "cd /www/bottle && yarn run dev"
 ```
 
 使用 `./services.sh start` 来启动所有容器，同理使用 `./services.sh stop` 停止所有容器，使用 `./services.sh restart` 重启所有容器。
@@ -132,7 +134,7 @@ zfj
 ├─create-docker.sh  # 初始化运行环境
 ├─destroy-docker.sh # 销毁运行环境
 ├─hosts             # 所有容器内共享的 hosts 文件
-└─node-exec.sh      # 进入 Node.js 环境中运行
-└─php-exec.sh       # 进入 PHP 环境中运行
+├─node-exec.sh      # 进入 Node.js 环境中运行
+├─php-exec.sh       # 进入 PHP 环境中运行
 └─services.sh       # 启动/停止/重启全部服务
 ```

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<root>
+	<item id="Title"><![CDATA[Discuz! Plugin]]></item>
+	<item id="Version"><![CDATA[X3.3]]></item>
+	<item id="Time"><![CDATA[2017-03-31 13:57]]></item>
+	<item id="From"><![CDATA[纸飞机南航青年网络社区 (http://test.my.nuaa.edu.cn/)]]></item>
+	<item id="Data">
+		<item id="plugin">
+			<item id="available"><![CDATA[1]]></item>
+			<item id="adminid"><![CDATA[1]]></item>
+			<item id="name"><![CDATA[纸飞机视频区]]></item>
+			<item id="identifier"><![CDATA[video]]></item>
+			<item id="description"><![CDATA[纸飞机视频区。]]></item>
+			<item id="datatables"><![CDATA[]]></item>
+			<item id="directory"><![CDATA[video/]]></item>
+			<item id="copyright"><![CDATA[by Rex]]></item>
+			<item id="version"><![CDATA[2.0.0]]></item>
+			<item id="__modules">
+				<item id="0">
+					<item id="name"><![CDATA[video]]></item>
+					<item id="param"><![CDATA[]]></item>
+					<item id="menu"><![CDATA[视频区]]></item>
+					<item id="url"><![CDATA[]]></item>
+					<item id="type"><![CDATA[1]]></item>
+					<item id="adminid"><![CDATA[0]]></item>
+					<item id="displayorder"><![CDATA[0]]></item>
+					<item id="navtitle"><![CDATA[点此打开视频区]]></item>
+					<item id="navicon"><![CDATA[]]></item>
+					<item id="navsubname"><![CDATA[]]></item>
+					<item id="navsuburl"><![CDATA[]]></item>
+				</item>
+			</item>
+		</item>
+		<item id="version"><![CDATA[X3.3]]></item>
+		<item id="var">
+			<item id="0">
+				<item id="displayorder"><![CDATA[0]]></item>
+				<item id="title"><![CDATA[视频集合]]></item>
+				<item id="description"><![CDATA[]]></item>
+				<item id="variable"><![CDATA[videos]]></item>
+				<item id="type"><![CDATA[textarea]]></item>
+				<item id="value"><![CDATA[[{"name":"桌游天地","path":"game","files":[{"name":"第五届桌游大会","src":"1"}]},{"name":"美食联盟","path":"food","files":[{"name":"吃货卡宣传视频","src":"1"}]},{"name":"第二届蛋蛋视频","path":"2","files":[{"name":"开场舞","src":"1"},{"name":"我爱夏天-Touch","src":"2"},{"name":"一二三四五六七-Touch","src":"3"},{"name":"深情相拥","src":"4"},{"name":"二唐点秋香","src":"5"},{"name":"听海","src":"6"},{"name":"云南印象","src":"7"},{"name":"魔术","src":"8"},{"name":"红颜","src":"9"},{"name":"霸王别姬","src":"10"},{"name":"Hotline","src":"11"},{"name":"爱的天使","src":"12"},{"name":"阳光总在风雨后","src":"13"},{"name":"名人效应","src":"14"},{"name":"赛马","src":"15"},{"name":"搞怪舞蹈","src":"16"},{"name":"专属天使","src":"17"},{"name":"爱爱爱","src":"18"},{"name":"彩虹","src":"19"},{"name":"颁奖","src":"20"}]},{"name":"第三届蛋蛋视频","path":"3","files":[{"name":"开场舞","src":"1"},{"name":"新闻联播","src":"2"},{"name":"燃烧","src":"3"},{"name":"明天过后","src":"4"},{"name":"双截棍","src":"5"},{"name":"舞蹈串烧","src":"6"},{"name":"亲密接触","src":"7"},{"name":"雕塑","src":"8"},{"name":"西班牙之火","src":"9"},{"name":"Skaters' Show Time","src":"10"},{"name":"鲁提侠（上）","src":"11"},{"name":"鲁提侠（下）","src":"12"},{"name":"一秒的天堂&唯舞独尊","src":"13"},{"name":"雷人舞","src":"14"},{"name":"民族舞蹈","src":"15"},{"name":"残酷月光","src":"16"},{"name":"杰克逊模仿秀","src":"17"},{"name":"老男孩","src":"18"}]},{"name":"第四届蛋蛋视频","path":"4","files":[{"name":"节目征集","src":"1"}]},{"name":"第四届纸飞机生日会","path":"fourthbirthday","files":[{"name":"纸飞机生日宣传片","src":"fourthbirthday_ad"},{"name":"飞机侠","src":"theplaner"}]},{"name":"第五届蛋蛋视频","path":"5","files":[{"name":"节目征集","src":"1"}]},{"name":"第六届蛋蛋视频","path":"6","files":[{"name":"Rin'Go","src":"1"},{"name":"乐队PK","src":"2"},{"name":"民族的就是世界的","src":"3"},{"name":"春暖花开","src":"4"},{"name":"夜幕降临-双截棍","src":"5"},{"name":"金翅-肚皮舞","src":"6"},{"name":"我愿意-萨克斯","src":"7"},{"name":"Li tourner-传统舞蹈","src":"8"},{"name":"爸爸去哪儿-小品","src":"9"},{"name":"Hey Mr Big","src":"10"},{"name":"神探夏洛克-小提琴","src":"11"},{"name":"因为爱情-吉他弹唱","src":"12"},{"name":"S.A.Y舞团","src":"13"},{"name":"十佳战队","src":"14"},{"name":"平花表演-轮滑","src":"15"},{"name":"虫之歌-cos舞台剧","src":"16"},{"name":"she is my sin + 围城","src":"17"},{"name":"雷人舞","src":"18"},{"name":"微电影及话剧","src":"19"}]},{"name":"第七届蛋蛋视频","path":"7","files":[{"name":"young for you","src":"1"},{"name":"aLIEz","src":"2"},{"name":"我心永恒","src":"3"},{"name":"wanna be wild","src":"4"},{"name":"慢慢","src":"5"},{"name":"布拉格苹果","src":"6"},{"name":"满腹经纶","src":"7"},{"name":"baby","src":"8"},{"name":"我与彩虹和太阳","src":"9"},{"name":"茉莉花","src":"10"},{"name":"人质","src":"11"},{"name":"神秘节目","src":"12"}]},{"name":"第八届蛋蛋晚会","path":"8","files":[{"name":"大事记","src":"events"},{"name":"南航Mall宣传片","src":"mall"},{"name":"MC大赛宣传片","src":"mc_show"}]}]]]></item>
+				<item id="extra"><![CDATA[]]></item>
+			</item>
+			<item id="1">
+				<item id="displayorder"><![CDATA[0]]></item>
+				<item id="title"><![CDATA[默认视频路径]]></item>
+				<item id="description"><![CDATA[]]></item>
+				<item id="variable"><![CDATA[videoPath]]></item>
+				<item id="type"><![CDATA[text]]></item>
+				<item id="value"><![CDATA[]]></item>
+				<item id="extra"><![CDATA[]]></item>
+			</item>
+			<item id="2">
+				<item id="displayorder"><![CDATA[0]]></item>
+				<item id="title"><![CDATA[默认视频名称]]></item>
+				<item id="description"><![CDATA[]]></item>
+				<item id="variable"><![CDATA[videoName]]></item>
+				<item id="type"><![CDATA[text]]></item>
+				<item id="value"><![CDATA[]]></item>
+				<item id="extra"><![CDATA[]]></item>
+			</item>
+		</item>
+	</item>
+</root>

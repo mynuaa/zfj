@@ -1,6 +1,6 @@
 <?php
 
-if (!SSO::getUser()) {
+if (!SSO::getUserInfo()) {
     Result::jump(SSO::generateLoginUrl("http://my.nuaa.edu.cn/bottle/#/"));
 }
 
@@ -10,7 +10,7 @@ if (!isset($_GET['id'])) {
 
 $id = intval($_GET['id']);
 $time = time();
-$user = SSO::getUser();
+$user = SSO::getUserInfo();
 
 $sql = "INSERT INTO `like` (`userId`, `postId`, `date`) VALUES ({$user['uid']}, {$id}, {$time})";
 

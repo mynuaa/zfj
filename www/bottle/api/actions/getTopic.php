@@ -10,7 +10,7 @@ if (!isset($_GET['topic'])) {
 }
 $topic = addslashes($_GET['topic']);
 
-$user = SSO::getUser();
+$user = SSO::getUserInfo();
 $userId = ($user && isset($user['uid'])) ? $user['uid'] : 0;
 $sql = "SELECT
             a.id, a.content, a.gender, a.secret, a.avatar, a.userId,
