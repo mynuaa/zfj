@@ -16,6 +16,7 @@ COMPOSER_TAG="latest"
 
 APPPATH=$ROOTPATH/www/evaluation
 
+mkdir $APPPATH/storage
 mkdir $APPPATH/storage/app
 mkdir $APPPATH/storage/framework
 mkdir $APPPATH/storage/framework/cache

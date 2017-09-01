@@ -105,11 +105,12 @@ docker run -d --restart always \
     --ip 172.30.121.2 \
     -p ${db_port:-3306}:3306 \
     -v $DIR/hosts:/etc/hosts \
+    -v $DIR/database/schema.sql:/tmp/schema.sql \
     -e MYSQL_ROOT_PASSWORD=${db_pass:-root} \
     $MARIADB_IMAGE:$MARIADB_TAG
 echo -e "已启动 mariadb 运行环境.\n"
 
-warnings="$warnings\n* 请连接数据库, 并导入 database/schema.sql 文件."
+warnings="$warnings\n* 请输入 ./db_import.sh 导入数据库数据."
 
 # =============================================================================
 

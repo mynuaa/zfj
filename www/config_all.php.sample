@@ -1,6 +1,6 @@
 <?php
 
-$docker_pre = '';
+$docker_pre = 'mynuaa_';
 
 return [
     // 是否为调试模式，线上请改为 0，否则有被攻击的风险
