@@ -30,8 +30,9 @@ fi
 docker run --rm \
     --name mynuaa_node_exec \
     --net test.my.nuaa.edu.cn \
-    --ip 172.30.121.6 \
+    --ip 172.30.121.7 \
     -p 8080:8080 \
+    -p 8142:8142 \
     -v $DIR/hosts:/etc/hosts \
     -v $DIR/www:/www \
     -v $DIR/npm-cache:/root/.npm \

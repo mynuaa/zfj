@@ -1,3 +1,6 @@
 composer-cache/
 npm-cache/
 npm-debug.log
+*.swp
+*.swo
+*.swn

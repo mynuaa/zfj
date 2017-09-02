@@ -33,6 +33,8 @@ NODE_TAG="latest"
 COMPOSER_IMAGE="composer"
 COMPOSER_TAG="latest"
 
+PARSOID_TAG="0.7.1"
+
 function show_input() {
     echo -e -n "$1\n> "
 }
@@ -49,6 +51,7 @@ echo "  2. 创建 mariadb 运行环境"
 echo "  3. 创建 php-fpm 运行环境"
 echo "  4. 创建 nginx 运行环境"
 echo "  5. 创建 memcached 运行环境"
+echo "  6. 初始化 parsoid 项目"
 echo ""
 
 show_input "若确认无误, 请输入小写的 'create' 并按下回车, 其余输入将放弃脚本的执行."
@@ -167,6 +170,23 @@ docker run -d --restart always \
     -v $DIR/hosts:/etc/hosts \
     $MC_IMAGE:$MC_TAG
 echo -e "已启动 memcached 运行环境.\n"
+
+# =============================================================================
+
+echo "正在初始化 parsoid..."
+$DIR/node-exec.sh "cd /www/parsoid-$PARSOID_TAG && yarn install"
+docker run -d --restart always \
+    --name mynuaa_parsoid \
+    --net test.my.nuaa.edu.cn \
+    --ip 172.30.121.6 \
+    -p 8142:8142 \
+    -v $DIR/hosts:/etc/hosts \
+    -v $DIR/www:/www \
+    -v $DIR/npm-cache:/root/.npm \
+    -e YARN_CACHE_FOLDER=///root/.npm \
+    $NODE_IMAGE:$NODE_TAG \
+    bash -c "cd /www/parsoid-$PARSOID_TAG && yarn start"
+echo "初始化成功."
 
 # =============================================================================
 

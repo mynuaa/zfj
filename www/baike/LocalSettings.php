@@ -183,7 +183,8 @@ $wgDefaultUserOptions['visualeditor-editor'] = 'visualeditor';
 $wgHiddenPrefs[] = 'visualeditor-enable';
 $wgDefaultUserOptions['visualeditor-enable-experimental'] = 1;
 $wgVirtualRestConfig['modules']['parsoid'] = [
-	'url' => 'http://localhost:8000'
+	'url' => 'http://mynuaa_parsoid:8142',
+	'domain' => 'mynuaa_nginx'
 ];
 $wgVisualEditor['EnableTocWidget'] = true;
 
